@@ -15,6 +15,9 @@
 <meta name="twitter:description" content="for 16th Single『愛MUST BE』" />
 <meta name="twitter:image" content="https://pangda19.github.io/sakurazaka-meet-tracker/og-image.png" />
 <title>Sakurazaka46 Online Meet & Greet Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -231,6 +234,493 @@
   }
   .download-panel-link { background: var(--pink); color: #fff; border: none; }
   .download-panel-close { background: var(--bg2); color: var(--text2); border: 0.5px solid var(--border); }
+  /* v2 preview */
+  [hidden]{display:none!important}
+  button,input,select,textarea{font:inherit}
+  button{touch-action:manipulation}
+  button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .app-header{padding-top:12px}
+  .single-footer{flex-wrap:wrap}
+  .secondary-btn,.small-btn{border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);padding:9px 13px;cursor:pointer;font-size:12px;font-weight:600}
+  .secondary-btn:hover,.small-btn:hover{background:var(--bg2)}
+  .secondary-btn.accent{border-color:var(--pink);color:var(--pink)}
+  .small-btn{padding:5px 9px;font-size:11px}
+  .small-btn.danger{color:var(--danger)}
+  .modebar,.view-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--bg)}
+  .modebar .help{flex:1;min-width:160px}
+  .seg{display:inline-flex;border:1px solid var(--border2);border-radius:8px;overflow:hidden;background:var(--bg);max-width:100%;flex-wrap:wrap}
+  .seg button{border:0;background:none;color:var(--text2);padding:8px 12px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap}
+  .seg button.active{background:var(--pink);color:#fff}
+  .help{color:var(--text2);font-size:12px;line-height:1.45}
+  .lottery-item{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:10px;margin-bottom:8px;display:grid;gap:8px}
+  .lottery-item .member-row{margin:0}
+  .field{display:grid;gap:4px;min-width:0}
+  .field label,.field-label{font-size:11px;color:var(--text2);font-weight:600}
+  input[type=number],textarea{font-family:inherit;background:var(--bg);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:8px;min-width:0;width:100%}
+  input[type=number]{font-variant-numeric:tabular-nums}
+  .app-actions,.inline-actions{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .app-actions{grid-column:1/-1}
+  .status-pill{border-radius:20px;padding:3px 8px;background:var(--bg3);color:var(--text2);font-size:10px;font-weight:600}
+  .status-pill.good{background:var(--green-bg);color:var(--green-text)}
+  .status-pill.pending{background:#fff0cf;color:#825409}
+  .lot-summary{font-size:12px;font-weight:600}
+  .manual-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--text2)}
+  .manual-line input{width:72px;padding:5px}
+  .view-bar{border:1px solid var(--border);border-radius:10px;margin-bottom:12px}
+  .view-bar label,.check-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;cursor:pointer}
+  input[type=checkbox]{accent-color:var(--pink);width:16px;height:16px}
+  .stats-strip{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .metric{flex:1;min-width:100px;padding:13px 15px;border-radius:10px;background:var(--bg);border:1px solid var(--border)}
+  .metric span{display:block;font-size:12px;color:var(--text2);margin-bottom:5px}
+  .metric strong{font-size:22px;font-weight:700;word-break:break-word;color:var(--text)}
+  .metric.highlight strong{color:var(--pink)}
+  .vertical-schedule{max-width:540px;margin:0 auto;display:grid;gap:12px}
+  .vertical-day{background:var(--bg);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .vertical-day-head{background:var(--bg2);padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+  .vertical-day-head strong{font-size:15px}
+  .vertical-day-head span{font-size:12px;color:var(--text2)}
+  .vertical-slot{padding:13px 16px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--border)}
+  .vertical-slot:last-child{border-bottom:0}
+  .slot-badge{padding:7px 4px;align-self:start;text-align:center;font-weight:700;font-size:12px;background:var(--blue-bg);color:var(--blue-text);border-radius:8px}
+  .slot-info{display:grid;gap:7px}
+  .slot-time{font-size:12px;color:var(--text2);line-height:1.5}
+  .vertical-member{display:flex;align-items:center;gap:10px;justify-content:space-between;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+  .vertical-member span:last-child{white-space:normal;text-align:right}
+  .empty-state{padding:32px 14px;text-align:center;color:var(--text2);font-size:13px}
+  .sheet-panel{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:18px;display:grid;gap:15px}
+  .page-heading{display:flex;align-items:center;gap:12px;margin:6px 0 18px;flex-wrap:wrap}
+  .page-heading h1{font-size:21px}
+  .page-heading small{display:block;color:var(--text2);font-size:12px;margin-top:3px;font-weight:400}
+  .cost-layout{display:grid;grid-template-columns:minmax(260px,390px) minmax(0,1fr);gap:14px;align-items:start}
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cost-breakdown{width:100%;border-collapse:collapse;font-size:13px}
+  .cost-breakdown th,.cost-breakdown td{padding:10px 5px;border-bottom:1px solid var(--border);text-align:left}
+  .cost-breakdown th{font-size:11px;color:var(--text2)}
+  .cost-breakdown th:last-child,.cost-breakdown td:last-child{text-align:right}
+  .cost-breakdown td:nth-child(2){text-align:center}
+  .panel-heading{font-size:15px;font-weight:650}
+  .cost-result{background:var(--bg2);border-radius:10px;padding:15px;display:grid;gap:5px}
+  .cost-result strong{font-size:25px;color:var(--pink);overflow-wrap:anywhere}
+  .report-layout{display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);gap:16px;align-items:start}
+  .report-layout .sheet-panel{gap:12px}
+  .report-layout select,.report-layout input[type=text]{width:100%;padding:8px}
+  .report-preview-wrap{min-width:0;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .report-preview{max-width:450px;margin:0 auto;padding:24px 18px;background:#fff3f7;color:#513640;border-radius:10px;display:grid;gap:12px;box-shadow:0 2px 10px #0000000d}
+  .report-head{text-align:center;display:grid;justify-items:center;gap:7px;padding-bottom:12px;border-bottom:1px solid #e7c8d4}
+  .report-avatar{width:80px;height:80px;display:grid;place-items:center;border-radius:50%;overflow:hidden;font-size:25px;font-weight:700;border:3px solid #fff}
+  .report-avatar img{width:100%;height:100%;object-fit:cover}
+  .report-name{font-size:20px;font-weight:700;overflow-wrap:anywhere}
+  .report-meta{font-size:12px;line-height:1.6;color:#795c68;overflow-wrap:anywhere}
+  .report-row{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+  .report-row.me{align-items:flex-end}
+  .report-row.note{align-items:center}
+  .report-speaker{font-size:11px;color:#8b6475;max-width:95%;overflow-wrap:anywhere}
+  .report-bubble{max-width:85%;border:2px solid transparent;border-radius:15px;padding:10px 13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;background:#fff;color:#513640;cursor:pointer}
+  .report-row.note .report-bubble{background:transparent;text-align:center;color:#795c68}
+  .report-bubble.selected{border-color:#d4537e}
+  .report-mark{font-size:10px;color:#a27c8c;text-align:center;padding-top:8px}
+  .report-toolbar{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);margin-top:12px}
+  .report-toolbar textarea{resize:vertical;min-height:70px}
+  .report-toolbar .seg{width:max-content}
+  .report-toolbar input[type=range]{accent-color:var(--pink);width:100%}
+  .report-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+  .report-buttons button{flex:1}
+  .image-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1100;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:20px 12px}
+  .image-dialog{background:var(--bg);color:var(--text);border-radius:12px;padding:16px;width:min(610px,100%);display:grid;gap:12px}
+  .image-dialog-header,.dialog-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .image-dialog-header strong{flex:1}
+  #generated-image{max-width:100%;height:auto;display:block;margin:auto;border-radius:5px;-webkit-touch-callout:default;user-select:auto}
+  .dialog-actions button{flex:1}
+  .local-warning{font-size:12px;color:var(--text2);padding:7px 0}
+  .single-title{min-width:0}
+  .single-name-input{max-width:100%}
+  .day-card{min-width:0}
+  .boo-summary{max-width:120px}
+  @media(max-width:900px){.days-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:700px){.cost-layout,.report-layout{grid-template-columns:1fr}.report-layout .report-preview-wrap{grid-row:2}.app-header{padding-top:35px}.report-preview-wrap{padding:8px}}
+  @media(max-width:520px){body{padding:1rem .65rem}.days-grid{grid-template-columns:1fr}.single-header{padding:10px}.single-body{padding:10px}.single-footer{padding:10px}.single-title{gap:5px}.single-name-input{width:110px}.badge-count{display:none}.modebar{padding:10px}.view-bar{padding:10px}.sheet-panel{padding:12px}.app-title{font-size:21px}.page-heading h1{font-size:18px}#capture-area{padding:10px}}
+.td-boo-cell .member-chip{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.report-bubble{text-align:left;font-family:inherit}
+.report-row.note .report-bubble{text-align:center}
+.report-layout input[type=file]{max-width:100%;font:inherit;font-size:12px}
+.report-layout input[type=date]{width:100%}
+.single-footer button{flex:1 1 auto}
+@media(max-width:700px){#page-cost .app,#page-report .app,#page-table .app{padding-top:35px}.toast{white-space:normal;width:max-content;max-width:90vw}.report-preview{width:100%}}
+
+/* v2.1: one application flow, two event groups, fixed bottom navigation */
+.fixed-single-name{font-size:16px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.single-header{cursor:default}
+.single-title{flex-wrap:wrap;gap:8px}
+.single-body{display:grid;gap:22px}
+.event-section{min-width:0;display:grid;gap:10px}
+.event-heading{font-size:17px;line-height:1.5;font-weight:700;overflow-wrap:anywhere;margin:0 0 9px}
+.day-header{padding:12px}
+.day-label{font-size:13px;font-weight:600;color:var(--pink)}
+.day-date-display{font-size:17px;color:var(--text);line-height:1.4}
+.boo-num{font-size:14px;font-weight:700;padding:4px 6px;border-radius:6px;background:var(--blue-bg);color:var(--blue-text)}
+.boo-header{min-height:44px}
+.boo-summary{max-width:90px}
+.type-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.type-grid .day-card{grid-column:1/-1}
+.type-grid .boo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.type-grid .boo-item{min-width:0}
+.special-date{width:100%;max-width:240px;margin-top:8px;min-height:40px}
+.round-card{display:flex;flex-direction:column;gap:10px;padding:10px;background:var(--bg2);border:1px solid var(--border);border-radius:8px}
+.round-header{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.round-badge{background:var(--blue-bg);color:var(--blue-text);font-size:14px;font-weight:700;padding:6px 9px;border-radius:7px}
+.round-header .status-pill{font-size:11px;margin-left:auto}
+.round-header .remove-round{padding:7px 12px;min-height:36px}
+.round-fields,.result-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.round-fields .field label,.result-row .field label{font-size:12px}
+.round-fields input,.result-row input{min-height:42px;font-size:16px;padding:8px;min-width:0}
+.result-ready{background:var(--bg);color:var(--pink);border:1px solid var(--pink);border-radius:8px;font-weight:650;min-height:42px;cursor:pointer}
+.result-row .reset-pending{min-height:42px;white-space:normal;font-size:12px}
+.lottery-item .btn-add-member{min-height:40px;font-size:13px}
+.lottery-item .sel-name{min-height:42px;font-size:16px;max-width:100%;min-width:0;flex:1}
+.lottery-item .btn-del-member{min-height:40px;min-width:36px}
+#page-entry{padding-bottom:132px}
+.entry-footer{position:fixed;z-index:900;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--border);box-shadow:0 -4px 20px #00000012;padding:8px 16px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px;justify-items:center}
+.sticky-actions{width:min(680px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sticky-actions button{min-height:44px;padding:9px 5px;white-space:normal;font-size:13px;line-height:1.35}
+.schedule-group{margin-bottom:22px;min-width:0}
+.schedule-group-body{overflow-x:auto}
+.schedule-group .event-heading{max-width:100%;font-size:16px}
+.vertical-day-head strong{font-size:17px}
+.slot-badge{font-size:14px}
+.cost-input-section{display:grid;gap:10px;border-bottom:1px solid var(--border);padding-bottom:16px}
+.cd-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px;display:grid;gap:8px}
+.cd-item-head{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cd-item-head select{flex:1;padding:9px}
+.cd-subtotal{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.cost-summary{display:grid;gap:7px}
+.cost-line{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.cost-line strong{white-space:nowrap}
+.member-cost-list{display:grid;gap:10px}
+.member-cost-card{border:1px solid var(--border);border-radius:10px;padding:10px;display:grid;gap:10px}
+.member-cost-card .member-chip{justify-self:start;margin:0}
+.member-cost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.member-cost-grid .metric{min-width:0;padding:8px;background:var(--bg2);border:0}
+.member-cost-grid .metric strong{font-size:14px;line-height:1.4}
+.member-cost-grid .metric span{font-size:10px;line-height:1.35}
+@media(max-width:700px){
+ .type-grid{grid-template-columns:1fr}
+ .type-grid .boo-list{grid-template-columns:1fr}
+ .round-fields input,.result-row input,.cost-layout input[type=number],.report-layout select,.report-layout input[type=text]{font-size:16px}
+ .event-heading{font-size:16px}
+ .sticky-actions button{font-size:12px;min-height:48px}
+ .entry-footer{padding-left:10px;padding-right:10px}
+ .day-date-display{font-size:18px}
+ .fixed-single-name{font-size:15px}
+ .single-title .badge-count{display:inline-block}
+ .member-cost-grid{grid-template-columns:1fr 1fr}
+ .member-cost-grid .metric:last-child{grid-column:1/-1}
+}
+.single-header:hover{background:var(--bg2)}
+.boo-time{min-width:0;white-space:normal}
+.boo-summary{min-width:0}
+.sticky-actions button:focus-visible{outline-offset:-3px}
+@media(max-width:360px){.round-fields,.result-row{grid-template-columns:1fr}.round-header{gap:4px}.round-badge{font-size:12px}.sticky-actions{gap:4px}.sticky-actions button{font-size:11px}.badge-count{font-size:11px}}
+
+/* v2.2 — full-width round cards. The old .application alignment is not used. */
+#page-entry .app{max-width:1320px}
+#page-entry{padding-bottom:92px}
+.single-body{padding:18px;gap:26px}
+.days-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px}
+.day-card{width:100%;min-width:0;border-radius:12px}
+.boo-list{padding:10px;gap:8px}
+.boo-content{padding:10px}
+.boo-header{gap:8px;padding:9px 10px;min-height:46px}
+.boo-time{font-variant-numeric:tabular-nums}
+.lottery-item{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;border-radius:10px}
+.lottery-item>.member-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;width:100%}
+.lottery-item .sel-name{width:100%;padding:9px 30px 9px 10px;min-width:0;font-size:15px;min-height:44px}
+.lottery-item .btn-del-member{margin:0;min-width:0;width:44px;min-height:44px;border:1px solid var(--border);border-radius:8px}
+.round-card{display:flex;flex-direction:column;align-items:stretch;width:100%;min-width:0;padding:12px;gap:12px;border-radius:10px}
+.round-header{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:8px;row-gap:6px;align-items:center}
+.round-header .round-badge{grid-column:1;grid-row:1;justify-self:start;padding:5px 8px;max-width:100%;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.round-header .status-pill{grid-column:1;grid-row:2;justify-self:start;margin:0;font-size:12px;line-height:1.4;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.round-header .remove-round{grid-column:2;grid-row:1 / span 2;align-self:center;width:44px;height:44px;padding:0;justify-self:end;font-size:18px}
+.round-fields,.result-row{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.round-fields>.field,.result-row>.field{width:100%;min-width:0}
+.round-fields .field label,.result-row .field label{font-size:12px;line-height:1.45;color:var(--text2);font-weight:600}
+.round-fields input,.result-row input{display:block;width:100%;min-width:0;min-height:44px;border-radius:8px;padding:9px 10px;font-size:16px;font-variant-numeric:tabular-nums}
+.round-fields input::-webkit-inner-spin-button,.round-fields input::-webkit-outer-spin-button,.result-row input::-webkit-inner-spin-button,.result-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.round-fields input[type=number],.result-row input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.result-ready,.result-row .reset-pending{width:100%;min-height:44px;padding:8px;font-size:13px;line-height:1.4}
+.lot-summary{border-top:1px solid var(--border);padding:10px 0 0;line-height:1.6;font-size:12px}
+.lottery-item .btn-add-member,.boo-content>.btn-add-member{width:100%;min-height:44px}
+.type-grid{grid-template-columns:minmax(0,1fr)}
+.type-grid .boo-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.entry-footer{gap:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.report-layout{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+.report-layout .sheet-panel{gap:14px;min-width:0}
+.report-preview-wrap{display:grid;gap:16px;min-width:0;padding:20px 20px 24px}
+.report-preview{width:100%;max-width:500px;padding:28px 24px 40px;gap:16px;border-radius:12px}
+.report-head{padding-bottom:18px}
+.report-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:4px}
+.report-actions button{min-height:44px}
+/* A header uses three columns only when the card itself is wide enough. */
+.round-card{container-type:inline-size}
+@container (min-width:300px){
+ .round-header{grid-template-columns:minmax(0,1fr) auto 44px}
+ .round-header .round-badge{grid-column:1;grid-row:1}
+ .round-header .status-pill{grid-column:2;grid-row:1;font-size:11px}
+ .round-header .remove-round{grid-column:3;grid-row:1}
+ .round-header .round-badge,.round-header .status-pill{min-width:0}
+}
+@media(max-width:1100px){.days-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.type-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ #page-entry{padding-bottom:100px}
+ .single-body{padding:12px;gap:22px}
+ .days-grid,.type-grid{grid-template-columns:minmax(0,1fr)}
+ .boo-list{padding:8px;gap:8px}
+ .boo-content{padding:8px}
+ .lottery-item{padding:10px;gap:10px}
+ .round-card{padding:10px;gap:10px}
+ .round-fields,.result-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .type-grid .boo-list{grid-template-columns:minmax(0,1fr)}
+ .round-fields input,.result-row input,.lottery-item .sel-name{font-size:16px}
+ .entry-footer{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+ .report-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .report-preview-wrap{gap:12px;padding:14px 12px 18px}
+ .report-preview{padding:24px 18px 36px;gap:14px}
+ .report-actions{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(max-width:350px){
+ .single-body{padding:8px}
+ .boo-list,.boo-content{padding:6px}
+ .lottery-item,.round-card{padding:8px}
+ .round-fields,.result-row{gap:6px}
+ .round-fields input,.result-row input{padding:8px}
+ .result-row .reset-pending{font-size:12px}
+ .report-preview{padding:22px 14px 34px}
+}
+
+/* v2.3 — compact, immediate result entry, no extra reveal step. */
+.round-fields{grid-template-columns:minmax(72px,88px) minmax(0,1fr);gap:10px}
+.round-fields .apply-select{width:100%;min-width:0;min-height:44px;padding:9px 7px;font-size:16px;line-height:1.4}
+.round-fields .field label{line-height:1.4}
+.custom-quantity,.partial-quantity{width:100%;min-width:0}
+.custom-quantity input,.partial-quantity input{width:100%;min-height:44px;font-size:16px}
+.result-options{width:100%;min-width:0;border:0;border-top:1px solid var(--border);padding:10px 0 0;margin:0;display:grid;gap:9px}
+.result-options legend{font-size:12px;font-weight:600;color:var(--text2);padding-right:6px}
+.result-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+.result-choice{min-width:0;width:100%;display:flex;align-items:center;gap:7px;min-height:42px;padding:7px 8px;border:1px solid var(--border2);background:var(--bg);border-radius:8px;cursor:pointer;line-height:1.35;font-size:12px;overflow-wrap:anywhere}
+.result-choice.chosen{border-color:var(--pink);background:var(--blue-bg);color:var(--blue-text);font-weight:650}
+.result-choice.disabled-choice{opacity:.5;cursor:not-allowed}
+.result-choice input{flex:0 0 16px;width:16px;height:16px;accent-color:var(--pink);margin:0}
+.result-choice.choice-partial{grid-column:1/-1}
+.partial-quantity{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,105px);align-items:center;gap:8px}
+.partial-quantity label{color:var(--text);font-size:13px}
+.reset-pending-link{justify-self:start;background:none;border:0;color:var(--text2);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:5px 2px;min-height:30px}
+.cd-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:8px;align-items:end}
+.cd-entry input{min-width:0;width:100%;min-height:42px;font-size:15px}
+.cd-remove{width:36px;min-height:42px;padding:0;font-size:18px}
+.cd-entry .field label{line-height:1.35}
+@container (min-width:360px){.result-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.result-choice.choice-partial{grid-column:auto}}
+@media(max-width:700px){
+ .round-fields{grid-template-columns:minmax(70px,84px) minmax(0,1fr)}
+ .result-choice{min-height:44px;font-size:13px}
+ .cd-entry input{font-size:16px}
+}
+@media(max-width:350px){
+ .round-fields{grid-template-columns:70px minmax(0,1fr);gap:6px}
+ .result-choice{font-size:12px;padding:7px 6px;gap:5px}
+ .cd-entry{gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px}
+ .cd-remove{width:32px}
+}
+
+/* v2.4 — consistent 4px spacing scale, multilingual typography and full-width partial result. */
+:root{
+ --font-ui:"Noto Sans","Noto Sans Thai","Noto Sans JP",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
+ --control-height:44px;--control-radius:8px;
+}
+html,body{font-family:var(--font-ui)}
+button,input,select,textarea{font-family:inherit}
+.report-bubble,.report-layout input[type=file]{font-family:var(--font-ui)}
+body{line-height:1.5}
+h1,h2,h3,.event-heading,.app-title,.fixed-single-name{line-height:1.4}
+.app-header{margin-bottom:var(--space-6)}
+.single-body{padding:var(--space-5);gap:var(--space-6)}
+.event-section{gap:var(--space-3)}
+.event-heading{margin:0}
+.days-grid{gap:var(--space-4)}
+.day-header{padding:var(--space-3) var(--space-4)}
+.boo-list{padding:var(--space-3);gap:var(--space-2)}
+.boo-header{padding:var(--space-3);gap:var(--space-2)}
+.boo-content{padding:var(--space-3);display:grid;gap:var(--space-3)}
+.time-info{margin:0;padding:var(--space-2) var(--space-3)}
+.lottery-item{padding:var(--space-3);gap:var(--space-3);margin:0}
+.lottery-item>.member-row{gap:var(--space-2)}
+.round-card{padding:var(--space-3);gap:var(--space-4)}
+.round-header{gap:var(--space-2)}
+.round-fields{gap:var(--space-3)}
+.field{gap:var(--space-2);min-width:0}
+.field label,.field-label{font-size:12px;line-height:1.4;font-weight:600}
+.field input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.field select{
+ min-height:var(--control-height);width:100%;min-width:0;border-radius:var(--control-radius);padding:var(--space-2) var(--space-3);font-size:15px;
+}
+.field textarea{padding:var(--space-3);border-radius:var(--control-radius)}
+.result-options{padding:var(--space-3) 0 0;gap:var(--space-4);margin:var(--space-1) 0 0}
+.result-options legend{padding:0 var(--space-2) 0 0;line-height:1.45}
+.result-choices{gap:var(--space-2)}
+.result-choice{padding:var(--space-2);min-height:var(--control-height)}
+/* Keep the label above the input. Both use the same full-width form rhythm as other fields. */
+.partial-quantity{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:var(--space-2);width:100%;margin:0;padding:0}
+.partial-quantity label{font-size:12px;font-weight:600;color:var(--text2)}
+.partial-quantity input{width:100%;min-height:var(--control-height);font-size:16px}
+.reset-pending-link{min-height:32px;padding:var(--space-1) 0}
+.lot-summary{padding-top:var(--space-3)}
+.entry-footer{padding:var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom))}
+.sticky-actions{gap:var(--space-2)}
+.view-bar{gap:var(--space-2);padding:var(--space-3);margin-bottom:var(--space-3)}
+.stats-strip{gap:var(--space-3);margin-bottom:var(--space-3)}
+.metric{padding:var(--space-3)}
+.vertical-schedule{gap:var(--space-4)}
+.vertical-day-head,.vertical-slot{padding:var(--space-3) var(--space-4);gap:var(--space-3)}
+.vertical-member{padding:var(--space-2) var(--space-3)}
+.sheet-panel{padding:var(--space-5);gap:var(--space-4)}
+.cost-layout,.report-layout{gap:var(--space-5)}
+.cost-input-section{gap:var(--space-3);padding-bottom:var(--space-4)}
+.cd-item,.member-cost-card{padding:var(--space-3);gap:var(--space-3)}
+.cd-entry,.field-grid{gap:var(--space-3)}
+.cd-entry .cd-remove{height:var(--control-height)}
+.cost-summary,.member-cost-grid{gap:var(--space-2)}
+.cost-result{padding:var(--space-4);gap:var(--space-2)}
+.report-layout .sheet-panel{gap:var(--space-4)}
+.report-preview-wrap{padding:var(--space-5);gap:var(--space-4)}
+.report-preview{padding:var(--space-6) var(--space-6) calc(var(--space-8) + var(--space-2));gap:var(--space-4)}
+.report-toolbar{padding:var(--space-3);gap:var(--space-3);margin-top:0}
+.report-buttons,.report-actions{gap:var(--space-2);margin-top:0}
+.report-buttons button,.report-actions button{min-height:var(--control-height)}
+.image-dialog{padding:var(--space-4);gap:var(--space-3)}
+@media(max-width:700px){
+ body{padding:var(--space-4) var(--space-3)}
+ .single-body{padding:var(--space-3);gap:var(--space-6)}
+ .days-grid{gap:var(--space-3)}
+ .day-header{padding:var(--space-3)}
+ .boo-list,.boo-content{padding:var(--space-2)}
+ .lottery-item,.round-card{padding:var(--space-3)}
+ .round-card{gap:var(--space-4)}
+ .round-fields{gap:var(--space-2)}
+ .field input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.field select{font-size:16px;padding:var(--space-2)}
+ .result-options{gap:var(--space-4)}
+ .sheet-panel{padding:var(--space-4);gap:var(--space-4)}
+ .cost-layout,.report-layout{gap:var(--space-4)}
+ .report-preview-wrap{padding:var(--space-3)}
+ .report-preview{padding:var(--space-6) var(--space-4) var(--space-8)}
+ .entry-footer{padding:var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom))}
+ .cd-entry{gap:var(--space-2)}
+}
+@media(max-width:350px){
+ body{padding-inline:var(--space-2)}
+ .single-body,.boo-content,.boo-list,.lottery-item,.round-card{padding:var(--space-2)}
+ .round-fields{gap:var(--space-2)}
+ .report-preview{padding-inline:var(--space-3)}
+}
+
+
+/* v2.5: independent layout/result segments, aligned filters and consistent controls. */
+.view-bar{
+ display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch;
+ gap:var(--space-3);padding:var(--space-4);margin-bottom:var(--space-4);
+ border-radius:var(--radius-lg);
+}
+.view-bar .seg{
+ display:grid;min-width:0;width:100%;max-width:none;align-items:stretch;
+ padding:var(--space-1);gap:var(--space-1);border-radius:10px;
+ background:var(--bg2);overflow:visible;
+}
+.view-bar .schedule-layout-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.view-bar .schedule-result-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.view-bar .seg button{
+ min-width:0;min-height:var(--control-height);padding:var(--space-2) var(--space-1);
+ font-size:13px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;
+ border-radius:6px;
+}
+.view-bar .seg button:not(.active):hover{background:var(--bg3);color:var(--text)}
+.schedule-filters{
+ grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--space-2) var(--space-4);align-items:stretch;
+ border-top:1px solid var(--border);padding-top:var(--space-2);
+}
+.schedule-filters .check-label{
+ min-height:var(--control-height);min-width:0;width:100%;
+ padding:var(--space-2);gap:var(--space-2);font-size:13px;line-height:1.4;
+ overflow-wrap:anywhere;border-radius:var(--control-radius);
+}
+.schedule-filters .check-label:hover{background:var(--bg2)}
+.schedule-filters input[type=checkbox]{margin:0;width:18px;height:18px;flex:0 0 18px}
+.stats-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3);margin-bottom:var(--space-4)}
+.stats-strip .metric{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-2)}
+.stats-strip .metric span{margin:0;overflow-wrap:anywhere;line-height:1.4}
+.stats-strip .metric strong{line-height:1.3}
+.btn-back,.action-row button,.secondary-btn,.small-btn,.btn-delete-single,.btn-view-table,.btn-add-member,.reset-pending-link{min-height:var(--control-height)}
+.action-row{gap:var(--space-3);margin-bottom:var(--space-4)}
+.action-row button{white-space:normal;line-height:1.4;padding:var(--space-2) var(--space-4)}
+.report-toolbar .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+.report-toolbar .seg button{min-width:0;min-height:var(--control-height);white-space:normal;overflow-wrap:anywhere;padding:var(--space-2) var(--space-1)}
+.report-toolbar .inline-actions{gap:var(--space-2)}
+.cd-entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--control-height)}
+.cd-entry .cd-remove{width:var(--control-height);height:var(--control-height)}
+@media(max-width:700px){
+ .view-bar{grid-template-columns:minmax(0,1fr);padding:var(--space-3);gap:var(--space-2)}
+ .stats-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+ .action-row{gap:var(--space-2)}
+ .action-row button{flex:1 1 0;min-width:0;padding:var(--space-2)}
+}
+@media(max-width:420px){
+ .schedule-filters{grid-template-columns:minmax(0,1fr);gap:0}
+ .schedule-filters .check-label{padding:var(--space-2) var(--space-1)}
+ .view-bar .seg button{font-size:13px}
+}
+
+
+/* v2.6 — consistent native dropdown chevrons and round-aware quantity controls. */
+:root{--dropdown-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%236b6b67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root{--dropdown-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23c4c3bc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
+select{
+ -webkit-appearance:none;appearance:none;
+ background-image:var(--dropdown-chevron);background-repeat:no-repeat;
+ background-position:right 12px center;background-size:20px 20px;
+ padding-right:40px!important;cursor:pointer;min-height:var(--control-height);
+}
+select:disabled{cursor:not-allowed;opacity:.65}
+@media(forced-colors:active){select{appearance:auto;background-image:none;padding-right:12px!important}}
+.round-limit-hint{margin:0;line-height:1.5;font-size:12px}
+.round-limit-warning{color:var(--danger);font-weight:600}
+select[aria-invalid="true"]{border-color:var(--danger)}
+.round-total-warning{padding:var(--space-3);border:1px solid var(--danger);border-radius:var(--control-radius);color:var(--danger);font-size:13px;line-height:1.5}
+.round-total-warning p{margin:0}
+.round-total-warning p+p{margin-top:var(--space-2)}
+.auto-cd-card{border-color:var(--border2)}
+.auto-cd-grid.cd-entry{grid-template-columns:repeat(2,minmax(0,1fr))}
+.auto-cd-label{font-size:13px;color:var(--text)}
+.auto-cd-info{margin:0}
+.auto-cd-grid input[readonly]{background:var(--bg3);color:var(--text);cursor:default}
+.type-coverage{min-height:var(--control-height);padding:var(--space-1) 0;line-height:1.45;align-items:center}
+.type-coverage input{margin:0;flex:0 0 16px}
+
+
+/* v2.7 custom member display, compact emoji picker and report typography. */
+.custom-member-control{display:grid;gap:var(--space-2)}
+.custom-member-control>.check-label{min-height:var(--control-height);align-items:center;line-height:1.45;font-size:13px}
+.custom-member-control input[type="checkbox"]{margin:0;flex:0 0 16px}
+.custom-member-detail{gap:var(--space-2)}
+.custom-member-input-row{display:grid;grid-template-columns:minmax(0,1fr) var(--control-height);gap:var(--space-2);align-items:center}
+.emoji-toggle{width:var(--control-height);height:var(--control-height);padding:0;font-size:24px;line-height:1;display:grid;place-items:center}
+.emoji-toggle[aria-expanded="true"]{border-color:var(--pink);color:var(--pink)}
+.emoji-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:4px;padding:8px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--control-radius);max-height:240px;overflow-y:auto}
+.emoji-option{background:transparent;border:0;border-radius:6px;min-height:36px;min-width:0;padding:4px;cursor:pointer;font-size:21px;line-height:1.2;display:grid;place-items:center}
+.emoji-option:hover,.emoji-option:focus-visible{background:var(--bg3)}
+.report-preview{max-width:540px;gap:16px;font-family:"Noto Sans","Noto Sans Thai","Noto Sans JP","Noto Sans CJK JP",system-ui,"Segoe UI","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Arial,sans-serif}
+.report-preview .report-bubble{font-family:inherit;line-height:1.45;max-width:85%;min-width:0}
+.report-name{line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.report-speaker{line-height:1.5;white-space:pre-wrap}
+.report-row{gap:3px;min-width:0}
+
 </style>
 </head>
 <body>
@@ -249,6 +739,7 @@
     </div>
     <div id="singles-container"></div>
     <button class="btn-add-single" id="btn-add-single-main" onclick="addSingle()">＋ เพิ่มซิงเกิลใหม่</button>
+    <div id="entry-footer" class="entry-footer"></div>
   </div>
 </div>
 
@@ -262,6 +753,7 @@
       <button class="btn-save-img" id="btn-save-img-main" onclick="saveAsImage()">⬇ บันทึกเป็นภาพ</button>
       <button class="btn-save-img" id="btn-copy-main" style="background:#4a4a48;" onclick="copyTableToClipboard()">📋 คัดลอกตาราง</button>
     </div>
+    <div id="schedule-controls"></div>
     <div id="capture-area">
       <div style="margin-bottom: 1.5rem;">
         <div class="tbl-page-title">
@@ -276,10 +768,31 @@
   </div>
 </div>
 
+<div class="page" id="page-cost">
+  <div class="app">
+    <div class="page-heading"><button class="btn-back" data-back></button><div><h1 id="cost-title"></h1><small id="cost-subtitle"></small></div></div>
+    <div id="cost-content"></div>
+  </div>
+</div>
+<div class="page" id="page-report">
+  <div class="app">
+    <div class="page-heading"><button class="btn-back" data-back></button><div><h1 id="report-title"></h1><small id="report-subtitle"></small></div></div>
+    <div id="report-content"></div>
+  </div>
+</div>
+<div id="image-overlay" class="image-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="image-title">
+  <div class="image-dialog">
+    <div class="image-dialog-header"><strong id="image-title"></strong><button class="secondary-btn" id="close-image">×</button></div>
+    <p class="help" id="image-hint"></p>
+    <div class="dialog-actions"><button class="btn-view-table" id="download-image"></button><button class="secondary-btn" id="share-image"></button></div>
+    <img id="generated-image" alt="Generated PNG preview"/>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <div class="download-panel" id="download-panel" aria-live="polite"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <script>
 // Helper for JST Conversion
 function toJST(timeStr) {
@@ -484,49 +997,17 @@ function formatDateJA(val) {
   const d = new Date(val + "T12:00:00");
   return `${d.getMonth() + 1}月${d.getDate()}日（${JA_DAYS[d.getDay()]}）`;
 }
-function formatDate(val) {
-  if (lang === "th") return formatDateTH(val);
-  if (lang === "ja") return formatDateJA(val);
-  return formatDateEN(val);
-}
+function formatDate(val) { return translateDate(val); }
 
-const savedLang = localStorage.getItem("sakura_lang");
+const savedLang = (()=>{try{return localStorage.getItem("sakura_lang")}catch{return null}})();
 let lang = TRANSLATIONS[savedLang] ? savedLang : "th";
 
-function t(key, ...args) {
-  const val = TRANSLATIONS[lang][key];
-  return typeof val === "function" ? val(...args) : val;
-}
+function t(key, ...args) { return translateBase(key, ...args); }
 
 function updateLangButtons() {
   document.getElementById("btn-lang-th").classList.toggle("active", lang === "th");
   document.getElementById("btn-lang-en").classList.toggle("active", lang === "en");
   document.getElementById("btn-lang-ja").classList.toggle("active", lang === "ja");
-}
-
-function setLang(l) {
-  lang = l;
-  localStorage.setItem("sakura_lang", l);
-  updateLangButtons();
-  updateStaticUI();
-  data.forEach(s => s.days.forEach(d => { if (d.date) d.dateLabel = formatDate(d.date); }));
-  render();
-  if (document.getElementById("page-table").classList.contains("active") && currentSingleId) {
-    const single = data.find(s => s.id === currentSingleId);
-    if (single) renderTablePage(single);
-  }
-}
-
-function updateStaticUI() {
-  document.getElementById("app-title-text").textContent = t("appTitle");
-  document.getElementById("app-subtitle-text").textContent = t("appSubtitle");
-  document.getElementById("btn-add-single-main").textContent = t("addSingle");
-  document.getElementById("btn-back-main").textContent = t("backBtn");
-  document.getElementById("btn-gcal-main").textContent = t("gcalBtn");
-  document.getElementById("btn-save-img-main").textContent = t("saveImgBtn");
-  document.getElementById("btn-copy-main").textContent = t("copyBtn");
-  document.getElementById("tbl-title-prefix").textContent = t("tblTitlePrefix");
-  document.getElementById("tbl-single-subtitle").textContent = t("appSubtitle");
 }
 
 const BOO_TIMES = [
@@ -539,8 +1020,7 @@ const BOO_TIMES = [
 ];
 
 const MEMBERS = [
-  "Endo Hikari","Ozono Rei","Onuma Akiho","Kousaka Marino","Tamura Hono",
-  "Fujiyoshi Karin","Matsuda Rina","Morita Hikaru","Moriya Rena",
+  "Endo Hikari","Ozono Rei","Onuma Akiho","Kousaka Marino","Fujiyoshi Karin","Morita Hikaru","Moriya Rena",
   "Yamasaki Ten","Ishimori Rika","Endo Riko","Odakura Reina","Kojima Nagisa",
   "Taniguchi Airi","Nakashima Yuzuki","Matono Mio","Mukai Itoha","Murai Yu",
   "Murayama Miu","Yamashita Shizuki","Asai Konomi","Inaguma Hina","Katsumata Haru",
@@ -552,7 +1032,7 @@ const memberColors = {
   "Endo Hikari":      { bg:"#f6e6ff", text:"#7a30a5" },
   "Ozono Rei":        { bg:"#d9cfff", text:"#584d82" },
   "Onuma Akiho":      { bg:"#fffae0", text:"#3ea7c8" },
-  "Kousaka Marino":   { bg:"#8ccc53", text:"#407610" },
+  "Kousaka Marino":   { bg:"#ffe8f0", text:"#46712c" },
   "Tamura Hono":      { bg:"#b1e9fa", text:"#127d9e" },
   "Fujiyoshi Karin":  { bg:"#e2daff", text:"#473881" },
   "Matsuda Rina":     { bg:"#fffade", text:"#0d783e" },
@@ -581,513 +1061,1459 @@ const memberColors = {
   "Yamada Momomi":    { bg:"#e3f8ff", text:"#473687" },
 };
 
-let data = [], singleCount = 0, openSingles = {}, openBoos = {};
-let currentSingleId = null;
-
-function uid() { return Math.random().toString(36).slice(2,9); }
-
-function saveToLocal() {
-  const state = { data, singleCount, openSingles, openBoos, lang };
-  localStorage.setItem("sakura_miit_storage_16th", JSON.stringify(state));
-}
-
-function loadFromLocal() {
-  const saved = localStorage.getItem("sakura_miit_storage_16th");
-  if (saved) {
-    const state = JSON.parse(saved);
-    data = state.data;
-    singleCount = state.singleCount;
-    openSingles = state.openSingles || {};
-    openBoos = state.openBoos || {};
-    if (state.lang && TRANSLATIONS[state.lang]) { lang = state.lang; }
-    return true;
+// Meet Tracker v2.7 — private, local-first data. Optional Google Fonts stylesheet.
+const UI={
+mode:["โหมด","Mode","モード"],simple:["Simple Mode","Simple Mode","簡易モード"],lottery:["Lottery Mode","Lottery Mode","当落モード"],
+simpleHelp:["กรอกจำนวนใบที่ได้จริงโดยตรง","Enter confirmed tickets directly.","当選済みの枚数を直接入力。"],
+lotteryHelp:["เก็บใบที่สมัครและผลแยกตามรอบสมัคร (次)","Track applications and results by lottery round.","応募・当落を応募回（次）ごとに記録。"],
+applied:["สมัคร","Applied","応募"],won:["ได้จริง","Won","当選"],both:["ผลสมัคร","Results","当落"],pending:["รอผล","Pending","結果待ち"],lost:["ไม่ได้เลย","All lost","全落"],allWon:["ได้ครบ","All won","全当"],
+round:["รอบสมัคร","Lottery round","応募回"],roundAdd:["＋ เพิ่มรอบสมัคร","＋ Add application","＋ 応募回を追加"],manual:["ใบที่กรอกโดยตรง","Direct tickets","直接入力分"],convert:["ใช้จำนวนนี้เป็นใบสมัคร","Move direct tickets to application","直接入力分を応募に移す"],convertConfirm:["ย้ายจำนวนใบที่กรอกโดยตรงเป็นใบสมัครที่รอผลหรือไม่?","Move direct tickets to a pending application?","直接入力分を結果待ちの応募に移しますか？"],
+allPendingWon:["ได้ครบทุกผลที่รอ","Mark all pending as won","結果待ちを全当"],allPendingLost:["ไม่ได้ทุกผลที่รอ","Mark all pending as lost","結果待ちを全落"],bulkConfirm:["อัปเดตเฉพาะรายการที่ยังรอผลทั้งหมดหรือไม่?","Update all pending results only?","結果待ちのみ一括更新しますか？"],
+unknown:["ไม่ระบุจำนวน","Unspecified","枚数未指定"],total:["รวม","Total","合計"],tickets:["จำนวนใบ","Tickets","枚数"],days:["วันมีต","Meet days","開催日数"],entries:["รายการ","Bookings","件数"],horizontal:["แนวนอน","Table","表形式"],vertical:["แนวตั้ง","Vertical","縦型"],
+hideDays:["ซ่อนวันที่ไม่มีมีต","Hide empty dates","予定のない日を非表示"],hideSlots:["ซ่อนบุที่ไม่มีมีต","Hide empty slots","予定のない部を非表示"],empty:["ยังไม่มีรายการในมุมมองนี้","No entries in this view","この表示に予定がありません"],
+cost:["คำนวณค่าใช้จ่าย","Calculate Cost","費用計算"],report:["Reportมีต","Meet Report","ミーグリレポ"],price:["ราคาต่อใบ (JPY)","Price per ticket (JPY)","1枚の価格（円）"],shipping:["ค่าจัดส่ง (JPY)","Shipping (JPY)","送料（円）"],fees:["ค่าธรรมเนียม (JPY)","Fees (JPY)","手数料（円）"],currency:["สกุลเงิน","Currency","通貨"],rate:["อัตราแลกเปลี่ยนต่อ 1 JPY","Rate per 1 JPY","1円あたりの換算レート"],rateHint:["กรอกเรทที่จ่ายจริงหรือเรทประมาณการเอง (ไม่ใช่เรทสด)","Enter your exchange rate manually (not live).","実際のレートまたは目安を手入力（リアルタイムではありません）。"],
+costActual:["ยอดจากใบที่ได้จริง","Confirmed ticket cost","当選分の費用"],costMax:["ยอดหากผลที่รอได้ครบ","Maximum if all pending win","結果待ちが全当した場合"],memberBreak:["ค่าใช้จ่ายแยกเมมเบอร์","Cost by member","メンバー別費用"],member:["เมมเบอร์","Member","メンバー"],subtotal:["ค่าใบ","Ticket cost","券代"],unknownCost:["มีรายการไม่ระบุจำนวน จึงยังไม่รวมในค่าใช้จ่าย","Unspecified quantities are not included in the total.","枚数未指定の項目は合計に含まれません。"],priceHint:["กรอกราคาจริงต่อใบของซิงเกิลนี้ก่อนคำนวณ","Enter the actual ticket price for this single.","このシングルの実際の1枚の価格を入力してください。"],estimate:["ประมาณการ","Estimate","概算"],
+reportDetails:["ข้อมูล Report","Report details","レポ情報"],draft:["ฉบับร่าง","Draft","下書き"],newDraft:["＋ Report ใหม่","＋ New report","＋ 新規レポ"],deleteDraft:["ลบ Report","Delete report","レポ削除"],deleteConfirm:["ลบ Reportนี้หรือไม่?","Delete this report?","このレポを削除しますか？"],booking:["เลือกจากตารางที่ได้จริง (ไม่บังคับ)","Choose a confirmed booking (optional)","当選予定から選択（任意）"],custom:["กรอกเอง","Enter manually","手入力"],date:["วันที่","Date","日付"],slot:["บุ","Slot","部"],displayName:["ชื่อของเรา (ไม่บังคับ)","Your name (optional)","自分の名前（任意）"],showTickets:["แสดงจำนวนใบ","Show ticket count","枚数を表示"],photo:["รูปเมมเบอร์","Member photo","メンバー写真"],upload:["อัปโหลดรูป","Upload photo","写真をアップロード"],removePhoto:["ลบรูป / ใช้ตัวอักษร","Remove photo / initials","写真を外す／文字表示"],photoHint:["ใช้รูปที่คุณมีสิทธิ์ใช้งาน รูปจะไม่ถูกอัปโหลดหรือบันทึกโดยเว็บไซต์","Use a photo you have permission to use. It is not uploaded or saved by the site.","使用許可のある写真を選択してください。画像はアップロード・保存されません。"],photoError:["เปิดรูปไม่ได้ กรุณาเลือกรูป JPG/PNG/WebP","Could not read image. Choose JPG/PNG/WebP.","画像を読み込めません。JPG/PNG/WebPを選択してください。"],me:["เรา","Me","自分"],note:["บรรยาย","Narration","補足"],editBubble:["แก้ไขบับเบิ้ล","Edit bubble","吹き出し編集"],placeholder:["พิมพ์ข้อความ…","Type a message…","メッセージを入力…"],fontSize:["ขนาดตัวอักษร","Font size","文字サイズ"],bold:["ตัวหนา","Bold","太字"],generate:["สร้างภาพ PNG","Generate PNG","PNGを作成"],moveUp:["ขึ้น","Up","上へ"],moveDown:["ลง","Down","下へ"],delete:["ลบ","Delete","削除"],duplicate:["ทำซ้ำ","Duplicate","複製"],preview:["ตัวอย่าง Report","Report preview","レポプレビュー"],addBubble:["เพิ่มข้อความ","Add message","メッセージを追加"],localDraft:["บันทึกฉบับร่างในเบราว์เซอร์โดยอัตโนมัติ","Drafts are saved locally in this browser.","下書きはこのブラウザーに自動保存されます。"],imagePreview:["ตัวอย่างภาพ PNG","PNG preview","PNGプレビュー"],imageHint:["กดค้างที่ภาพเพื่อบันทึก (ถ้าเบราว์เซอร์รองรับ) หรือใช้ปุ่มดาวน์โหลด/แชร์","Long-press the image to save (if supported), or use Download / Share.","画像を長押しして保存（対応ブラウザー）またはダウンロード／共有。"],download:["ดาวน์โหลด PNG","Download PNG","PNGを保存"],share:["แชร์ภาพ","Share image","画像を共有"],exportFail:["สร้างภาพไม่สำเร็จ ลองลดความยาวของ Report","Could not generate image. Try a shorter report.","画像を作成できません。レポを短くしてください。"],storageFail:["บันทึกข้อมูลไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์","Local storage unavailable or full. New changes may not persist.","保存容量不足または利用不可。変更が保存されない可能性があります。"],copyDone:["คัดลอกข้อมูลแล้ว","Copied to clipboard","コピーしました"],tz:["เวลาไทย (ICT)","Japan time (JST)","日本時間（JST）"],all:["ทั้งหมด","All","すべて"],back:["← กลับ","← Back","← 戻る"],
+};
+Object.assign(UI,{
+ regularEvent:["Online Meet & Greet","Online Meet & Greet","オンラインミート＆グリート"],
+ typeEvent:["งานออนไลน์ Meet & Greet สำหรับซิงเกิลแบบไทป์ A-D","Online Meet & Greet for Single Types A–D","発売記念オンラインミート＆グリート（個別トーク会）"],
+ report:["เขียน Report มีต","Meet Report","ミーグリレポを書く"],
+ deleteConfirm:["ต้องการลบใช่หรือไม่","Are you sure you want to delete this?","削除してもよろしいですか？"],
+ resultReady:["ผลออกแล้ว","Results announced","当落発表済み"],resultInput:["กรอกจำนวนที่ได้","Enter won tickets","当選枚数を入力"],resetResult:["กลับเป็นรอผล","Set to pending","結果待ちに戻す"],
+ newReport:["เริ่ม Report ใหม่","New report","新規レポ"],resetReport:["เริ่ม Report ใหม่และล้างข้อความปัจจุบันใช่หรือไม่","Start a new report and clear the current messages?","新規レポを作成し、現在の内容を消去しますか？"],
+ unknownDate:["ยังไม่ระบุวันที่","Date not set","日付未設定"],chooseDate:["เลือกวันจัดกิจกรรม","Select event date","開催日を選択"],
+ roundMissing:["ไม่ทราบรอบ","Round unknown","応募回不明"],unknownApplied:["ไม่ทราบจำนวนที่สมัคร","Applied quantity unknown","応募枚数不明"],
+ selectBooking:["เลือกจากตารางมีต","Select a meeting","ミーグリ予定から選択"],otherMember:["สมาชิกอื่นๆ ที่ไม่ได้ลงทะเบียนไว้","Other members not in your schedule","予定に登録していないメンバー"],
+ booking:["เลือกเมมเบอร์จากตารางมีต","Select a member from your schedule","予定からメンバーを選択"],event:["ประเภทมีต","Event type","イベント種別"],
+ addType:["＋ เพิ่มแบบไทป์ A-D","＋ Add Type A–D","＋ Type A–Dを追加"],discPrice:["ราคาต่อแผ่น (JPY)","Price per CD (JPY)","CD1枚の価格（円）"],discQty:["จำนวนแผ่น","CD quantity","購入枚数"],
+ typeSubtotal:["รวมค่าแผ่น Type A–D","Type A–D CD total","Type A–D CD代合計"],regularSubtotal:["รวมค่าใบมีตปกติ","Regular ticket total","通常ミーグリ券代合計"],allCost:["ค่าใช้จ่ายทั้งหมด","Total cost","総費用"],maxCost:["ประมาณการหากได้ใบมีตปกติที่รอผลทั้งหมด","Estimated total if all pending regular tickets win","通常ミーグリの結果待ちが全当した場合の概算"],
+ talkTime:["เวลาคุยโดยประมาณ","Estimated talk time","会話時間の目安"],talkHint:["คำนวณจาก 10 วินาทีต่อใบ เวลาสนทนาจริงอาจน้อยกว่าที่แสดง","Based on 10 seconds per won ticket; actual talk time may be shorter.","当選券1枚につき10秒で計算した目安です。実際の会話時間は短い場合があります。"],
+ typeHint:["กรอกราคาและจำนวนแผ่นที่ซื้อเอง ไม่คำนวณจากจำนวนใบมีต","Enter CD prices and quantities yourself, independent of won tickets.","当選枚数とは別に、CDの価格と購入枚数を入力してください。"],regularMemberCost:["ค่าใบมีตปกติ","Regular ticket cost","通常券代"],typeUnallocated:["ค่า CD Type A–D รวมในยอดทั้งหมด แต่ไม่แยกเป็นค่าใช้จ่ายรายเมมเบอร์","Type A–D CDs are included in the total, not allocated to individual members.","Type A–DのCD代は総額に含み、メンバー別には配分しません。"],
+ incompleteCost:["กรุณากรอกราคาและจำนวนแผ่นให้ครบ รายการที่ยังไม่ครบไม่รวมในยอด","Complete CD prices and quantities; incomplete items are excluded.","CDの価格と枚数を入力してください。未入力項目は合計に含まれません。"],
+ minute:["นาที","min","分"],second:["วินาที","sec","秒"]
+});
+["mode","simple","lottery","simpleHelp","lotteryHelp","manual","convert","convertConfirm","allPendingWon","allPendingLost","bulkConfirm","fees","priceHint","custom","reportDetails","draft","newDraft","deleteDraft","localDraft"].forEach(key=>delete UI[key]);
+Object.assign(UI,{
+ applyQty:["จำนวนใบที่สมัคร","Tickets applied","応募枚数"],
+ chooseQty:["— ไม่ระบุ —","— Unspecified —","— 未指定 —"],
+ customQty:["ระบุจำนวนเอง","Other quantity","枚数を指定"],
+ resultLabel:["ผลการสมัคร","Lottery result","当落結果"],
+ resultAll:["ได้ทั้งหมด","All won","全当"],
+ resultNone:["ไม่ได้ทั้งหมด","All lost","全落"],
+ resultPartial:["สุ่มได้บางส่วน","Some won","一部当選"],
+ partialQty:["สุ่มได้กี่ใบ","Tickets won","当選枚数"]
+});
+// Canonical, editable copy catalog. The companion CSV uses these exact keys.
+const COPY={
+  "ui.back": {
+    "th": "← กลับ",
+    "en": "← Back",
+    "ja": "← 戻る"
+  },
+  "ui.delete": {
+    "th": "ลบ",
+    "en": "Delete",
+    "ja": "削除"
+  },
+  "ui.deleteConfirm": {
+    "th": "ต้องการลบใช่หรือไม่",
+    "en": "Are you sure you want to delete this?",
+    "ja": "削除してもよろしいですか？"
+  },
+  "ui.member": {
+    "th": "เมมเบอร์",
+    "en": "Member",
+    "ja": "メンバー"
+  },
+  "ui.date": {
+    "th": "วันที่",
+    "en": "Date",
+    "ja": "日付"
+  },
+  "ui.slot": {
+    "th": "บุ",
+    "en": "Slot",
+    "ja": "部"
+  },
+  "ui.tickets": {
+    "th": "จำนวนใบ",
+    "en": "Tickets",
+    "ja": "枚数"
+  },
+  "ui.unknown": {
+    "th": "ไม่ระบุจำนวน",
+    "en": "Unspecified",
+    "ja": "枚数未指定"
+  },
+  "ui.unknownDate": {
+    "th": "ยังไม่ระบุวันที่",
+    "en": "Date not set",
+    "ja": "日付未設定"
+  },
+  "ui.chooseDate": {
+    "th": "เลือกวันจัดกิจกรรม",
+    "en": "Select event date",
+    "ja": "開催日を選択"
+  },
+  "ui.regularEvent": {
+    "th": "Online Meet & Greet",
+    "en": "Online Meet & Greet",
+    "ja": "オンラインミート＆グリート"
+  },
+  "ui.typeEvent": {
+    "th": "งานออนไลน์ Meet & Greet สำหรับซีดีแบบไทป์ A-D",
+    "en": "Online Meet & Greet for Single Types A–D",
+    "ja": "発売記念オンラインミート＆グリート（個別トーク会）"
+  },
+  "ui.event": {
+    "th": "ประเภทมีต",
+    "en": "Event type",
+    "ja": "イベント種別"
+  },
+  "ui.applied": {
+    "th": "สมัคร",
+    "en": "Applied",
+    "ja": "応募"
+  },
+  "ui.won": {
+    "th": "สุ่มได้จริง",
+    "en": "Won",
+    "ja": "当選"
+  },
+  "ui.both": {
+    "th": "ผลสมัคร",
+    "en": "Results",
+    "ja": "当落"
+  },
+  "ui.pending": {
+    "th": "รอผล",
+    "en": "Pending",
+    "ja": "結果待ち"
+  },
+  "ui.lost": {
+    "th": "ไม่ได้เลย",
+    "en": "All lost",
+    "ja": "全落"
+  },
+  "ui.round": {
+    "th": "รอบที่สมัคร",
+    "en": "Lottery round",
+    "ja": "応募回"
+  },
+  "ui.roundAdd": {
+    "th": "＋ เพิ่มรอบสมัคร",
+    "en": "＋ Add application",
+    "ja": "＋ 応募回を追加"
+  },
+  "ui.roundMissing": {
+    "th": "ไม่ทราบรอบ",
+    "en": "Round unknown",
+    "ja": "応募回不明"
+  },
+  "ui.unknownApplied": {
+    "th": "ไม่ทราบจำนวนที่สมัคร",
+    "en": "Applied quantity unknown",
+    "ja": "応募枚数不明"
+  },
+  "ui.applyQty": {
+    "th": "จำนวนใบที่สมัคร",
+    "en": "Tickets applied",
+    "ja": "応募枚数"
+  },
+  "ui.chooseQty": {
+    "th": "— ไม่ระบุ —",
+    "en": "— Unspecified —",
+    "ja": "— 未指定 —"
+  },
+  "ui.customQty": {
+    "th": "ระบุจำนวนเอง",
+    "en": "Other quantity",
+    "ja": "枚数を指定"
+  },
+  "ui.resultLabel": {
+    "th": "ผลการสมัคร",
+    "en": "Lottery result",
+    "ja": "当落結果"
+  },
+  "ui.resultAll": {
+    "th": "ได้ทั้งหมด",
+    "en": "All won",
+    "ja": "全当"
+  },
+  "ui.resultNone": {
+    "th": "ไม่ได้ทั้งหมด",
+    "en": "All lost",
+    "ja": "全落"
+  },
+  "ui.resultPartial": {
+    "th": "สุ่มได้บางส่วน",
+    "en": "Some won",
+    "ja": "一部当選"
+  },
+  "ui.partialQty": {
+    "th": "สุ่มได้กี่ใบ",
+    "en": "Tickets won",
+    "ja": "当選枚数"
+  },
+  "ui.resultInput": {
+    "th": "ระบุจำนวนที่ได้",
+    "en": "Enter won tickets",
+    "ja": "当選枚数を入力"
+  },
+  "ui.resetResult": {
+    "th": "กลับเป็นรอผล",
+    "en": "Set to pending",
+    "ja": "結果待ちに戻す"
+  },
+  "ui.horizontal": {
+    "th": "แนวนอน",
+    "en": "Table",
+    "ja": "表形式"
+  },
+  "ui.vertical": {
+    "th": "แนวตั้ง",
+    "en": "Vertical",
+    "ja": "縦型"
+  },
+  "ui.hideDays": {
+    "th": "ซ่อนวันที่ไม่มีมีต",
+    "en": "Hide empty dates",
+    "ja": "予定のない日を非表示"
+  },
+  "ui.hideSlots": {
+    "th": "ซ่อนบุที่ไม่มีมีต",
+    "en": "Hide empty slots",
+    "ja": "予定のない部を非表示"
+  },
+  "ui.empty": {
+    "th": "ยังไม่มีรายการในมุมมองนี้",
+    "en": "No entries in this view",
+    "ja": "この表示に予定がありません"
+  },
+  "ui.days": {
+    "th": "วันมีต",
+    "en": "Meet days",
+    "ja": "開催日数"
+  },
+  "ui.tz": {
+    "th": "เวลาไทย",
+    "en": "Japan time (JST)",
+    "ja": "日本時間（JST）"
+  },
+  "ui.cost": {
+    "th": "เครื่องมือคำนวณ",
+    "en": "Cost Calculator",
+    "ja": "ミーグリ費用計算"
+  },
+  "ui.currency": {
+    "th": "สกุลเงิน",
+    "en": "Currency",
+    "ja": "通貨"
+  },
+  "ui.price": {
+    "th": "ราคาต่อใบ (JPY)",
+    "en": "Price per ticket (JPY)",
+    "ja": "1枚の価格（円）"
+  },
+  "ui.rate": {
+    "th": "อัตราแลกเปลี่ยนต่อ 1 JPY",
+    "en": "Rate per 1 JPY",
+    "ja": "1円あたりの換算レート"
+  },
+  "ui.rateHint": {
+    "th": "กรอกเรทที่จ่ายจริงหรือเรทประมาณการเอง (ไม่ใช่เรทสด)",
+    "en": "Enter your exchange rate manually (not live).",
+    "ja": "実際のレートまたは目安を手入力（リアルタイムではありません）。"
+  },
+  "ui.shipping": {
+    "th": "ค่าจัดส่ง (JPY)",
+    "en": "Shipping (JPY)",
+    "ja": "送料（円）"
+  },
+  "ui.addType": {
+    "th": "＋ เพิ่มแบบไทป์ A-D",
+    "en": "＋ Add Type A–D",
+    "ja": "＋ Type A–Dを追加"
+  },
+  "ui.discPrice": {
+    "th": "ราคาต่อแผ่น (JPY)",
+    "en": "Price per CD (JPY)",
+    "ja": "CD1枚の価格（円）"
+  },
+  "ui.discQty": {
+    "th": "จำนวนแผ่น",
+    "en": "CD quantity",
+    "ja": "購入枚数"
+  },
+  "ui.typeSubtotal": {
+    "th": "รวมค่าแผ่น Type A–D",
+    "en": "Type A–D CD total",
+    "ja": "Type A–D CD代合計"
+  },
+  "ui.regularSubtotal": {
+    "th": "รวมค่าใบมีตปกติ",
+    "en": "Regular ticket total",
+    "ja": "通常ミーグリ券代合計"
+  },
+  "ui.allCost": {
+    "th": "ค่าใช้จ่ายทั้งหมด",
+    "en": "Total cost",
+    "ja": "総費用"
+  },
+  "ui.maxCost": {
+    "th": "ประมาณการหากได้ใบมีตปกติที่รอผลทั้งหมด",
+    "en": "Estimated total if all pending regular tickets win",
+    "ja": "通常ミーグリの結果待ちが全当した場合の概算"
+  },
+  "ui.talkTime": {
+    "th": "เวลาคุยโดยประมาณ",
+    "en": "Estimated talk time",
+    "ja": "会話時間の目安"
+  },
+  "ui.talkHint": {
+    "th": "คำนวณจาก 10 วินาทีต่อใบ เวลาสนทนาจริงอาจน้อยกว่าที่แสดง",
+    "en": "Based on 10 seconds per won ticket; actual talk time may be shorter.",
+    "ja": "当選券1枚につき10秒で計算した目安です。実際の会話時間は短い場合があります。"
+  },
+  "ui.typeHint": {
+    "th": "คิดค่าแผ่นจากจำนวนใบที่สมัคร (1 ใบ = 1 แผ่น) ผลการสุ่มไม่เปลี่ยนค่าแผ่นที่ซื้อแล้ว",
+    "en": "CD cost is based on tickets applied (1 ticket = 1 CD). Lottery results do not change the purchased CD cost.",
+    "ja": "応募枚数（1枚＝CD1枚）で計算します。当落結果によって購入済みのCD代は変わりません。"
+  },
+  "ui.regularMemberCost": {
+    "th": "ค่ามีตแบบปกติ",
+    "en": "Regular ticket cost",
+    "ja": "通常券代"
+  },
+  "ui.typeUnallocated": {
+    "th": "ค่า CD Type A–D รวมในยอดทั้งหมด แต่ไม่แยกเป็นค่าใช้จ่ายรายเมมเบอร์",
+    "en": "Type A–D CDs are included in the total, not allocated to individual members.",
+    "ja": "Type A–DのCD代は総額に含み、メンバー別には配分しません。"
+  },
+  "ui.incompleteCost": {
+    "th": "กรุณากรอกราคาและจำนวนแผ่นให้ครบ รายการที่ยังไม่ครบไม่รวมในยอด",
+    "en": "Complete CD prices and quantities; incomplete items are excluded.",
+    "ja": "CDの価格と枚数を入力してください。未入力項目は合計に含まれません。"
+  },
+  "ui.memberBreak": {
+    "th": "ค่าใช้จ่ายแยกเมมเบอร์",
+    "en": "Cost by member",
+    "ja": "メンバー別費用"
+  },
+  "ui.minute": {
+    "th": "นาที",
+    "en": "min",
+    "ja": "分"
+  },
+  "ui.second": {
+    "th": "วินาที",
+    "en": "sec",
+    "ja": "秒"
+  },
+  "ui.unknownCost": {
+    "th": "มีรายการไม่ระบุจำนวน จึงยังไม่รวมในค่าใช้จ่าย",
+    "en": "Unspecified quantities are not included in the total.",
+    "ja": "枚数未指定の項目は合計に含まれません。"
+  },
+  "ui.report": {
+    "th": "เขียน Report มีต",
+    "en": "Meet Report",
+    "ja": "ミーグリレポを書く"
+  },
+  "ui.selectBooking": {
+    "th": "เลือกจากตารางมีต",
+    "en": "Select a meeting",
+    "ja": "ミーグリ予定から選択"
+  },
+  "ui.otherMember": {
+    "th": "สมาชิกอื่นๆ ที่ไม่ได้ลงทะเบียนไว้",
+    "en": "Other members not in your schedule",
+    "ja": "予定に登録していないメンバー"
+  },
+  "ui.booking": {
+    "th": "เลือกเมมเบอร์จากตารางมีต",
+    "en": "Select a member from your schedule",
+    "ja": "予定からメンバーを選択"
+  },
+  "ui.displayName": {
+    "th": "ชื่อของเรา (ไม่บังคับ)",
+    "en": "Your name (optional)",
+    "ja": "自分の名前（任意）"
+  },
+  "ui.showTickets": {
+    "th": "แสดงจำนวนใบ",
+    "en": "Show ticket count",
+    "ja": "枚数を表示"
+  },
+  "ui.photo": {
+    "th": "รูปเมมเบอร์",
+    "en": "Member photo",
+    "ja": "メンバー写真"
+  },
+  "ui.photoHint": {
+    "th": "รูปจะไม่ถูกอัปโหลดหรือบันทึกโดยเว็บไซต์",
+    "en": "Use a photo you have permission to use. It is not uploaded or saved by the site.",
+    "ja": "使用許可のある写真を選択してください。画像はアップロード・保存されません。"
+  },
+  "ui.photoError": {
+    "th": "เปิดรูปไม่ได้ กรุณาเลือกรูป JPG/PNG/WebP",
+    "en": "Could not read image. Choose JPG/PNG/WebP.",
+    "ja": "画像を読み込めません。JPG/PNG/WebPを選択してください。"
+  },
+  "ui.removePhoto": {
+    "th": "ลบรูป / ใช้ตัวอักษร",
+    "en": "Remove photo / initials",
+    "ja": "写真を外す／文字表示"
+  },
+  "ui.me": {
+    "th": "เรา",
+    "en": "Me",
+    "ja": "自分"
+  },
+  "ui.note": {
+    "th": "บรรยาย",
+    "en": "Narration",
+    "ja": "補足"
+  },
+  "ui.editBubble": {
+    "th": "แก้ไขบับเบิ้ล",
+    "en": "Edit bubble",
+    "ja": "吹き出し編集"
+  },
+  "ui.placeholder": {
+    "th": "พิมพ์ข้อความ…",
+    "en": "Type a message…",
+    "ja": "メッセージを入力…"
+  },
+  "ui.fontSize": {
+    "th": "ขนาดตัวอักษร",
+    "en": "Font size",
+    "ja": "文字サイズ"
+  },
+  "ui.bold": {
+    "th": "ตัวหนา",
+    "en": "Bold",
+    "ja": "太字"
+  },
+  "ui.generate": {
+    "th": "สร้างภาพ PNG",
+    "en": "Generate PNG",
+    "ja": "PNGを作成"
+  },
+  "ui.moveUp": {
+    "th": "ขึ้น",
+    "en": "Up",
+    "ja": "上へ"
+  },
+  "ui.moveDown": {
+    "th": "ลง",
+    "en": "Down",
+    "ja": "下へ"
+  },
+  "ui.duplicate": {
+    "th": "ทำซ้ำ",
+    "en": "Duplicate",
+    "ja": "複製"
+  },
+  "ui.preview": {
+    "th": "ตัวอย่าง Report",
+    "en": "Report preview",
+    "ja": "レポプレビュー"
+  },
+  "ui.addBubble": {
+    "th": "เพิ่มข้อความ",
+    "en": "Add message",
+    "ja": "メッセージを追加"
+  },
+  "ui.newReport": {
+    "th": "เริ่ม Report ใหม่",
+    "en": "New report",
+    "ja": "新規レポ"
+  },
+  "ui.resetReport": {
+    "th": "เริ่ม Report ใหม่และล้างข้อความปัจจุบันใช่หรือไม่",
+    "en": "Start a new report and clear the current messages?",
+    "ja": "新規レポを作成し、現在の内容を消去しますか？"
+  },
+  "ui.imageHint": {
+    "th": "กดค้างที่ภาพเพื่อบันทึก (ถ้าเบราว์เซอร์รองรับ) หรือใช้ปุ่มดาวน์โหลด/แชร์",
+    "en": "Long-press the image to save (if supported), or use Download / Share.",
+    "ja": "画像を長押しして保存（対応ブラウザー）またはダウンロード／共有。"
+  },
+  "ui.imagePreview": {
+    "th": "ตัวอย่างภาพ PNG",
+    "en": "PNG preview",
+    "ja": "PNGプレビュー"
+  },
+  "ui.download": {
+    "th": "ดาวน์โหลด PNG",
+    "en": "Download PNG",
+    "ja": "PNGを保存"
+  },
+  "ui.share": {
+    "th": "แชร์ภาพ",
+    "en": "Share image",
+    "ja": "画像を共有"
+  },
+  "ui.exportFail": {
+    "th": "สร้างภาพไม่สำเร็จ ลองลดความยาวของ Report",
+    "en": "Could not generate image. Try a shorter report.",
+    "ja": "画像を作成できません。レポを短くしてください。"
+  },
+  "ui.storageFail": {
+    "th": "บันทึกข้อมูลไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์",
+    "en": "Local storage unavailable or full. New changes may not persist.",
+    "ja": "保存容量不足または利用不可。変更が保存されない可能性があります。"
+  },
+  "ui.copyDone": {
+    "th": "คัดลอกข้อมูลแล้ว",
+    "en": "Copied to clipboard",
+    "ja": "コピーしました"
+  },
+  "ui.typeShort": {
+    "th": "Type A–D",
+    "en": "Type A–D",
+    "ja": "Type A–D"
+  },
+  "ui.typeTag": {
+    "th": "A-D",
+    "en": "A-D",
+    "ja": "A-D"
+  },
+  "ui.langTh": {
+    "th": "ไทย",
+    "en": "ไทย",
+    "ja": "ไทย"
+  },
+  "ui.langEn": {
+    "th": "EN",
+    "en": "EN",
+    "ja": "EN"
+  },
+  "ui.langJa": {
+    "th": "日本語",
+    "en": "日本語",
+    "ja": "日本語"
+  },
+  "base.appTitle": {
+    "th": "Sakurazaka46 Online Meet & Greet Tracker",
+    "en": "Sakurazaka46 Online Meet & Greet Tracker",
+    "ja": "Sakurazaka46 Online Meet & Greet Tracker"
+  },
+  "base.appSubtitle": {
+    "th": "16th Single『愛MUST BE』",
+    "en": "16th Single『愛MUST BE』",
+    "ja": "16th Single『愛MUST BE』"
+  },
+  "base.clearSingle": {
+    "th": "ล้างข้อมูล",
+    "en": "Clear",
+    "ja": "クリア"
+  },
+  "base.confirmClear": {
+    "th": "ล้างข้อมูลเมมเบอร์ทั้งหมดในซิงเกิลนี้?",
+    "en": "Clear all member entries in this single?",
+    "ja": "このシングルのメンバー入力をすべてクリアしますか？"
+  },
+  "base.addMember": {
+    "th": "＋ เพิ่มเมมเบอร์",
+    "en": "＋ Add Member",
+    "ja": "＋ メンバーを追加"
+  },
+  "base.viewTable": {
+    "th": "ดูตารางมีต",
+    "en": "♥ View Schedule",
+    "ja": "ミーグリ表を見る"
+  },
+  "base.backBtn": {
+    "th": "← กลับไปแก้ไข",
+    "en": "← Back to Edit",
+    "ja": "← 編集に戻る"
+  },
+  "base.saveImgBtn": {
+    "th": "⬇ บันทึกเป็นภาพ",
+    "en": "⬇ Save as Image",
+    "ja": "⬇ 画像として保存"
+  },
+  "base.copyBtn": {
+    "th": "คัดลอกตาราง",
+    "en": "Copy Table",
+    "ja": "表をコピー"
+  },
+  "base.tblTitlePrefix": {
+    "th": "ตารางมีตทั้งหมดของ",
+    "en": "Meet & Greet Schedule —",
+    "ja": "ミーグリ予定表 —"
+  },
+  "base.colDay": {
+    "th": "จำนวนวันที่เข้าร่วม",
+    "en": "Days Attended",
+    "ja": "参加日数"
+  },
+  "base.addSingle": {
+    "th": "＋ เพิ่มซิงเกิลใหม่",
+    "en": "＋ Add New Single",
+    "ja": "＋ シングルを追加"
+  },
+  "base.gcalBtn": {
+    "th": "📅 เพิ่มใน Google Calendar",
+    "en": "📅 Add to Google Calendar",
+    "ja": "📅 Google Calendar に追加"
+  },
+  "base.dayLabel": {
+    "th": "ครั้งที่ {n}",
+    "en": "Session {n}",
+    "ja": "第{n}日程"
+  },
+  "base.booLabel": {
+    "th": "บุ {n}",
+    "en": "Round {n}",
+    "ja": "{n}部"
+  },
+  "base.timeInfo": {
+    "th": "⏱ ตรวจบัตร {entry} น.  ·  คุย {start} – {end}",
+    "en": "⏱ Check-in {entry}  ·  Start {start} – {end} (JST)",
+    "ja": "⏱ 受付 {entry}  ·  開始 {start} – {end} (JST)"
+  },
+  "base.entryTime": {
+    "th": "{entry} น.",
+    "en": "{entry} (JST)",
+    "ja": "{entry} (JST)"
+  },
+  "base.sheetUnit.one": {
+    "th": "{n} ใบ",
+    "en": "{n} sheet",
+    "ja": "{n}枚"
+  },
+  "base.sheetUnit.other": {
+    "th": "{n} ใบ",
+    "en": "{n} sheets",
+    "ja": "{n}枚"
+  },
+  "base.scheduleTimeSuffix": {
+    "th": "(เวลาไทย)",
+    "en": "",
+    "ja": ""
+  },
+  "date.format": {
+    "th": "วัน{weekday}ที่ {day} {month}",
+    "en": "{weekday}, {month} {day}",
+    "ja": "{month}月{day}日（{weekday}）"
+  },
+  "date.weekday.0": {
+    "th": "อาทิตย์",
+    "en": "Sunday",
+    "ja": "日"
+  },
+  "date.weekday.1": {
+    "th": "จันทร์",
+    "en": "Monday",
+    "ja": "月"
+  },
+  "date.weekday.2": {
+    "th": "อังคาร",
+    "en": "Tuesday",
+    "ja": "火"
+  },
+  "date.weekday.3": {
+    "th": "พุธ",
+    "en": "Wednesday",
+    "ja": "水"
+  },
+  "date.weekday.4": {
+    "th": "พฤหัสบดี",
+    "en": "Thursday",
+    "ja": "木"
+  },
+  "date.weekday.5": {
+    "th": "ศุกร์",
+    "en": "Friday",
+    "ja": "金"
+  },
+  "date.weekday.6": {
+    "th": "เสาร์",
+    "en": "Saturday",
+    "ja": "土"
+  },
+  "date.month.1": {
+    "th": "มกราคม",
+    "en": "January",
+    "ja": "1"
+  },
+  "date.month.2": {
+    "th": "กุมภาพันธ์",
+    "en": "February",
+    "ja": "2"
+  },
+  "date.month.3": {
+    "th": "มีนาคม",
+    "en": "March",
+    "ja": "3"
+  },
+  "date.month.4": {
+    "th": "เมษายน",
+    "en": "April",
+    "ja": "4"
+  },
+  "date.month.5": {
+    "th": "พฤษภาคม",
+    "en": "May",
+    "ja": "5"
+  },
+  "date.month.6": {
+    "th": "มิถุนายน",
+    "en": "June",
+    "ja": "6"
+  },
+  "date.month.7": {
+    "th": "กรกฎาคม",
+    "en": "July",
+    "ja": "7"
+  },
+  "date.month.8": {
+    "th": "สิงหาคม",
+    "en": "August",
+    "ja": "8"
+  },
+  "date.month.9": {
+    "th": "กันยายน",
+    "en": "September",
+    "ja": "9"
+  },
+  "date.month.10": {
+    "th": "ตุลาคม",
+    "en": "October",
+    "ja": "10"
+  },
+  "date.month.11": {
+    "th": "พฤศจิกายน",
+    "en": "November",
+    "ja": "11"
+  },
+  "date.month.12": {
+    "th": "ธันวาคม",
+    "en": "December",
+    "ja": "12"
+  },
+  "ui.roundCap": {
+    "th": "สมัครได้สูงสุด {n} ใบ",
+    "en": "Up to {n} tickets",
+    "ja": "最大{n}枚まで応募可能"
+  },
+  "ui.roundOverShort": {
+    "th": "เกินจำนวน",
+    "en": "Over limit",
+    "ja": "上限超過"
+  },
+  "ui.roundOver": {
+    "th": "จำนวนใบเดิมเกินเพดานที่เหลือ ({n} ใบ) กรุณาตรวจสอบ",
+    "en": "Previous quantity exceeds the remaining limit ({n} tickets). Please check.",
+    "ja": "入力済みの枚数が残りの上限（{n}枚）を超えています。ご確認ください。"
+  },
+  "ui.roundTotalOver": {
+    "th": "รอบที่ {round}: สมัคร {n} ใบ เกินยอดรวมสูงสุด {max} ใบ",
+    "en": "Round {round}: {n} tickets applied, exceeding the total limit of {max}.",
+    "ja": "第{round}次：応募{n}枚、合計上限{max}枚を超えています。"
+  },
+  "ui.typeAuto": {
+    "th": "คำนวณจากจำนวนใบที่สมัคร",
+    "en": "Calculated from applications",
+    "ja": "応募枚数から自動計算"
+  },
+  "ui.typeAutoCount": {
+    "th": "จำนวนแผ่นจากใบสมัคร: {n} แผ่น",
+    "en": "CDs from applications: {n}",
+    "ja": "応募分のCD：{n}枚"
+  },
+  "ui.typeAutoCovered": {
+    "th": "จากใบสมัคร {n} แผ่น (รวมในรายการที่กรอกเองแล้ว {covered} แผ่น)",
+    "en": "{n} CDs from applications ({covered} already included in manual entries).",
+    "ja": "応募分{n}枚（手入力の内訳に{covered}枚含む）"
+  },
+  "ui.typeCovered": {
+    "th": "เป็นแผ่นที่นับจากใบสมัครแล้ว (ไม่นับซ้ำ)",
+    "en": "Already counted from applications (avoid duplication)",
+    "ja": "応募分のCDに含まれる（重複計上しない）"
+  },
+  "ui.changeMemberDisplay": {
+    "th": "เปลี่ยนชื่อเมมเบอร์ที่แสดง",
+    "en": "Change displayed member name",
+    "ja": "メンバーの表示名を変更"
+  },
+  "ui.memberDisplayName": {
+    "th": "ชื่อเมมเบอร์ที่แสดง",
+    "en": "Member display name",
+    "ja": "メンバーの表示名"
+  },
+  "ui.memberDisplayPlaceholder": {
+    "th": "เช่น 天ちゃん หรือ 🌸",
+    "en": "e.g. Ten-chan or 🌸",
+    "ja": "例：天ちゃん、🌸"
+  },
+  "ui.emojiPicker": {
+    "th": "เลือกอีโมจิ",
+    "en": "Choose emoji",
+    "ja": "絵文字を選択"
   }
-  return false;
+};
+function trText(key,params={}){
+ const template=COPY[key]?.[lang]??COPY[key]?.en;
+ if(typeof template!=="string")return undefined;
+ return template.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g,(whole,name)=>Object.hasOwn(params,name)?String(params[name]):whole)
+}
+const L=k=>trText("ui."+k)??UI[k]?.[{th:0,en:1,ja:2}[lang]]??k;
+function translateBase(key,...args){
+ const [first,second]=args;
+ let result;
+ if(key==="dayLabel"||key==="booLabel")result=trText("base."+key,{n:first});
+ else if(key==="sheetUnit")result=trText("base.sheetUnit."+(Number(first)===1?"one":"other"),{n:first});
+ else if(key==="entryTime")result=trText("base.entryTime",{entry:lang==="th"?first:toJST(first)});
+ else if(key==="timeInfo"){
+   const [start,end]=second.split(" – "),convert=lang==="th"?v=>v:toJST;
+   result=trText("base.timeInfo",{entry:convert(first),start:convert(start),end:convert(end)})
+ }else result=trText("base."+key);
+ if(result!==undefined)return result;
+ const fallback=TRANSLATIONS[lang][key];return typeof fallback==="function"?fallback(...args):fallback
+}
+function translateDate(value){
+ if(!value)return "";const d=new Date(value+"T12:00:00");if(Number.isNaN(d.getTime()))return "";
+ return trText("date.format",{weekday:trText("date.weekday."+d.getDay()),day:d.getDate(),month:trText("date.month."+(d.getMonth()+1))})
 }
 
-function getMemberColor(name) { return memberColors[name] || { bg:"#f5f5f4", text:"#6b6b67" }; }
-
-function newSingle() {
-  if (singleCount === 0) singleCount = 15;
-  singleCount++;
-  const defaultDates = TRANSLATIONS[lang].defaultDates;
-  return {
-    id: uid(),
-    name: `${t("defaultSingleName")} ${singleCount}`,
-    days: defaultDates.map((dd, i) => ({
-      id: uid(),
-      label: t("dayLabel", i + 1),
-      date: dd.value,
-      dateLabel: dd.label,
-      boos: BOO_TIMES.map(() => ({ id: uid(), members: [] }))
-    }))
-  };
+const $=id=>document.getElementById(id);
+const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const btn=(label,action,cls="secondary-btn")=>{const b=node("button",cls,label);b.type="button";b.onclick=action;return b};
+const fmt=n=>Number(n).toLocaleString(lang==="ja"?"ja-JP":lang==="th"?"th-TH":"en-US",{maximumFractionDigits:2});
+const yen=n=>"¥"+fmt(n);
+const qty=n=>Number.isInteger(n)&&n>=0?n:0;
+const positive=n=>Number.isInteger(n)&&n>0;
+const uid=()=>globalThis.crypto?.randomUUID?.()??Math.random().toString(36).slice(2)+Date.now().toString(36);
+const V4_KEY="sakura_miit_storage_v4";
+const V3_KEY="sakura_miit_storage_v3";
+const V2_KEY="sakura_miit_storage_v2";
+// Store times in ICT consistently with the original regular event.
+const TYPE_TIMES=[{num:1,entry:"9:45",chat:"10:00 – 11:00"},{num:2,entry:"11:15",chat:"11:30 – 12:30"},{num:3,entry:"12:45",chat:"13:00 – 14:00"},{num:4,entry:"14:15",chat:"14:30 – 15:30"}];
+const LEGACY_KEY="sakura_miit_storage_16th";
+let data=[],singleCount=0,openSingles={},openBoos={},lastMember="",currentSingleId=null,activePage="entry",activeBubbleId=null,reportSession=null,reportSingleId=null;
+let imageBlob=null,imageUrl=null,imageFilename="",storageWarned=false;
+function showToast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
+function saveToLocal(){
+ try{localStorage.setItem(V4_KEY,JSON.stringify({version:4,data,singleCount,openBoos,lastMember,lang}));storageWarned=false;return true}
+ catch(e){if(!storageWarned){storageWarned=true;showToast(L("storageFail"))}return false}
 }
-
-function addSingle() { const s = newSingle(); data.push(s); openSingles[s.id] = true; render(); }
-function clearSingle(sid) {
-  if (!confirm(t("confirmClear"))) return;
-  const single = data.find(s => s.id === sid);
-  if (!single) return;
-  single.days.forEach(day => day.boos.forEach(boo => { boo.members = []; }));
-  Object.keys(openBoos).forEach(key => {
-    if (key.startsWith(`${sid}-`)) delete openBoos[key];
+function allDays(s){return [...s.days,s.specialDay]}
+function events(s){return [{id:"regular",title:L("regularEvent"),days:s.days,times:BOO_TIMES,view:s.view},{id:"type",title:L("typeEvent"),days:[s.specialDay],times:TYPE_TIMES,view:s.view}]}
+function displayDate(d){return d?formatDate(d):L("unknownDate")}
+function normalizeMember(m){
+ m.applications=Array.isArray(m.applications)?m.applications:[];
+ if(typeof m.manual!=="boolean"&&"sheets" in m)m.manual=true;
+ if(m.manual){m.applications.unshift({id:uid(),round:null,applied:null,won:positive(m.sheets)?m.sheets:null,resultOpen:true,legacyUnknown:!positive(m.sheets)})}
+ delete m.manual;delete m.sheets;
+ m.applications.forEach(a=>{a.id=a.id||uid();a.applied=positive(a.applied)?a.applied:null;a.won=Number.isInteger(a.won)&&a.won>=0?a.won:null;a.round=positive(a.round)?a.round:null;a.resultMode=a.won===0?"none":a.won!==null&&a.applied!==null&&a.won===a.applied?"all":a.won!==null?"partial":a.resultMode==="partial"?"partial":"";delete a.resultOpen;});
+}
+function normalizeData(){
+ data.forEach(s=>{
+   if(data.length===1||/^(?:Single|ซิงเกิล|シングル)\s*16$/i.test(s.name||""))s.name=t("appSubtitle");
+   delete s.mode;
+   s.view={layout:"table",hideDays:false,hideSlots:false,kind:"won",...(s.view||{})};
+   s.cost={price:"1200",shipping:"0",currency:"JPY",rate:"1",types:[],typeAutoPrice:"2000",...(s.cost||{})};
+   if(s.cost.price===""||s.cost.price==null)s.cost.price="1200";delete s.cost.fees;
+   if(!Array.isArray(s.cost.types))s.cost.types=[];
+   if(s.cost.typeAutoPrice==null)s.cost.typeAutoPrice="2000";
+   s.cost.types.forEach(item=>{if(typeof item.coversTracked!=="boolean")item.coversTracked=true});
+   delete s.reports; // v2.2 does not persist reports; previous storage versions remain intact
+   if(!s.specialDay)s.specialDay={id:uid(),date:"",boos:TYPE_TIMES.map(()=>({id:uid(),members:[]}))};
+   allDays(s).forEach(d=>{d.dateLabel=displayDate(d.date);d.boos.forEach(b=>b.members.forEach(m=>{normalizeMember(m);if(!lastMember&&MEMBERS.includes(m.name))lastMember=m.name}))});
+ })
+}
+function loadFromLocal(){
+ for(const key of [V4_KEY,V3_KEY,V2_KEY,LEGACY_KEY]){
+  try{const saved=localStorage.getItem(key);if(!saved)continue;const state=JSON.parse(saved);if(!Array.isArray(state.data)||!state.data.length)continue;
+    data=state.data;singleCount=state.singleCount||16;openBoos=state.openBoos||{};lastMember=state.lastMember||"";if(TRANSLATIONS[state.lang])lang=state.lang;normalizeData();return true
+  }catch(e){console.warn("Could not load saved data",e)}
+ }return false
+}
+function currentSingle(){return data.find(s=>s.id===currentSingleId)}
+function newSingle(){
+  if(singleCount===0)singleCount=15;singleCount++;
+  const s={id:uid(),name:t("appSubtitle"),days:TRANSLATIONS[lang].defaultDates.map((d,i)=>({id:uid(),label:t("dayLabel",i+1),date:d.value,dateLabel:d.label,boos:BOO_TIMES.map(()=>({id:uid(),members:[]}))}))};
+  data.push(s);normalizeData();openSingles[s.id]=true;return s
+}
+function addSingle(){newSingle();render()}
+function getMemberColor(name){return memberColors[name]||{bg:"#f5f5f4",text:"#6b6b67"}}
+function confirmed(m){return m.applications.reduce((n,a)=>n+qty(a.won),0)}
+function applied(m){return m.applications.reduce((n,a)=>n+qty(a.applied),0)}
+function pending(m){return m.applications.reduce((n,a)=>n+(a.won===null?qty(a.applied):0),0)}
+function unknown(m){return m.applications.some(a=>a.legacyUnknown)}
+function eachMember(s,fn){allDays(s).forEach((d,di)=>d.boos.forEach((b,bi)=>b.members.forEach(m=>fn(m,d,b,di,bi,d===s.specialDay?"type":"regular"))))}
+function getTotals(s){
+ const o={confirmed:0,regularConfirmed:0,typeConfirmed:0,applied:0,pending:0,regularPending:0,unknown:0,entries:0,days:0,members:new Map()};
+ eachMember(s,(m,d,b,di,bi,event)=>{const c=confirmed(m),p=pending(m);o.confirmed+=c;o.applied+=applied(m);o.pending+=p;o.unknown+=unknown(m)?1:0;if(event==="regular"){o.regularConfirmed+=c;o.regularPending+=p}else o.typeConfirmed+=c;
+ if(c>0||unknown(m))o.entries++;
+ if(c>0||unknown(m)||p>0){const x=o.members.get(m.name)||{name:m.name,count:0,regular:0,type:0,unknown:0,pending:0};x.count+=c;x[event]+=c;x.unknown+=unknown(m)?1:0;x.pending+=p;o.members.set(m.name,x)}});
+ o.days=allDays(s).filter(d=>d.boos.some(b=>b.members.some(m=>confirmed(m)>0||unknown(m)))).length;return o
+}
+function kind(s){return s.view.kind}
+function defaultScheduleKind(s){
+  let hasResult=false;
+  eachMember(s,m=>{if(m.applications.some(a=>(Number.isInteger(a.won)&&a.won>=0)||a.legacyUnknown))hasResult=true});
+  return hasResult?"won":"applied";
+}
+function visibleMember(m,k){return k==="won"?confirmed(m)>0||unknown(m):k==="applied"?m.applications.some(a=>a.applied!==null):m.applications.length>0}
+function countLabel(m,k){
+ if(k==="won")return confirmed(m)>0?t("sheetUnit",confirmed(m))+(unknown(m)?" + ?":""):L("unknown");
+ if(k==="applied")return t("sheetUnit",applied(m));
+ const a=applied(m),tracked=m.applications.filter(x=>x.applied!==null).reduce((n,x)=>n+qty(x.won),0),untracked=m.applications.filter(x=>x.applied===null).reduce((n,x)=>n+qty(x.won),0),p=pending(m);
+ return [a?tracked+"/"+a+(p?" · "+L("pending")+" "+p:""):"",untracked?L("won")+" "+t("sheetUnit",untracked)+" ("+L("unknownApplied")+")":"",unknown(m)?L("unknown"):""].filter(Boolean).join(" · ")||L("pending")
+}
+function displayEntries(b,k){return b.members.filter(m=>visibleMember(m,k))}
+function labelFor(m,k){return m.name+" ["+countLabel(m,k)+"]"}
+function hasDay(d,k){return d.boos.some(b=>displayEntries(b,k).length)}
+function findMember(s,di,bi,id){return s.days[di].boos[bi].members.find(m=>m.id===id)}
+// Official application limits supplied by the site owner. These apply to regular meet & greets only.
+const CHECK_ROUND_TOTAL=true;
+function roundLimit(round){return positive(round)?round===1?3:round===2?9:15:null}
+function applicationCap(s,d,b,m,a){
+ if(d===s.specialDay)return null;
+ const max=roundLimit(a.round);if(max===null)return null;
+ const other=b.members.filter(x=>x.name===m.name).flatMap(x=>x.applications).filter(x=>x!==a&&x.round===a.round).reduce((n,x)=>n+qty(x.applied),0);
+ return Math.max(0,max-other);
+}
+let roundObservers=[];
+function notifyRoundObservers(s){for(const {single,update} of roundObservers)if(single===s)update()}
+function regularRoundTotals(s){
+ const result=new Map();
+ eachMember(s,(m,d,b,di,bi,event)=>{if(event==="regular")for(const a of m.applications)if(roundLimit(a.round)!==null)result.set(a.round,(result.get(a.round)||0)+qty(a.applied))});
+ return result;
+}
+function nextRound(m){return Math.max(0,...m.applications.map(a=>qty(a.round)))+1}
+function addApplication(m){m.applications.push({id:uid(),round:nextRound(m),applied:1,won:null,resultMode:""})}
+function numberField(value,onChange,{min=0,max=999999,placeholder="",step=1,label="",live=false}={}){
+  const i=node("input");i.type="number";i.min=min;i.max=max;i.step=step;i.value=value??"";i.placeholder=placeholder;if(label)i.setAttribute("aria-label",label);i.inputMode=step===1?"numeric":"decimal";
+  const parse=()=>{let v=i.value===""?null:Number(i.value);if(v!==null){if(!Number.isFinite(v))v=null;else v=Math.min(Number(i.max),Math.max(Number(i.min),step===1?Math.floor(v):v))}return v};if(live)i.oninput=()=>onChange(parse());i.onchange=()=>{const v=parse();i.value=v??"";onChange(v)};return i
+}
+function field(label,control){const e=node("div","field"),l=node("label",null,label);if(!control.id)control.id="f-"+uid();l.htmlFor=control.id;e.append(l,control);return e}
+function select(options,value,onChange){
+  const s=node("select");options.forEach(o=>{const op=node("option",null,typeof o==="string"?o:o.label);op.value=typeof o==="string"?o:o.value;s.append(op)});s.value=value??"";s.onchange=()=>onChange(s.value);return s
+}
+function segment(opts,value,onChange){const el=node("div","seg");opts.forEach(([v,l])=>{const b=btn(l,()=>onChange(v),v===value?"active":"");b.setAttribute("aria-pressed",String(v===value));el.append(b)});return el}
+function check(label,checked,onChange){const l=node("label","check-label"),i=node("input");i.type="checkbox";i.checked=!!checked;i.onchange=()=>onChange(i.checked);l.append(i,document.createTextNode(label));return l}
+function metric(label,value,highlight=false){const el=node("div","metric"+(highlight?" highlight":""));el.append(node("span",null,label),node("strong",null,value));return el}
+function updateStaticUI(){
+  $("app-title-text").textContent=t("appTitle");$("app-subtitle-text").textContent=t("appSubtitle");
+  $("btn-add-single-main").textContent=t("addSingle");$("btn-back-main").textContent=t("backBtn");
+  $("btn-save-img-main").textContent=t("saveImgBtn");$("btn-copy-main").textContent=t("copyBtn");
+  $("btn-gcal-main").textContent=t("gcalBtn");
+  document.querySelectorAll("[data-back]").forEach(b=>{b.textContent=L("back");b.onclick=()=>showPage("entry")});
+  $("cost-title").textContent=L("cost");$("report-title").textContent=L("report");
+  $("image-title").textContent=L("imagePreview");$("image-hint").textContent=L("imageHint");$("download-image").textContent=L("download");$("share-image").textContent=L("share");
+  document.documentElement.lang=lang;document.title=t("appTitle");$("generated-image").alt=L("imagePreview");$("btn-lang-th").textContent=L("langTh");$("btn-lang-en").textContent=L("langEn");$("btn-lang-ja").textContent=L("langJa");
+}
+function setLang(l){lang=l;data.forEach(s=>{if(data.length===1)s.name=t("appSubtitle");allDays(s).forEach(d=>d.dateLabel=displayDate(d.date))});updateLangButtons();updateStaticUI();render();
+  if(activePage==="table")renderSchedule();if(activePage==="cost")renderCost();if(activePage==="report")renderReport();
+}
+function showPage(page){activePage=page;document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));window.scrollTo(0,0);if(page==="entry")render()}
+function clearSingle(s){if(!confirm(L("deleteConfirm")+" ("+t("confirmClear")+")"))return;allDays(s).forEach(d=>d.boos.forEach(b=>b.members=[]));Object.keys(openBoos).forEach(k=>{if(k.startsWith(s.id+"-"))delete openBoos[k]});render()}
+function makeMember(s,d,b,m,onChanged){
+ const outer=node("div","lottery-item"),r=node("div","member-row");
+ const names=MEMBERS.includes(m.name)?MEMBERS:[m.name,...MEMBERS],ns=select(names,m.name,v=>{m.name=v;lastMember=v;render()});ns.className="sel-name";ns.setAttribute("aria-label",L("member"));
+ const del=btn("×",()=>{if(!confirm(L("deleteConfirm")))return;b.members=b.members.filter(x=>x.id!==m.id);render()},"btn-del-member");del.setAttribute("aria-label",L("delete")+" "+m.name);r.append(ns,del);outer.append(r);
+ const summary=node("div","lot-summary");
+ const summaryText=()=>{
+   const waiting=pending(m),items=[L("applied")+": "+applied(m),L("won")+": "+confirmed(m)+(unknown(m)?" + ?":"")];
+   if(waiting>0)items.push(L("pending")+": "+waiting);
+   return items.join(" · ");
+ };
+ const refresh=()=>{summary.textContent=summaryText();onChanged?.();saveToLocal()};
+ m.applications.forEach(a=>{
+   const row=node("div","round-card"),header=node("div","round-header"),badge=node("span","round-badge"),status=node("span","status-pill");
+   const remove=btn("×",()=>{if(!confirm(L("deleteConfirm")))return;m.applications=m.applications.filter(x=>x.id!==a.id);if(!m.applications.length)b.members=b.members.filter(x=>x.id!==m.id);render()},"small-btn danger remove-round");remove.setAttribute("aria-label",L("delete")+" "+L("round"));
+   const updateStatus=()=>{badge.textContent=a.round?L("round")+" "+a.round:L("roundMissing");status.className="status-pill "+(a.won===null?"pending":a.won>0?"good":"");status.textContent=a.legacyUnknown?L("unknown"):a.won===null?(a.resultMode==="partial"?L("resultInput"):L("pending")):a.won===0?L("lost"):L("won")+" "+t("sheetUnit",a.won)};
+   const changed=()=>{updateStatus();refresh();notifyRoundObservers(s)};
+   header.append(badge,status,remove);row.append(header);
+   const fields=node("div","round-fields");
+   const round=numberField(a.round,v=>{a.round=v;refreshChoices(true);changed()},{min:1,max:999,placeholder:"—"});
+   const qtyChoice=select([],"",v=>{
+     if(v==="custom"){customField.hidden=false;customInput.value=a.applied??"";customInput.focus();return}
+     customField.hidden=true;updateApplied(v===""?null:Number(v));refreshChoices(true)
+   });
+   qtyChoice.className="apply-select";
+   fields.append(field(L("round"),round),field(L("applyQty"),qtyChoice));row.append(fields);
+   const customInput=numberField(a.applied,v=>updateApplied(v),{min:1,max:9999,placeholder:"—",live:true}),customField=field(L("customQty"),customInput);customField.className+=" custom-quantity";customField.hidden=true;row.append(customField);
+   const limitHint=node("p","help round-limit-hint");row.append(limitHint);
+   let previousCap=undefined,previousInvalid=undefined;
+   function refreshChoices(force=false){
+     const cap=applicationCap(s,d,b,m,a),invalid=cap!==null&&qty(a.applied)>cap;
+     if(force||cap!==previousCap||invalid!==previousInvalid){
+       const custom=cap===null&&(a.applied>30||(!force&&qtyChoice.value==="custom"));
+       const choices=[{value:"",label:L("chooseQty")},...Array.from({length:cap===null?30:cap},(_,i)=>({value:String(i+1),label:t("sheetUnit",i+1)}))];
+       if(cap===null)choices.push({value:"custom",label:L("customQty")});
+       if(invalid)choices.push({value:String(a.applied),label:t("sheetUnit",a.applied)+" ("+L("roundOverShort")+")",disabled:true});
+       qtyChoice.replaceChildren(...choices.map(o=>{const op=node("option",null,o.label);op.value=o.value;if(o.disabled)op.disabled=true;return op}));
+       qtyChoice.value=custom?"custom":a.applied==null?"":String(a.applied);
+       customField.hidden=!custom;if(custom)customInput.value=a.applied??"";
+       previousCap=cap;previousInvalid=invalid;
+     }
+     limitHint.hidden=cap===null;
+     limitHint.className="help round-limit-hint"+(invalid?" round-limit-warning":"");
+     limitHint.textContent=cap===null?"":trText(invalid?"ui.roundOver":"ui.roundCap",{n:cap});
+     qtyChoice.setAttribute("aria-invalid",String(invalid));
+   }
+   refreshChoices(true);
+   const resultBox=node("fieldset","result-options"),legend=node("legend",null,L("resultLabel")),radioList=node("div","result-choices"),radios=[];
+   resultBox.append(legend,radioList);
+   const partialInput=numberField(a.won,v=>{a.won=v;a.resultMode="partial";a.legacyUnknown=false;changed()},{min:1,max:a.applied===null?9999:Math.max(1,a.applied-1),placeholder:"—",live:true});
+   const partialField=field(L("partialQty"),partialInput);partialField.className+=" partial-quantity";resultBox.append(partialField);
+   const reset=btn(L("resetResult"),()=>{a.won=null;a.resultMode="";a.legacyUnknown=false;syncResult(true);changed()},"reset-pending-link");resultBox.append(reset);
+   const syncResult=(syncInput=false)=>{
+     radios.forEach(({mode,radio,label})=>{radio.checked=a.resultMode===mode;radio.disabled=(mode==="all"&&a.applied==null)||(mode==="partial"&&(a.applied===1||(a.applied===null&&applicationCap(s,d,b,m,a)===0)));label.classList.toggle("chosen",radio.checked);label.classList.toggle("disabled-choice",radio.disabled)});
+     partialField.hidden=a.resultMode!=="partial";partialInput.disabled=partialField.hidden;partialInput.max=a.applied===null?(applicationCap(s,d,b,m,a)??9999):Math.max(1,a.applied-1);
+     if(syncInput)partialInput.value=a.won??"";
+     reset.hidden=!a.resultMode&&!a.legacyUnknown;
+   };
+   function updateApplied(v){
+     const cap=applicationCap(s,d,b,m,a);
+     if(v!==null&&cap!==null&&v>cap){refreshChoices(true);return}
+     a.applied=v;
+     if(a.resultMode==="all"){a.won=v;if(v===null)a.resultMode=""}
+     else if(a.resultMode==="partial"&&v===1){a.won=null;a.resultMode=""}
+     else if(a.resultMode==="partial"&&v!==null&&a.won!==null){if(a.won===v)a.resultMode="all";else if(a.won>v)a.won=null}
+     syncResult(true);changed();
+   }
+   for(const [mode,key] of [["all","resultAll"],["none","resultNone"],["partial","resultPartial"]]){
+     const label=node("label","result-choice"+(mode==="partial"?" choice-partial":"")),radio=node("input");radio.type="radio";radio.name="result-"+a.id;radio.value=mode;
+     radio.onchange=()=>{if(!radio.checked)return;a.resultMode=mode;a.legacyUnknown=false;a.won=mode==="all"?a.applied:mode==="none"?0:null;syncResult(true);changed();if(mode==="partial")partialInput.focus()};
+     label.append(radio,node("span",null,L(key)));radioList.append(label);radios.push({mode,radio,label})
+   }
+   syncResult(true);row.append(resultBox);roundObservers.push({single:s,update:()=>{refreshChoices();syncResult()}});
+   updateStatus();outer.append(row)
+ });
+ outer.append(btn(L("roundAdd"),()=>{addApplication(m);const a=m.applications.at(-1);if(applicationCap(s,d,b,m,a)===0)a.applied=null;render()},"btn-add-member"));outer.append(summary);summary.textContent=summaryText();return outer
+}
+function render(){
+ const container=$("singles-container");container.replaceChildren();roundObservers=[];
+ data.forEach(s=>{
+   const card=node("div","single-card"),hdr=node("div","single-header"),title=node("div","single-title"),badge=node("span","badge-count");
+   const updateTotal=()=>{badge.textContent=L("won")+" "+t("sheetUnit",getTotals(s).confirmed)};
+   title.append(node("strong","fixed-single-name",s.name),badge);updateTotal();
+   const right=node("div","header-right");right.append(btn(t("clearSingle"),()=>clearSingle(s),"btn-delete-single"));hdr.append(title,right);card.append(hdr);
+   const body=node("div","single-body");
+   for(const group of events(s)){
+     const section=node("section","event-section");section.append(node("h2","event-heading",group.title));
+     if(group.id==="regular"&&CHECK_ROUND_TOTAL){
+       const warning=node("div","round-total-warning");warning.setAttribute("role","status");section.append(warning);
+       const update=()=>{
+         const items=[...regularRoundTotals(s)].sort((a,b)=>a[0]-b[0]).filter(([r,n])=>n>roundLimit(r)*15);
+         warning.replaceChildren(...items.map(([r,n])=>node("p",null,trText("ui.roundTotalOver",{round:r,n,max:roundLimit(r)*15}))));
+         warning.hidden=!items.length;
+       };roundObservers.push({single:s,update});update()
+     }
+     const grid=node("div","days-grid"+(group.id==="type"?" type-grid":""));
+     group.days.forEach((d,di)=>{
+       const dc=node("div","day-card"),dh=node("div","day-header"),date=node("div","day-date-display",displayDate(d.date));
+       dh.append(node("div","day-label",group.id==="regular"?t("dayLabel",di+1):L("date")),date);
+       if(group.id==="type"){const inp=node("input","special-date");inp.type="date";inp.value=d.date;inp.setAttribute("aria-label",L("chooseDate"));inp.onchange=()=>{d.date=inp.value;date.textContent=displayDate(d.date);saveToLocal()};dh.append(inp)}
+       dc.append(dh);const bl=node("div","boo-list");
+       d.boos.forEach((b,bi)=>{
+         const bt=group.times[bi],key=s.id+"-"+(group.id==="regular"?di:"type")+"-"+bi,opened=!!openBoos[key],item=node("div","boo-item"),bh=node("div","boo-header"),sm=node("span","boo-summary");
+         const updateSummary=()=>{const txt=b.members.map(m=>m.name.split(" ").slice(-1)[0]+" "+(applied(m)?confirmed(m)+"/"+applied(m):confirmed(m)||"?")).join(", ");sm.textContent=txt;sm.title=txt;updateTotal()};
+         bh.append(node("span","boo-num",t("booLabel",bt.num)),node("span","boo-time",t("entryTime",bt.entry)),sm,node("span","boo-chev"+(opened?" open":""),"▾"));updateSummary();
+         bh.onclick=()=>{openBoos[key]=!openBoos[key];render()};bh.setAttribute("role","button");bh.tabIndex=0;bh.setAttribute("aria-expanded",String(opened));bh.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();bh.click()}};item.append(bh);
+         if(opened){const bc=node("div","boo-content");bc.append(node("div","time-info",t("timeInfo",bt.entry,bt.chat)));b.members.forEach(m=>bc.append(makeMember(s,d,b,m,updateSummary)));bc.append(btn(t("addMember"),()=>{const m={id:uid(),name:MEMBERS.includes(lastMember)?lastMember:MEMBERS[0],applications:[]};lastMember=m.name;addApplication(m);b.members.push(m);if(applicationCap(s,d,b,m,m.applications[0])===0)m.applications[0].applied=null;render()},"btn-add-member"));item.append(bc)}
+         bl.append(item)
+       });dc.append(bl);grid.append(dc)
+     });section.append(grid);body.append(section)
+   }card.append(body);container.append(card)
+ });
+ const footer=$("entry-footer");footer.replaceChildren();
+ let target=data.find(s=>s.id===currentSingleId)||data[0];if(!target)return;
+ if(data.length>1)footer.append(select(data.map(s=>({value:s.id,label:s.name})),target.id,id=>{currentSingleId=id;render()}));
+ const actions=node("div","sticky-actions"),go=page=>{currentSingleId=target.id;if(page==="table"){target.view.kind=defaultScheduleKind(target);saveToLocal();renderSchedule()}if(page==="cost")renderCost();if(page==="report")renderReport();showPage(page)};
+ actions.append(btn(t("viewTable").replace(/^♥\s*/,""),()=>go("table"),"btn-view-table"),btn(L("cost"),()=>go("cost"),"secondary-btn accent"),btn(L("report"),()=>go("report"),"secondary-btn accent"));footer.append(actions);saveToLocal()
+}
+function dayRows(s,k){return s.days.map((d,i)=>({d,i})).filter(({d})=>(s.view.layout!=="vertical"&&!s.view.hideDays)||hasDay(d,k))}
+function slotCols(s,k){return s.times.map((bt,i)=>({bt,i})).filter(({i})=>!s.view.hideSlots||s.days.some(d=>displayEntries(d.boos[i],k).length))}
+function timeText(bt){const suffix=t("scheduleTimeSuffix").trim();return t("timeInfo",bt.entry,bt.chat).replace(/^⏱\s*/,"")+(suffix?" "+suffix:"")}
+function chip(m,k){const e=node("span","member-chip",labelFor(m,k)),c=getMemberColor(m.name);e.style.backgroundColor=c.bg;e.style.color=c.text;e.style.border="1px solid "+c.text+"33";return e}
+function renderSchedule(){
+ const s=currentSingle();if(!s)return;const k=kind(s),tot=getTotals(s),controls=$("schedule-controls"),wrap=$("schedule-wrap");
+ $("tbl-single-name").textContent=s.name;$("tbl-title-prefix").textContent=t("tblTitlePrefix").trimEnd()+" ";$("tbl-single-subtitle").textContent=L("tz")+" · "+L(k);
+ controls.replaceChildren();const bar=node("div","view-bar");
+ const change=(key,v)=>{s.view[key]=v;saveToLocal();renderSchedule()};
+ const layout=segment([["table",L("horizontal")],["vertical",L("vertical")]],s.view.layout,v=>change("layout",v));
+ layout.className+=" schedule-layout-options";layout.setAttribute("role","group");layout.setAttribute("aria-label",L("horizontal")+" / "+L("vertical"));
+ const result=segment([["applied",L("applied")],["won",L("won")],["both",L("both")]],k,v=>change("kind",v));
+ result.className+=" schedule-result-options";result.setAttribute("role","group");result.setAttribute("aria-label",L("applied")+" / "+L("won")+" / "+L("both"));
+ bar.append(layout,result);
+ if(s.view.layout==="table"){
+   const filters=node("div","schedule-filters");
+   filters.append(check(L("hideDays"),s.view.hideDays,v=>change("hideDays",v)),check(L("hideSlots"),s.view.hideSlots,v=>change("hideSlots",v)));
+   bar.append(filters);
+ }controls.append(bar);
+ const strip=node("div","stats-strip"),shown=allDays(s).filter(d=>hasDay(d,k)).length;
+ strip.append(metric(k==="won"?t("colDay"):L("days"),shown),metric(L("won"),tot.confirmed,true));
+ strip.append(metric(L("applied"),tot.applied),metric(L("pending"),tot.pending));
+ controls.append(strip);
+ wrap.replaceChildren();
+ for(const group of events(s)){
+   if((s.view.layout==="vertical"||s.view.hideDays)&&!dayRows(group,k).length)continue;
+   const section=node("section","schedule-group");section.append(node("h2","event-heading",group.title));const body=node("div","schedule-group-body");section.append(body);renderScheduleGroup(group,k,body);wrap.append(section)
+ }
+ if(!wrap.children.length)wrap.append(node("div","empty-state",L("empty")))
+}
+function renderScheduleGroup(s,k,wrap){
+ const days=dayRows(s,k),cols=slotCols(s,k);
+ if(!days.length||(s.view.layout==="table"&&!cols.length)){wrap.append(node("div","empty-state",L("empty")));return}
+ if(s.view.layout==="table"){
+   const tbl=node("table","schedule-table");tbl.style.minWidth=(150+cols.length*180)+"px";const thead=node("thead"),hr=node("tr");hr.append(node("th",null,L("date")));
+   cols.forEach(({bt})=>{const th=node("th","boo-col");th.append(node("div",null,t("booLabel",bt.num)),node("span","help",timeText(bt)));hr.append(th)});thead.append(hr);tbl.append(thead);
+   const tbody=node("tbody");days.forEach(({d,i})=>{const tr=node("tr"),td=node("td","td-day-cell");td.append(node("div","td-day-num",t("dayLabel",i+1)),node("div","td-day-date",displayDate(d.date)));tr.append(td);cols.forEach(({i:bi})=>{const td=node("td","td-boo-cell");const entries=displayEntries(d.boos[bi],k);if(entries.length)entries.forEach(m=>{td.append(chip(m,k),node("br"))});else td.append(node("span","empty-dash","—"));tr.append(td)});tbody.append(tr)});tbl.append(tbody);wrap.append(tbl)
+ }else{
+   const list=node("div","vertical-schedule");days.forEach(({d,i})=>{const card=node("section","vertical-day"),head=node("div","vertical-day-head");head.append(node("strong",null,displayDate(d.date)),node("span",null,t("dayLabel",i+1)));card.append(head);
+     const slots=s.times.map((bt,bi)=>({bt,bi})).filter(({bi})=>displayEntries(d.boos[bi],k).length);
+     if(!slots.length)card.append(node("div","empty-state",L("empty")));
+     slots.forEach(({bt,bi})=>{const row=node("div","vertical-slot"),body=node("div","slot-info");row.append(node("div","slot-badge",t("booLabel",bt.num)));body.append(node("div","slot-time",timeText(bt)));displayEntries(d.boos[bi],k).forEach(m=>{const c=getMemberColor(m.name),r=node("div","vertical-member");r.style.backgroundColor=c.bg;r.style.color=c.text;r.append(node("span",null,m.name),node("span",null,countLabel(m,k)));body.append(r)});row.append(body);card.append(row)});list.append(card)
+   });wrap.append(list)
+ }
+}
+function money(value){return Math.max(0,Number(value)||0)}
+function durationText(count){const seconds=count*10;return Math.floor(seconds/60)+" "+L("minute")+" "+(seconds%60)+" "+L("second")}
+function trackedTypeCDs(s){
+ let count=0;
+ eachMember(s,(m,d,b,di,bi,event)=>{if(event==="type")for(const a of m.applications)count+=Math.max(qty(a.applied),qty(a.won))});
+ return count;
+}
+function typeCostDetails(s){
+ const c=s.cost,tracked=trackedTypeCDs(s),
+   covered=c.types.reduce((n,x)=>n+(x.coversTracked&&x.price!==""?money(x.qty):0),0),
+   autoQty=Math.max(0,tracked-covered),autoPrice=money(c.typeAutoPrice),
+   manual=c.types.reduce((n,x)=>n+money(x.price)*money(x.qty),0);
+ return {tracked,covered,autoQty,autoPrice,manual,total:autoQty*autoPrice+manual}
+}
+function costTotals(s){
+ const tot=getTotals(s),c=s.cost,price=money(c.price),regular=tot.regularConfirmed*price,typeDetails=typeCostDetails(s),type=typeDetails.total,shipping=money(c.shipping);
+ return {tot,price,regular,type,typeDetails,shipping,total:regular+type+shipping,max:regular+type+shipping+tot.regularPending*price}
+}
+function renderCost(){
+ const s=currentSingle();if(!s)return;const c=s.cost,root=$("cost-content");$("cost-subtitle").textContent=s.name;root.replaceChildren();
+ const layout=node("div","cost-layout"),settings=node("div","sheet-panel"),result=node("div","sheet-panel");
+ const update=(key,v)=>{c[key]=v===null?"":String(v);saveToLocal();updateResults()};
+ const regular=node("div","cost-input-section");regular.append(node("h2","panel-heading",L("regularEvent")),field(L("price"),numberField(c.price,v=>update("price",v),{min:0,max:1000000,placeholder:"JPY",live:true})));settings.append(regular);
+ const type=node("div","cost-input-section");type.append(node("h2","panel-heading",L("typeEvent")),node("p","help",L("typeHint")));
+ const autoCard=node("div","cd-item auto-cd-card"),autoGrid=node("div","cd-entry auto-cd-grid");
+ const autoPrice=numberField(c.typeAutoPrice,v=>update("typeAutoPrice",v),{min:0,max:1000000,placeholder:"JPY",live:true});
+ const autoQty=node("input");autoQty.type="number";autoQty.readOnly=true;autoQty.inputMode="none";
+ const autoInfo=node("p","help auto-cd-info"),autoSubtotal=node("div","cd-subtotal");
+ autoGrid.append(field(L("discPrice"),autoPrice),field(L("discQty"),autoQty));
+ autoCard.append(node("strong","auto-cd-label",L("typeAuto")),autoGrid,autoInfo,autoSubtotal);type.append(autoCard);
+ function updateAutoCard(details){
+   autoQty.value=String(details.autoQty);
+   autoInfo.textContent=trText(details.covered>0?"ui.typeAutoCovered":"ui.typeAutoCount",{n:details.tracked,covered:Math.min(details.tracked,details.covered)});
+   autoSubtotal.textContent=yen(details.autoPrice*details.autoQty)
+ }
+ c.types.forEach(item=>{
+  const card=node("div","cd-item"),remove=btn("×",()=>{if(!confirm(L("deleteConfirm")))return;c.types=c.types.filter(x=>x.id!==item.id);saveToLocal();renderCost()},"small-btn danger cd-remove");remove.setAttribute("aria-label",L("delete"));
+  const grid=node("div","cd-entry"),subtotal=node("div","cd-subtotal",yen(money(item.price)*money(item.qty)));
+  const edit=(key,v)=>{item[key]=v===null?"":String(v);subtotal.textContent=yen(money(item.price)*money(item.qty));saveToLocal();updateResults()};
+  grid.append(field(L("discPrice"),numberField(item.price,v=>edit("price",v),{min:0,max:1000000,placeholder:"JPY",live:true})),field(L("discQty"),numberField(item.qty,v=>edit("qty",v),{min:0,max:99999,live:true})),remove);
+  const coverage=check(L("typeCovered"),item.coversTracked,v=>{item.coversTracked=v;saveToLocal();updateResults()});coverage.className+=" type-coverage";
+  card.append(grid,coverage,subtotal);type.append(card)
+ });
+ type.append(btn(L("addType"),()=>{c.types.push({id:uid(),price:"2000",qty:"1",coversTracked:false});saveToLocal();renderCost()},"btn-add-member"));settings.append(type);
+ settings.append(field(L("shipping"),numberField(c.shipping,v=>update("shipping",v),{min:0,max:1000000,live:true})));
+ const curr=select(["JPY","THB","USD","EUR","TWD","HKD","KRW","IDR","SGD","MYR","PHP","VND","AUD","GBP","CNY","CAD"],c.currency,v=>{c.currency=v;c.rate=v==="JPY"?"1":"";saveToLocal();renderCost()});settings.append(field(L("currency"),curr));
+ const rate=numberField(c.rate,v=>update("rate",v),{min:0,max:1000000,step:"any",placeholder:"0.00",live:true});rate.disabled=c.currency==="JPY";settings.append(field(L("rate"),rate),node("p","help",L("rateHint")));
+ function updateResults(){
+  const {tot,price,regular,type,typeDetails,shipping,total,max}=costTotals(s);updateAutoCard(typeDetails);result.replaceChildren();const strip=node("div","stats-strip");strip.append(metric(L("won"),tot.confirmed,true),metric(L("pending"),tot.pending));result.append(strip);
+  const costRow=(title,amount)=>{const row=node("div","cost-line");row.append(node("span","help",title),node("strong",null,yen(amount)));return row};
+  const summary=node("div","cost-summary");summary.append(costRow(L("regularSubtotal"),regular),costRow(L("typeSubtotal"),type),costRow(L("shipping"),shipping));result.append(summary);
+  const moneyCard=(title,amount)=>{const x=node("div","cost-result");x.append(node("span","help",title),node("strong",null,yen(amount)));if(c.currency!=="JPY")x.append(node("span","help",c.rate!==""&&money(c.rate)>0?"≈ "+c.currency+" "+fmt(amount*money(c.rate)):L("rateHint")));return x};
+  result.append(moneyCard(L("allCost"),total));if(tot.regularPending>0)result.append(moneyCard(L("maxCost"),max));
+  if(c.types.some(x=>x.price===""||x.qty==="")||c.price===""||(typeDetails.autoQty>0&&c.typeAutoPrice===""))result.append(node("p","help",L("incompleteCost")));
+  if(tot.unknown)result.append(node("p","help",L("unknownCost")));
+  result.append(node("h2","panel-heading",L("memberBreak")));
+  const list=node("div","member-cost-list");
+  [...tot.members.values()].sort((a,b)=>b.count-a.count).forEach(m=>{
+    if(!m.count&&!m.unknown)return;const item=node("div","member-cost-card"),tag=node("span","member-chip",m.name),colors=getMemberColor(m.name);tag.style.backgroundColor=colors.bg;tag.style.color=colors.text;item.append(tag);
+    const grid=node("div","member-cost-grid");grid.append(metric(L("tickets"),String(m.count)+(m.unknown?" + ?":"")),metric(L("regularMemberCost"),yen(m.regular*price)),metric(L("talkTime"),durationText(m.count)));item.append(grid);list.append(item)
   });
-  render();
+  result.append(list,node("p","help",L("talkHint")),node("p","help",L("typeUnallocated")))
+ }
+ updateResults();layout.append(settings,result);root.append(layout)
 }
-function toggleSingle(sid) { openSingles[sid] = !openSingles[sid]; render(); }
-function toggleBoo(key) { openBoos[key] = !openBoos[key]; render(); }
-
-function addMember(sid, di, bi) { data.find(s=>s.id===sid).days[di].boos[bi].members.push({id:uid(),name:MEMBERS[0],sheets:1}); render(); }
-function removeMember(sid, di, bi, mid) { const b=data.find(s=>s.id===sid).days[di].boos[bi]; b.members=b.members.filter(m=>m.id!==mid); render(); }
-function updateMemberName(sid,di,bi,mid,v) { data.find(s=>s.id===sid).days[di].boos[bi].members.find(m=>m.id===mid).name=v; render(); }
-function updateMemberSheets(sid,di,bi,mid,v){ data.find(s=>s.id===sid).days[di].boos[bi].members.find(m=>m.id===mid).sheets=parseSheetValue(v); render(); }
-function updateSingleName(sid, v) { data.find(s=>s.id===sid).name=v; saveToLocal(); }
-function updateDayDate(sid, di, v) { const d=data.find(s=>s.id===sid).days[di]; d.date=v; d.dateLabel=formatDate(v); render(); }
-
-function parseSheetValue(v) {
-  const n = parseInt(v, 10);
-  return Number.isFinite(n) ? n : null;
+function newReport(s){
+ reportSession={id:uid(),member:"",bookingId:"",event:"regular",date:"",slot:1,tickets:"",showTickets:false,author:"",customMemberEnabled:false,customMemberName:"",photo:"",bubbles:[]};
+ reportSingleId=s.id;activeBubbleId=null;return reportSession
 }
-
-function hasSheetValue(sheets) {
-  return Number.isInteger(sheets) && sheets > 0;
+function activeReport(s){return reportSingleId===s.id?reportSession:null}
+function reportMeta(r){return [r.event==="type"?L("typeShort"):"",r.date?formatDate(r.date):"",r.slot?t("booLabel",r.slot):"",r.showTickets&&r.tickets!==""?t("sheetUnit",r.tickets):""].filter(Boolean).join(" · ")}
+function reportMemberName(r){return (r.customMemberEnabled?String(r.customMemberName??"").trim():"")||r.member}
+function speaker(r,b){return b.side==="me"?(r.author||L("me")):b.side==="member"?reportMemberName(r):""}
+function resetCustomMemberName(r){r.customMemberEnabled=false;r.customMemberName=""}
+function initials(name){return name.split(/\s+/).map(s=>s[0]||"").join("").slice(0,3)}
+function renderReportPreview(r){
+ const root=$("report-preview");if(!root)return;
+ root.replaceChildren();const c=getMemberColor(r.member),head=node("div","report-head"),avatar=node("div","report-avatar",r.photo?undefined:initials(r.member));
+ avatar.style.backgroundColor=c.bg;avatar.style.color=c.text;
+ if(r.photo){const img=node("img");img.src=r.photo;img.alt=r.member;avatar.append(img)}
+ head.append(avatar,node("div","report-name",reportMemberName(r)||L("selectBooking")),node("div","report-meta",reportMeta(r)));root.append(head);
+ r.bubbles.forEach(b=>{
+ const row=node("div","report-row "+b.side),label=speaker(r,b);if(label)row.append(node("span","report-speaker",label));
+ const bubble=node("button","report-bubble"+(b.id===activeBubbleId?" selected":""),b.text||L("placeholder"));bubble.type="button";bubble.style.fontSize=b.size+"px";bubble.style.fontWeight=b.bold?"700":"400";
+ if(b.side==="me"){bubble.style.backgroundColor=c.bg;bubble.style.color="#513640"}
+ bubble.onclick=()=>{activeBubbleId=b.id;renderReportPreview(r);renderBubbleEditor(r)};row.append(bubble);root.append(row)
+ });
+ if(!r.bubbles.length)root.append(node("div","empty-state",L("addBubble")));
+ 
 }
-
-function sheetLabel(sheets) {
-  return hasSheetValue(sheets) ? t("sheetUnit", sheets) : "";
+function renderBubbleEditor(r){
+ const root=$("bubble-editor");if(!root)return;root.replaceChildren();
+ const b=r.bubbles.find(b=>b.id===activeBubbleId);if(!b)return;
+ const card=node("div","report-toolbar");card.append(node("strong",null,L("editBubble")));
+ const change=(key,value)=>{b[key]=value;renderReportPreview(r)};
+ card.append(segment([["me",L("me")],["member",L("member")],["note",L("note")]],b.side,v=>{change("side",v);renderBubbleEditor(r)}));
+ const ta=node("textarea");ta.value=b.text;ta.placeholder=L("placeholder");ta.maxLength=1500;ta.setAttribute("aria-label",L("editBubble"));ta.oninput=()=>change("text",ta.value);card.append(ta);
+ const range=node("input");range.type="range";range.min=12;range.max=40;range.step=1;range.value=b.size;range.setAttribute("aria-label",L("fontSize"));
+ const sizeLabel=node("span","field-label",L("fontSize")+" ("+b.size+" px)");range.oninput=()=>{change("size",Number(range.value));sizeLabel.textContent=L("fontSize")+" ("+b.size+" px)"};card.append(sizeLabel,range,check(L("bold"),b.bold,v=>change("bold",v)));
+ const actions=node("div","inline-actions"),i=r.bubbles.indexOf(b);
+ const move=dir=>{const j=i+dir;if(j<0||j>=r.bubbles.length)return;[r.bubbles[i],r.bubbles[j]]=[r.bubbles[j],r.bubbles[i]];renderReportPreview(r);renderBubbleEditor(r)};
+ const up=btn("↑ "+L("moveUp"),()=>move(-1),"small-btn"),down=btn("↓ "+L("moveDown"),()=>move(1),"small-btn");up.disabled=i===0;down.disabled=i===r.bubbles.length-1;
+ actions.append(up,down,btn(L("duplicate"),()=>{const n={...b,id:uid()};r.bubbles.splice(i+1,0,n);activeBubbleId=n.id;renderReportPreview(r);renderBubbleEditor(r)},"small-btn"),btn(L("delete"),()=>{r.bubbles.splice(i,1);activeBubbleId=r.bubbles[Math.min(i,r.bubbles.length-1)]?.id||null;renderReportPreview(r);renderBubbleEditor(r)},"small-btn danger"));
+ card.append(actions);root.append(card)
 }
-
-function memberLabel(member, options = {}) {
-  const label = sheetLabel(member.sheets);
-  if (!label) return member.name;
-  if (options.shortName) return `${member.name.split(" ")[0]} ${label}`;
-  if (options.brackets) return `${member.name} [${label}]`;
-  if (options.parens) return `${member.name}(${label})`;
-  return `${member.name} ${label}`;
+function imageFrom(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
+async function uploadPhoto(file,r){
+ if(!file)return;let url="";
+ try{if(!["image/png","image/jpeg","image/webp","image/gif","image/avif"].includes(file.type)||file.size>25*1024*1024)throw Error("type");
+ url=URL.createObjectURL(file);const img=await imageFrom(url);const canvas=document.createElement("canvas");canvas.width=canvas.height=400;const g=canvas.getContext("2d"),size=Math.min(img.naturalWidth,img.naturalHeight);g.fillStyle="#fff";g.fillRect(0,0,400,400);g.drawImage(img,(img.naturalWidth-size)/2,(img.naturalHeight-size)/2,size,size,0,0,400,400);r.photo=canvas.toDataURL("image/jpeg",.85);if(activePage==="report"&&r===activeReport(currentSingle()))renderReport()
+ }catch(e){showToast(L("photoError"))}finally{if(url)URL.revokeObjectURL(url)}
 }
-
-function getBooSummary(boo) {
-  if (!boo.members.length) return "";
-  return boo.members.map(m => memberLabel(m, { shortName: true })).join(", ");
+const REPORT_EMOJIS=["🌸","🐱","🐶","🐰","🐻","🐼","🐥","🐯","🦋","🍓","🍒","🍑","🐨","🐹","💗","💚","💜","💙","🤍","⭐","🎀","🥰","🌷","🌻","🍋","🐈","🦊","✨","🐈‍⬛","🐧","🐮","🦁","🦉","🐿️","🌼","🌙","🍀","🍎","🍇","🍊","❤️","🩷","🩵","🧡","💛","🤎","🖤","💐"];
+function customMemberControl(r){
+ const block=node("div","custom-member-control");
+ const detail=node("div","field custom-member-detail");detail.hidden=!r.customMemberEnabled;
+ const nameInput=node("input");nameInput.type="text";nameInput.id="custom-member-name-"+uid();nameInput.maxLength=80;nameInput.value=r.customMemberName||"";nameInput.placeholder=L("memberDisplayPlaceholder");
+ nameInput.oninput=()=>{r.customMemberName=nameInput.value;rememberCursor();renderReportPreview(r)};
+ const label=node("label",null,L("memberDisplayName"));label.htmlFor=nameInput.id;
+ const row=node("div","custom-member-input-row"),picker=node("div","emoji-picker");picker.id="emoji-picker-"+uid();picker.hidden=true;picker.setAttribute("role","group");picker.setAttribute("aria-label",L("emojiPicker"));
+ let cursorStart=nameInput.value.length,cursorEnd=cursorStart;
+ const rememberCursor=()=>{cursorStart=nameInput.selectionStart??nameInput.value.length;cursorEnd=nameInput.selectionEnd??cursorStart};
+ nameInput.onblur=rememberCursor;nameInput.onselect=rememberCursor;nameInput.onkeyup=rememberCursor;
+ const toggle=btn("☺",()=>{if(nameInput.selectionStart!=null&&document.activeElement===nameInput)rememberCursor();setPicker(picker.hidden)},"secondary-btn emoji-toggle");
+ toggle.title=L("emojiPicker");toggle.setAttribute("aria-label",L("emojiPicker"));toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls",picker.id);
+ function setPicker(open){picker.hidden=!open;toggle.setAttribute("aria-expanded",String(open))}
+ nameInput.onkeydown=e=>{if(e.key==="Escape")setPicker(false)};
+ picker.onkeydown=e=>{if(e.key==="Escape"){setPicker(false);toggle.focus()}};
+ for(const emoji of REPORT_EMOJIS){
+   const option=btn(emoji,()=>{
+     const start=Math.min(cursorStart,nameInput.value.length),end=Math.min(Math.max(start,cursorEnd),nameInput.value.length),next=nameInput.value.slice(0,start)+emoji+nameInput.value.slice(end);
+     if(next.length<=nameInput.maxLength){nameInput.value=next;r.customMemberName=next;cursorStart=cursorEnd=start+emoji.length;renderReportPreview(r)}
+     setPicker(false);nameInput.focus();nameInput.setSelectionRange?.(cursorStart,cursorEnd)
+   },"emoji-option");option.setAttribute("aria-label",emoji);picker.append(option);
+ }
+ row.append(nameInput,toggle);detail.append(label,row,picker);
+ block.append(check(L("changeMemberDisplay"),r.customMemberEnabled,v=>{r.customMemberEnabled=v;detail.hidden=!v;if(!v)setPicker(false);renderReportPreview(r);if(v)nameInput.focus()}),detail);
+ return block;
 }
+function renderReport(){
+ const s=currentSingle();if(!s)return;const root=$("report-content");root.replaceChildren();$("report-subtitle").textContent=s.name;
+ let r=activeReport(s);if(!r)r=newReport(s);
+ const layout=node("div","report-layout"),settings=node("div","sheet-panel"),preview=node("div","report-preview-wrap");
+ const edit=(k,v)=>{r[k]=v;renderReportPreview(r)};
 
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  toast.textContent = msg;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2600);
+ const bookings=[{value:"",label:L("selectBooking")}],lookup=new Map();
+ eachMember(s,(m,d,b,di,bi,event)=>{if(confirmed(m)>0||unknown(m)){bookings.push({value:m.id,label:m.name+" · "+displayDate(d.date)+" · "+t("booLabel",bi+1)+(event==="type"?" · "+L("typeTag"):"")+" ("+(confirmed(m)||"?")+")"});lookup.set(m.id,{m,d,bi,event})}});
+ bookings.push({value:"other",label:L("otherMember")});
+ if(r.bookingId&&r.bookingId!=="other"&&!lookup.has(r.bookingId))r.bookingId="other";
+ if(!r.bookingId&&r.member){const match=[...lookup.entries()].find(([id,x])=>x.m.name===r.member&&x.d.date===r.date&&x.bi+1===r.slot&&x.event===r.event);r.bookingId=match?match[0]:"other"}
+ settings.append(field(L("booking"),select(bookings,r.bookingId||"",id=>{
+   const previousMember=r.member;
+   r.bookingId=id;
+   if(id==="other"){r.member=MEMBERS.includes(lastMember)?lastMember:MEMBERS[0];r.photo="";r.tickets="";r.showTickets=false;r.event="regular";r.slot=1;r.date=s.days[0]?.date||""}
+   else if(id&&lookup.has(id)){const x=lookup.get(id);if(r.member!==x.m.name)r.photo="";r.member=x.m.name;r.date=x.d.date;r.slot=x.bi+1;r.event=x.event;r.tickets=confirmed(x.m)||"";r.showTickets=r.tickets!==""}
+   else{r.member="";r.photo="";r.tickets="";r.showTickets=false}
+   if(r.member!==previousMember)resetCustomMemberName(r);
+   renderReport()
+ })));
+ if(r.bookingId==="other"){
+  const memberOpts=MEMBERS.includes(r.member)?MEMBERS:[r.member,...MEMBERS].filter(Boolean);
+  settings.append(field(L("member"),select(memberOpts,r.member,v=>{if(r.member!==v)resetCustomMemberName(r);r.member=v;r.photo="";renderReport()})));
+ }
+ if(r.member)settings.append(customMemberControl(r));
+ if(r.bookingId==="other"){
+  settings.append(field(L("event"),select([{value:"regular",label:L("regularEvent")},{value:"type",label:L("typeEvent")}],r.event,v=>{r.event=v;r.slot=1;r.date=v==="type"?s.specialDay.date:s.days[0]?.date||"";renderReport()})));
+  const date=node("input");date.type="date";date.value=r.date;date.onchange=()=>edit("date",date.value);
+  const grid=node("div","field-grid");grid.append(field(L("date"),date),field(L("slot"),select((r.event==="type"?TYPE_TIMES:BOO_TIMES).map(x=>({value:String(x.num),label:t("booLabel",x.num)})),String(r.slot),v=>edit("slot",Number(v)))));settings.append(grid)
+ }
+ const author=node("input");author.type="text";author.maxLength=80;author.value=r.author||"";author.oninput=()=>edit("author",author.value);
+ settings.append(field(L("displayName"),author),check(L("showTickets"),r.showTickets,v=>{r.showTickets=v;renderReport()}));
+ if(r.showTickets)settings.append(field(L("tickets"),numberField(r.tickets,v=>edit("tickets",v??""),{min:1,max:99999})));
+ const file=node("input");file.type="file";file.accept="image/*";file.onchange=()=>uploadPhoto(file.files[0],r);settings.append(field(L("photo"),file),node("p","help",L("photoHint")));
+ if(r.photo)settings.append(btn(L("removePhoto"),()=>{r.photo="";renderReport()},"small-btn"));
+ const addRow=node("div","report-buttons");[["member",L("member")],["me",L("me")],["note",L("note")]].forEach(([side,label])=>addRow.append(btn("＋ "+label,()=>{const b={id:uid(),side,text:"",size:16,bold:false};r.bubbles.push(b);activeBubbleId=b.id;renderReportPreview(r);renderBubbleEditor(r);$("bubble-editor")?.querySelector("textarea")?.focus()})));
+ const editor=node("div");editor.id="bubble-editor";settings.append(node("h2","panel-heading",L("addBubble")),addRow,editor);
+ const reportActions=node("div","report-actions");reportActions.append(btn(L("generate"),()=>{if(!r.member){showToast(L("selectBooking"));return}generateReportImage(r)},"btn-view-table"),btn(L("newReport"),()=>{if((r.member||r.bubbles.length||r.photo||r.author)&&!confirm(L("resetReport")))return;newReport(s);renderReport()},"secondary-btn"));settings.append(reportActions);
+ preview.append(node("div","panel-heading",L("preview")));const canvas=node("div","report-preview");canvas.id="report-preview";preview.append(canvas);
+ layout.append(settings,preview);root.append(layout);renderReportPreview(r);renderBubbleEditor(r)
 }
-
-let pendingDownloadUrl = null;
-
-function dismissDownloadPanel() {
-  const panel = document.getElementById("download-panel");
-  panel.classList.remove("show");
-  panel.innerHTML = "";
-  if (pendingDownloadUrl) {
-    URL.revokeObjectURL(pendingDownloadUrl);
-    pendingDownloadUrl = null;
-  }
+// Offline PNG rendering. Canvas is drawn directly so mobile browsers receive a real image.
+const FONT='"Noto Sans", "Noto Sans Thai", "Noto Sans JP", "Noto Sans CJK JP", Arial, sans-serif';
+async function waitForFonts(){
+ if(!document.fonts?.ready)return;
+ try{await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1800))])}catch{}
 }
-
-function safeFilename(name) {
-  return name.replace(/[\\/:*?"<>|]+/g, "_").trim() || "schedule";
+function font(g,size=15,bold=false){g.font=(bold?"700 ":"400 ")+size+"px "+FONT}
+function wrapText(g,text,maxWidth){
+ return String(text??"").split("\n").flatMap(line=>{
+ if(!line)return [""];
+ const pieces=typeof Intl.Segmenter==="function"?Array.from(new Intl.Segmenter(lang,{granularity:"grapheme"}).segment(line),x=>x.segment):Array.from(line);
+ let cur="",lines=[];for(const p of pieces){if(cur&&g.measureText(cur+p).width>maxWidth){lines.push(cur);cur=p}else cur+=p}lines.push(cur);return lines
+ })
 }
-
-function canvasToBlob(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => {
-      if (blob) resolve(blob);
-      else reject(new Error("Canvas export failed"));
-    }, "image/png");
-  });
+function rect(g,x,y,w,h,fill,rad=0){g.fillStyle=fill;g.beginPath();if(typeof g.roundRect==="function")g.roundRect(x,y,w,h,Math.min(rad,w/2,h/2));else g.rect(x,y,w,h);g.fill()}
+function linesAt(g,lines,x,y,size,color,bold=false,align="left",lineHeight=size*1.45){font(g,size,bold);g.fillStyle=color;g.textAlign=align;g.textBaseline="top";lines.forEach((s,i)=>g.fillText(s,x,y+i*lineHeight))}
+function makeCanvas(w,h,scale=2){
+ const c=document.createElement("canvas");if(w*scale>16000||h*scale>16000||w*h*scale*scale>40000000)throw Error("Canvas too large");c.width=Math.ceil(w*scale);c.height=Math.ceil(h*scale);const g=c.getContext("2d");g.scale(scale,scale);return {c,g}
 }
-
-function isAppleMobile() {
-  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function safeName(s){return String(s).replace(/[^\p{L}\p{N}._-]+/gu,"_").slice(0,70)||"meet"}
+function canvasBlob(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("PNG failed")),"image/png"))}
+function closeImage(){const old=imageUrl;imageUrl=null;imageBlob=null;$("image-overlay").hidden=true;$("generated-image").removeAttribute("src");if(old)URL.revokeObjectURL(old)}
+async function openImage(c,name){const b=await canvasBlob(c);closeImage();imageBlob=b;imageUrl=URL.createObjectURL(b);imageFilename=safeName(name)+".png";$("generated-image").src=imageUrl;$("image-overlay").hidden=false;const f=new File([b],imageFilename,{type:"image/png"});$("share-image").hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));$("close-image").focus()}
+function downloadImage(){if(!imageUrl)return;const a=node("a");a.href=imageUrl;a.download=imageFilename;document.body.append(a);a.click();a.remove()}
+async function shareImage(){if(!imageBlob)return;const f=new File([imageBlob],imageFilename,{type:"image/png"});try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else downloadImage()}catch(e){if(e.name!=="AbortError")downloadImage()}}
+// Report typography uses the same font family, text sizes and padding as the HTML preview.
+// The baseline is calculated from actual glyph bounds rather than Canvas's "top" baseline,
+// so Thai characters, descenders, Japanese and emoji are optically centered.
+const REPORT_FONT='"Noto Sans", "Noto Sans Thai", "Noto Sans JP", "Noto Sans CJK JP", system-ui, "Segoe UI", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", Arial, sans-serif';
+const REPORT_STYLE=Object.freeze({width:540,pad:24,bottom:40,avatar:80,gap:16,headGap:7,headBottom:18,bubbleX:15,bubbleY:12,bubbleRadius:15,bubbleMax:.85,speakerSize:11,speakerGap:3,lineRatio:1.45});
+function reportFont(g,size,bold=false){g.font=(bold?"700 ":"400 ")+size+"px "+REPORT_FONT;g.textBaseline="alphabetic";g.textAlign="left"}
+function reportGraphemes(text){return typeof Intl.Segmenter==="function"?Array.from(new Intl.Segmenter(lang,{granularity:"grapheme"}).segment(text),x=>x.segment):Array.from(text)}
+function wrapReportText(g,text,maxWidth){
+ return String(text??"").replace(/\r\n?/g,"\n").split("\n").flatMap(line=>{
+   if(!line)return [""];
+   const pieces=typeof Intl.Segmenter==="function"?Array.from(new Intl.Segmenter(lang,{granularity:"word"}).segment(line),x=>x.segment):line.match(/\s+|\S+/gu)||[line];
+   let cur="",lines=[];
+   for(const piece of pieces){
+     if(g.measureText(cur+piece).width<=maxWidth){cur+=piece;continue}
+     if(cur){lines.push(cur);cur=""}
+     if(g.measureText(piece).width<=maxWidth){cur=piece;continue}
+     for(const ch of reportGraphemes(piece)){if(cur&&g.measureText(cur+ch).width>maxWidth){lines.push(cur);cur=""}cur+=ch}
+   }
+   if(cur||!lines.length)lines.push(cur);
+   return lines;
+ })
 }
-
-function showDownloadPanel(blobUrl, filename) {
-  dismissDownloadPanel();
-  pendingDownloadUrl = blobUrl;
-  const panel = document.getElementById("download-panel");
-
-  const text = document.createElement("span");
-  text.className = "download-panel-text";
-  text.textContent = t("fallbackText");
-
-  const link = document.createElement("a");
-  link.className = "download-panel-link";
-  link.href = blobUrl;
-  link.download = filename;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = t("fallbackOpen");
-
-  const close = document.createElement("button");
-  close.className = "download-panel-close";
-  close.type = "button";
-  close.textContent = t("fallbackClose");
-  close.onclick = dismissDownloadPanel;
-
-  panel.appendChild(text);
-  panel.appendChild(link);
-  panel.appendChild(close);
-  panel.classList.add("show");
-  showToast(t("toastImgReady"));
+function reportTextBlock(g,text,maxWidth,size,bold=false,lineRatio=REPORT_STYLE.lineRatio){
+ reportFont(g,size,bold);
+ const lines=wrapReportText(g,text,maxWidth);
+ const bounds=lines.map(line=>{
+   const m=g.measureText(line),finite=(v,fallback)=>Number.isFinite(v)?v:fallback;
+   const visible=!!line.trim(),a=visible?finite(m.actualBoundingBoxAscent,size*.8):size*.8,d=visible?finite(m.actualBoundingBoxDescent,size*.2):size*.2;
+   const left=Math.max(0,finite(m.actualBoundingBoxLeft,0)),right=Math.max(m.width,finite(m.actualBoundingBoxRight,m.width));
+   return {a,d,left,right,width:m.width};
+ });
+ const maxA=Math.max(0,...bounds.map(m=>m.a)),maxD=Math.max(0,...bounds.map(m=>m.d));
+ const lineHeight=Math.max(size*lineRatio,maxA+maxD);
+ const inkTop=Math.min(...bounds.map((m,i)=>i*lineHeight-m.a)),inkBottom=Math.max(...bounds.map((m,i)=>i*lineHeight+m.d)),inkHeight=inkBottom-inkTop;
+ const leftInset=Math.max(0,...bounds.map(m=>m.left)),width=leftInset+Math.max(0,...bounds.map(m=>m.right));
+ const height=Math.max(lines.length*lineHeight,inkHeight);
+ // Equal space above and below the real ink bounds, including Thai vowels and accents.
+ const baseline=(height-inkHeight)/2-inkTop;
+ return {lines,bounds,width,height,leftInset,lineHeight,baseline,size,bold,inkTop,inkBottom};
 }
-
-function downloadBlob(blob, filename) {
-  const blobUrl = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = blobUrl;
-  a.download = filename;
-  a.style.display = "none";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  if (isAppleMobile()) {
-    showDownloadPanel(blobUrl, filename);
-  } else {
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-    showToast(t("toastImgSaved"));
-  }
+function drawReportBlock(g,block,x,y,color,align="left"){
+ reportFont(g,block.size,block.bold);g.fillStyle=color;
+ // Align each line by its measured advance; preserve left glyph overhang inside the padding.
+ block.lines.forEach((line,i)=>{
+   const m=block.bounds[i],shift=align==="center"?-m.width/2:align==="right"?-m.width:block.leftInset;
+   g.fillText(line,x+shift,y+block.baseline+i*block.lineHeight);
+ })
 }
-
-async function saveImageBlob(blob, filename, title) {
-  const shouldTryNativeShare = isAppleMobile();
-  const file = typeof File !== "undefined" ? new File([blob], filename, { type: "image/png" }) : null;
-  const canShareFile = !!(shouldTryNativeShare && file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
-
-  if (canShareFile) {
-    try {
-      await navigator.share({ files: [file], title });
-      showToast(t("toastImgSaved"));
-      return;
-    } catch (err) {
-      if (err && err.name === "AbortError") {
-        showToast(t("toastShareCanceled"));
-        return;
-      }
-      console.warn("navigator.share failed, falling back to download:", err);
-    }
-  }
-
-  downloadBlob(blob, filename);
+function layoutReport(r,g){
+ const S=REPORT_STYLE,W=S.width,inner=W-2*S.pad;
+ const headerName=reportTextBlock(g,reportMemberName(r)||L("selectBooking"),inner,20,true,1.4);
+ const metaText=reportMeta(r),meta=metaText?reportTextBlock(g,metaText,inner,12,false,1.6):null;
+ const nameY=S.pad+S.avatar+S.headGap,metaY=nameY+headerName.height+(meta?S.headGap:0);
+ const sep=metaY+(meta?meta.height:0)+S.headBottom;
+ let y=sep+1+S.gap;
+ const records=[];
+ for(const b of r.bubbles.filter(b=>String(b.text).trim()!=="")){
+   const label=speaker(r,b),speakerBlock=label?reportTextBlock(g,label,inner*.95,S.speakerSize,false,1.5):null;
+   const text=reportTextBlock(g,b.text,inner*S.bubbleMax-2*S.bubbleX,b.size,b.bold);
+   const width=Math.min(inner*S.bubbleMax,Math.max(2*S.bubbleX,text.width+2*S.bubbleX));
+   const height=text.height+2*S.bubbleY,top=y+(speakerBlock?speakerBlock.height+S.speakerGap:0);
+   records.push({b,speakerBlock,text,width,height,y,top});
+   y=top+height+S.gap;
+ }
+ const H=Math.max(200,(records.length?y-S.gap:sep+1)+S.bottom);
+ return {W,H,headerName,meta,nameY,metaY,sep,records};
 }
-
-function buildSelect(options, selected, cls, onChange) {
-  const sel = document.createElement("select");
-  sel.className = cls;
-  options.forEach(o => {
-    const opt = document.createElement("option");
-    opt.value = o; opt.textContent = o;
-    if (o === selected) opt.selected = true;
-    sel.appendChild(opt);
-  });
-  sel.onchange = e => onChange(e.target.value);
-  return sel;
+async function generateReportImage(r){
+ try{
+ await waitForFonts();
+ const S=REPORT_STYLE,pad=S.pad,textCol="#513640",c=getMemberColor(r.member),measure=document.createElement("canvas").getContext("2d");
+ const {W,H,headerName,meta,nameY,metaY,sep,records}=layoutReport(r,measure);
+ const out=makeCanvas(W,H),g=out.g;rect(g,0,0,W,H,"#fff3f7");
+ const cx=W/2,cy=pad+S.avatar/2,rad=S.avatar/2;
+ g.save();g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.clip();rect(g,cx-rad,pad,S.avatar,S.avatar,c.bg);
+ if(r.photo){const im=await imageFrom(r.photo);g.drawImage(im,cx-rad,pad,S.avatar,S.avatar)}
+ else{const initialsBlock=reportTextBlock(measure,initials(r.member),S.avatar-8,25,true);drawReportBlock(g,initialsBlock,cx,cy-initialsBlock.height/2,c.text,"center")}
+ g.restore();g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.stroke();
+ drawReportBlock(g,headerName,cx,nameY,textCol,"center");
+ if(meta)drawReportBlock(g,meta,cx,metaY,"#795c68","center");
+ rect(g,pad,sep,W-pad*2,1,"#e7c8d4");
+ for(const {b,speakerBlock,text,width,height,y,top} of records){
+   const left=b.side==="me"?W-pad-width:b.side==="note"?(W-width)/2:pad;
+   if(speakerBlock)drawReportBlock(g,speakerBlock,b.side==="me"?W-pad:pad,y,"#8b6475",b.side==="me"?"right":"left");
+   if(b.side!=="note")rect(g,left,top,width,height,b.side==="me"?c.bg:"#fff",S.bubbleRadius);
+   drawReportBlock(g,text,b.side==="note"?W/2:left+S.bubbleX,top+S.bubbleY,b.side==="note"?"#795c68":textCol,b.side==="note"?"center":"left");
+ }
+ await openImage(out.c,r.member+"_"+r.date+"_report")
+ }catch(e){console.error(e);showToast(L("exportFail"))}
 }
-
-function showPage(page) {
-  document.getElementById("page-entry").classList.toggle("active", page === "entry");
-  document.getElementById("page-table").classList.toggle("active", page === "table");
+function scheduleTitle(g,s,W){font(g,23,true);const title=wrapText(g,s.title,W-36);linesAt(g,title,18,18,23,"#513640",true,"left",30);const y=18+title.length*30+4;linesAt(g,[L("tz")+" · "+L(kind(s))],18,y,13,"#795c68");return y+30}
+function buildScheduleCanvas(s,k){
+ const days=dayRows(s,k),cols=slotCols(s,k),measure=document.createElement("canvas").getContext("2d"),isVert=s.view.layout==="vertical";
+ let W=isVert?540:180+Math.max(1,cols.length)*215+36;
+ font(measure,23,true);const start=18+wrapText(measure,s.title,W-36).length*30+4+30;
+ font(measure,13,true);
+ const getLines=m=>{font(measure,13,true);return wrapText(measure,labelFor(m,k),isVert?390:190)};
+ let H=start+18,records=[];
+ if(isVert){for(const {d,i} of days){const slots=s.times.map((bt,bi)=>({bt,bi,entries:displayEntries(d.boos[bi],k)})).filter(x=>x.entries.length).map(x=>({...x,items:x.entries.map(m=>({m,lines:getLines(m)}))}));const height=47+(slots.length?slots.reduce((a,x)=>a+38+x.items.reduce((n,m)=>n+m.lines.length*19+20,0),0):37)+12;records.push({d,i,slots,height});H+=height+12}}
+ else{H+=72;for(const {d,i} of days){const cells=cols.map(({i:bi})=>displayEntries(d.boos[bi],k).map(m=>({m,lines:getLines(m)})));const height=Math.max(63,...cells.map(cell=>cell.reduce((n,x)=>n+x.lines.length*19+16,12)));records.push({d,i,cells,height});H+=height}}
+ if(!days.length||(s.view.layout==="table"&&!cols.length))H=Math.max(H,start+90);
+ const out=makeCanvas(W,H,2),g=out.g;rect(g,0,0,W,H,"#fff8fa");let y=scheduleTitle(g,s,W);
+ if(!days.length||(s.view.layout==="table"&&!cols.length))linesAt(g,[L("empty")],W/2,y+20,14,"#795c68",false,"center");
+ else if(isVert){records.forEach(({d,i,slots,height})=>{rect(g,18,y,W-36,height,"#fff",12);rect(g,18,y,W-36,43,"#f6e5ed",10);linesAt(g,[displayDate(d.date)],32,y+12,16,"#513640",true);linesAt(g,[t("dayLabel",i+1)],W-32,y+14,12,"#795c68",false,"right");let sy=y+50;if(!slots.length)linesAt(g,[L("empty")],W/2,sy+7,13,"#795c68",false,"center");slots.forEach(({bt,items})=>{rect(g,32,sy,56,25,"#ecf2ff",7);linesAt(g,[t("booLabel",bt.num)],60,sy+6,12,"#3457a1",true,"center");font(g,11);linesAt(g,wrapText(g,timeText(bt),400),100,sy+5,11,"#795c68");sy+=30;items.forEach(({m,lines})=>{const c=getMemberColor(m.name),h=lines.length*19+14;rect(g,100,sy,408,h,c.bg,7);linesAt(g,lines,111,sy+7,13,c.text,true,"left",19);sy+=h+6});sy+=8});y+=height+12})}
+ else{
+ const x0=18;rect(g,x0,y,W-36,72,"#f6e5ed",8);linesAt(g,[L("date")],x0+10,y+12,14,"#513640",true);cols.forEach(({bt},j)=>{const x=x0+180+j*215;linesAt(g,[t("booLabel",bt.num)],x+10,y+8,14,"#513640",true);font(g,11);linesAt(g,wrapText(g,timeText(bt),195),x+10,y+31,11,"#795c68")});y+=72;
+ records.forEach(({d,i,cells,height})=>{rect(g,x0,y,W-36,height,"#fff");rect(g,x0,y+height-1,W-36,1,"#ead9e1");linesAt(g,[t("dayLabel",i+1)],x0+10,y+10,13,"#795c68");font(g,14,true);linesAt(g,wrapText(g,displayDate(d.date),160),x0+10,y+30,14,"#513640",true);
+ cells.forEach((cell,j)=>{const x=x0+180+j*215;rect(g,x,y,1,height,"#ead9e1");let cy=y+7;if(!cell.length)linesAt(g,["—"],x+10,cy+10,13,"#a27c8c");cell.forEach(({m,lines})=>{const c=getMemberColor(m.name),h=lines.length*19+10;rect(g,x+6,cy,203,h,c.bg,6);linesAt(g,lines,x+12,cy+5,13,c.text,true,"left",19);cy+=h+6})});y+=height})
+ }
+ return out.c
 }
-
-function openTableView(sid) {
-  currentSingleId = sid;
-  const single = data.find(s => s.id === sid);
-  document.getElementById("tbl-single-name").textContent = single.name;
-  document.getElementById("tbl-title-prefix").textContent = t("tblTitlePrefix"); 
-  renderTablePage(single);
-  showPage("table");
+async function saveAsImage(){
+ const s=currentSingle();if(!s)return;try{
+ await waitForFonts();
+ const k=kind(s),groups=events(s).filter(group=>s.view.layout==="table"&&!s.view.hideDays&&!s.view.hideSlots||dayRows(group,k).some(({d})=>hasDay(d,k)));
+ const images=(groups.length?groups:[events(s)[0]]).map(group=>buildScheduleCanvas(group,k));
+ const W=Math.max(...images.map(c=>c.width)),header=126, H=header+images.reduce((sum,c)=>sum+c.height,0),out=makeCanvas(W,H,1);
+ rect(out.g,0,0,W,H,"#fff8fa");font(out.g,34,true);linesAt(out.g,wrapText(out.g,s.name,W-64),32,32,34,"#513640",true,"left",43);let y=header;
+ images.forEach(c=>{out.g.drawImage(c,0,y);y+=c.height});
+ await openImage(out.c,s.name+"_"+s.view.layout)
+ }catch(e){console.error(e);showToast(L("exportFail"))}
 }
-
-function renderTablePage(single) {
-  const wrap = document.getElementById("schedule-wrap");
-  wrap.innerHTML = "";
-  const tbl = document.createElement("table");
-  tbl.className = "schedule-table";
-
-  const thead = document.createElement("thead");
-  const hr = document.createElement("tr");
-  const thDay = document.createElement("th");
-  thDay.textContent = t("colDay");
-  thDay.style.width = "140px";
-  hr.appendChild(thDay);
-  BOO_TIMES.forEach(bt => {
-    const th = document.createElement("th");
-    th.className = "boo-col";
-
-    const displayTime = t("tableHeaderTime", bt.entry, bt.chat);
-
-    th.innerHTML = `
-      <div style="font-size:13px;margin-bottom:4px;">${t("booLabel", bt.num)}</div>
-      <span style="display:block;font-size:10px;font-weight:400;line-height:1.4;">
-        ${displayTime}
-      </span>`;
-    hr.appendChild(th);
-  });
-  thead.appendChild(hr);
-  tbl.appendChild(thead);
-
-  const tbody = document.createElement("tbody");
-  single.days.forEach((day, di) => {
-    const tr = document.createElement("tr");
-    const tdDay = document.createElement("td");
-    tdDay.className = "td-day-cell";
-    tdDay.innerHTML = `<div class="td-day-num">${t("sessionLabel", di+1)}</div><div class="td-day-date">${day.dateLabel || t("emptyDash")}</div>`;
-    tr.appendChild(tdDay);
-    day.boos.forEach(boo => {
-      const td = document.createElement("td");
-      td.className = "td-boo-cell";
-      if (boo.members.length) {
-        boo.members.forEach((m, idx) => {
-          const chip = document.createElement("span");
-          chip.className = "member-chip";
-          chip.textContent = memberLabel(m, { brackets: true });
-          const colors = getMemberColor(m.name);
-          chip.style.backgroundColor = colors.bg;
-          chip.style.color = colors.text;
-          chip.style.border = `1px solid ${colors.text}33`;
-          td.appendChild(chip);
-          if (idx < boo.members.length - 1) {
-            td.appendChild(document.createElement("br"));
-          }
-        });
-      } else {
-        td.innerHTML = `<span class="empty-dash">${t("emptyDash")}</span>`;
-      }
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-  tbl.appendChild(tbody);
-  wrap.appendChild(tbl);
+async function copyTableToClipboard(){
+ const s=currentSingle();if(!s)return;const k=kind(s);
+ const rows=events(s).flatMap(group=>{const cols=slotCols(group,k),days=dayRows(group,k);if(!days.length||!cols.length)return [];return [[group.title],[L("date"),...cols.map(({bt})=>t("booLabel",bt.num))],...days.map(({d})=>[displayDate(d.date),...cols.map(({i})=>displayEntries(d.boos[i],k).map(m=>labelFor(m,k)).join(", "))]),[]]});
+ const txt=rows.map(r=>r.join("\t")).join("\n");try{await navigator.clipboard.writeText(txt)}catch{const ta=node("textarea");ta.value=txt;document.body.append(ta);ta.select();document.execCommand("copy");ta.remove()}showToast(L("copyDone"))
 }
+$("close-image").onclick=closeImage;$("download-image").onclick=downloadImage;$("share-image").onclick=shareImage;
+$("image-overlay").onclick=e=>{if(e.target===$("image-overlay"))closeImage()};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("image-overlay").hidden)closeImage()});
+if(!loadFromLocal())newSingle()
+updateLangButtons();updateStaticUI();render();
 
-function render() {
-  document.getElementById("btn-add-single-main").textContent = t("addSingle");
-  const container = document.getElementById("singles-container");
-  container.innerHTML = "";
-
-  data.forEach(single => {
-    const isOpen = !!openSingles[single.id];
-    const total = single.days.reduce((a,d) => a + d.boos.reduce((b,bo) => b + bo.members.length, 0), 0);
-    const card = document.createElement("div"); card.className = "single-card";
-    const hdr = document.createElement("div"); hdr.className = "single-header";
-    hdr.onclick = e => { if (!["INPUT","BUTTON"].includes(e.target.tagName)) toggleSingle(single.id); };
-
-    const titleDiv = document.createElement("div"); titleDiv.className = "single-title";
-    titleDiv.innerHTML = `<span class="star-icon">🌸</span>`;
-    const nameInp = document.createElement("input");
-    nameInp.type = "text"; nameInp.className = "single-name-input"; nameInp.value = single.name;
-    nameInp.oninput = e => updateSingleName(single.id, e.target.value);
-    titleDiv.appendChild(nameInp);
-    if (total > 0) {
-      const b = document.createElement("span"); b.className = "badge-count";
-      b.textContent = t("badgeCount", total); titleDiv.appendChild(b);
-    }
-
-    const rightDiv = document.createElement("div"); rightDiv.className = "header-right";
-    const delBtn = document.createElement("button"); delBtn.className = "btn-delete-single";
-    delBtn.textContent = t("clearSingle");
-    delBtn.onclick = e => { e.stopPropagation(); clearSingle(single.id); };
-    const chev = document.createElement("span");
-    chev.className = "chevron" + (isOpen ? " open" : ""); chev.textContent = "▾";
-    rightDiv.appendChild(delBtn); rightDiv.appendChild(chev);
-    hdr.appendChild(titleDiv); hdr.appendChild(rightDiv); card.appendChild(hdr);
-
-    if (isOpen) {
-      const body = document.createElement("div"); body.className = "single-body";
-      const grid = document.createElement("div"); grid.className = "days-grid";
-      single.days.forEach((day, di) => {
-        const dc = document.createElement("div"); dc.className = "day-card";
-        const dh = document.createElement("div"); dh.className = "day-header";
-        dh.innerHTML = `<div class="day-label">${t("dayLabel", di+1)}</div><div class="day-date-display">${day.dateLabel || t("noDateSelected")}</div>`;
-        const dateInp = document.createElement("input");
-        dateInp.type = "date"; dateInp.className = "day-date-input"; dateInp.value = day.date;
-        dateInp.oninput = e => updateDayDate(single.id, di, e.target.value);
-        dh.appendChild(dateInp); dc.appendChild(dh);
-
-        const bl = document.createElement("div"); bl.className = "boo-list";
-        day.boos.forEach((boo, bi) => {
-          const bt = BOO_TIMES[bi];
-          const bKey = `${single.id}-${di}-${bi}`;
-          const bOpen = !!openBoos[bKey];
-          const sum = getBooSummary(boo);
-
-          const bi_el = document.createElement("div"); bi_el.className = "boo-item";
-          const bh = document.createElement("div"); bh.className = "boo-header";
-          bh.innerHTML = `
-            <span class="boo-num">${t("booLabel", bt.num)}</span>
-            <span class="boo-time">${t("entryTime", bt.entry)}</span>
-            ${sum ? `<span class="boo-summary">${sum}</span>` : ""}
-            <span class="boo-chev${bOpen ? " open" : ""}">▾</span>`;
-          bh.onclick = () => toggleBoo(bKey);
-          bi_el.appendChild(bh);
-
-          if (bOpen) {
-            const bc = document.createElement("div"); bc.className = "boo-content";
-            const ti = document.createElement("div"); ti.className = "time-info";
-            ti.textContent = t("timeInfo", bt.entry, bt.chat);
-            bc.appendChild(ti);
-            boo.members.forEach(m => {
-              const row = document.createElement("div"); row.className = "member-row";
-              const ns = buildSelect(MEMBERS, m.name, "sel-name", val => updateMemberName(single.id, di, bi, m.id, val));
-              const sheetOptions = [t("sheetUnspecified"), ...Array.from({length:20}, (_,i) => t("sheetUnit", i+1))];
-              const selectedSheet = hasSheetValue(m.sheets) ? t("sheetUnit", m.sheets) : t("sheetUnspecified");
-              const ss = buildSelect(sheetOptions, selectedSheet, "sel-sheets", val => updateMemberSheets(single.id, di, bi, m.id, val));
-              const db = document.createElement("button"); db.className = "btn-del-member"; db.textContent = "✕";
-              db.onclick = () => removeMember(single.id, di, bi, m.id);
-              row.appendChild(ns); row.appendChild(ss); row.appendChild(db);
-              bc.appendChild(row);
-            });
-            const ab = document.createElement("button"); ab.className = "btn-add-member";
-            ab.textContent = t("addMember");
-            ab.onclick = () => addMember(single.id, di, bi);
-            bc.appendChild(ab);
-            bi_el.appendChild(bc);
-          }
-          bl.appendChild(bi_el);
-        });
-        dc.appendChild(bl); grid.appendChild(dc);
-      });
-      body.appendChild(grid); card.appendChild(body);
-    }
-    const footer = document.createElement("div"); footer.className = "single-footer";
-    const tblBtn = document.createElement("button"); tblBtn.className = "btn-view-table";
-    tblBtn.textContent = t("viewTable");
-    tblBtn.onclick = () => openTableView(single.id);
-    footer.appendChild(tblBtn); card.appendChild(footer);
-    container.appendChild(card);
-  });
-  saveToLocal();
-}
-
-function exportToGCal() {
-  const single = data.find(s => s.id === currentSingleId);
-  if (!single) return;
-  const events = [];
-  single.days.forEach(day => {
-    if (!day.date) return;
-    day.boos.forEach((boo, bi) => {
-      if (!boo.members.length) return;
-      const bt = BOO_TIMES[bi];
-      const ms = boo.members.map(m => memberLabel(m, { parens: true })).join(", ");
-      const [sH,sM] = bt.chat.split(" – ")[0].split(":").map(Number);
-      const [eH,eM] = bt.chat.split(" – ")[1].split(":").map(Number);
-      const ds = day.date.replace(/-/g,"");
-      const pad = n => String(n).padStart(2,"0");
-      events.push(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t("gcalTitle", single.name, bt.num, ms))}&dates=${ds}T${pad(sH)}${pad(sM)}00/${ds}T${pad(eH)}${pad(eM)}00&details=${encodeURIComponent(`${t("gcalEntry", bt.entry)}\n${t("gcalWith")}: ${ms}`)}`);
-    });
-  });
-  if (!events.length) { showToast(t("toastNoData")); return; }
-  events.forEach((url, i) => setTimeout(() => window.open(url, "_blank"), i * 350));
-  showToast(t("toastCalOpened", events.length));
-}
-
-// FIX 3 & 4: Rewritten saveAsImage — fully expands table, uses correct language translations
-function saveAsImage() {
-  const captureTarget = document.getElementById("capture-area");
-  const scheduleWrap  = document.getElementById("schedule-wrap");
-  const singleName    = document.getElementById("tbl-single-name").textContent;
-  const table = scheduleWrap.querySelector(".schedule-table");
-
-  if (!table) { showToast(t("toastNoData")); return; }
-  showToast(t("toastCreatingImg"));
-  dismissDownloadPanel();
-
-  // FIX 4: Snapshot the current language at capture time so filename is correct
-  const captureLang = lang;
-  const filenameBase = safeFilename(singleName);
-  const filename = TRANSLATIONS[captureLang].imgFilename(filenameBase);
-
-  const prevWrapOverflow = scheduleWrap.style.overflow;
-  const prevWrapMinWidth = scheduleWrap.style.minWidth;
-  const prevWrapWidth    = scheduleWrap.style.width;
-
-  const tableFullWidth = table.scrollWidth;
-  scheduleWrap.style.overflow  = "visible";
-  scheduleWrap.style.minWidth  = tableFullWidth + "px";
-  scheduleWrap.style.width     = tableFullWidth + "px";
-
-  const captureFullWidth = tableFullWidth + 48;
-  const prevCaptureWidth    = captureTarget.style.width;
-  const prevCaptureOverflow = captureTarget.style.overflow;
-  captureTarget.style.width    = captureFullWidth + "px";
-  captureTarget.style.overflow = "visible";
-
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      const bgColor = getComputedStyle(document.documentElement)
-        .getPropertyValue("--bg3").trim() || "#eeedea";
-
-      html2canvas(captureTarget, {
-        scale: 2,
-        backgroundColor: bgColor,
-        logging: false,
-        useCORS: true,
-        width:       captureTarget.offsetWidth,
-        height: captureTarget.scrollHeight + 50,
-        scrollX:     0,
-        scrollY:     0,
-        windowWidth:  captureFullWidth + 100,
-        windowHeight: captureTarget.scrollHeight + 100,
-      }).then(async canvas => {
-        // Restore original styles
-        scheduleWrap.style.overflow  = prevWrapOverflow;
-        scheduleWrap.style.minWidth  = prevWrapMinWidth;
-        scheduleWrap.style.width     = prevWrapWidth;
-        captureTarget.style.width    = prevCaptureWidth;
-        captureTarget.style.overflow = prevCaptureOverflow;
-
-        const blob = await canvasToBlob(canvas);
-        await saveImageBlob(blob, filename, singleName);
-      }).catch(err => {
-        console.error("html2canvas error:", err);
-        // Restore on error too
-        scheduleWrap.style.overflow  = prevWrapOverflow;
-        scheduleWrap.style.minWidth  = prevWrapMinWidth;
-        scheduleWrap.style.width     = prevWrapWidth;
-        captureTarget.style.width    = prevCaptureWidth;
-        captureTarget.style.overflow = prevCaptureOverflow;
-        showToast(t("toastCopyFail"));
-      });
-    }, 200);
-  });
-}
-
-function copyTableToClipboard() {
-  const table = document.querySelector(".schedule-table");
-  if (!table) { showToast(t("toastNoTable")); return; }
-  const range = document.createRange();
-  range.selectNode(table);
-  const selection = window.getSelection();
-  selection.removeAllRanges();
-  selection.addRange(range);
-  try {
-    const ok = document.execCommand("copy");
-    showToast(ok ? t("toastCopied") : t("toastCopyFail"));
-  } catch(err) {
-    showToast(t("toastNoBrowser"));
-  }
-  selection.removeAllRanges();
-}
-
-if (!loadFromLocal()) {
-  updateLangButtons();
-  updateStaticUI();
-  addSingle();
-} else {
-  updateLangButtons();
-  data.forEach(s => s.days.forEach(d => { if (d.date) d.dateLabel = formatDate(d.date); }));
-  updateStaticUI();
-  render();
-}
 </script>
 </body>
 </html>
