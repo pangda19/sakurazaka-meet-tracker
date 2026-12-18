@@ -721,6 +721,78 @@ select[aria-invalid="true"]{border-color:var(--danger)}
 .report-speaker{line-height:1.5;white-space:pre-wrap}
 .report-row{gap:3px;min-width:0}
 
+
+/* v2.8 — mobile-first readability; retain desktop sizing and the report image typography. */
+.sticky-actions .nav-mobile-label,.sticky-actions .nav-icon{display:none}
+@media(max-width:700px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:14px;line-height:1.5;padding:12px 8px}
+  .lang-toggle{position:relative;inset:auto;width:max-content;max-width:100%;margin:0 0 16px auto;box-shadow:none}
+  .lang-btn{font-size:14px;min-height:40px;padding:7px 14px}
+  .app-header{padding-top:0;margin-bottom:20px}
+  #page-cost .app,#page-report .app,#page-table .app{padding-top:0}
+  .app-subtitle,.tbl-page-subtitle,.page-heading small,
+  .day-label,.boo-time,.boo-summary,.time-info,.help,.round-limit-hint,
+  .round-fields .field label,.result-row .field label,.field label,.field-label,
+  .partial-quantity label,.result-options legend,.result-choice,.lot-summary,
+  .reset-pending-link,.check-label,.view-bar label,.schedule-filters .check-label,
+  .view-bar .seg button,.seg button,.report-toolbar .seg button,.metric span,
+  .member-cost-grid .metric span,.vertical-day-head span,.slot-time,.vertical-member,
+  .schedule-table,.schedule-table thead th,.td-day-num,.td-day-date,.member-chip,.empty-dash,
+  .cost-breakdown,.cost-breakdown th,.auto-cd-label,.custom-member-control>.check-label,
+  .local-warning,.empty-state,.round-total-warning,.download-panel-text,.manual-line,
+  .btn-back,.btn-delete-single,.secondary-btn,.small-btn,
+  .btn-add-member,.lottery-item .btn-add-member,.btn-view-table,.btn-save-img,.btn-gcal{
+    font-size:14px;line-height:1.45
+  }
+  .round-header .round-badge,.round-header .status-pill{font-size:14px;line-height:1.4}
+  .badge-count{font-size:12px}
+  .fixed-single-name{font-size:16px}
+  .day-date-display{font-size:18px}
+  .event-heading,.panel-heading,.vertical-day-head strong{font-size:16px}
+  .member-cost-grid .metric strong{font-size:15px}
+  select,input[type=text],input[type=number],input[type=date],textarea,
+  .field input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+  .field select,.lottery-item .sel-name,.round-fields .apply-select,.report-layout input[type=text]{
+    font-size:16px
+  }
+  /* One full-width member section, separated by dividers, with only rounds framed. */
+  .single-body{padding:8px;gap:24px}
+  .boo-list{padding:6px;gap:8px}
+  .boo-header{padding:10px;gap:8px}
+  .boo-header .boo-summary{max-width:112px}
+  .boo-content{background:var(--bg);padding:10px;gap:14px}
+  .time-info{background:var(--bg2);padding:8px 10px;line-height:1.5}
+  .lottery-item{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:0 0 14px;gap:14px;width:100%}
+  .lottery-item .member-row{margin:0;padding:0;gap:8px}
+  .round-card{padding:12px;gap:16px;background:var(--bg2)}
+  .round-fields{grid-template-columns:minmax(78px,94px) minmax(0,1fr);gap:8px}
+  .round-fields .field label{overflow-wrap:anywhere}
+  .result-choice{min-height:44px;padding:8px;gap:7px;overflow-wrap:anywhere}
+  .lot-summary{border-top:0;padding:0;overflow-wrap:anywhere}
+  .sheet-panel{padding:14px;min-width:0}
+  .member-cost-grid .metric span{overflow-wrap:anywhere}
+  .page-heading h1{overflow-wrap:anywhere}
+  /* Buttons keep full accessible names, compact visual labels on mobile. */
+  #page-entry{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+  .entry-footer{padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px #0000000a}
+  .sticky-actions{gap:6px;width:min(680px,100%)}
+  .sticky-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;line-height:1.3;min-height:64px;padding:8px 3px;min-width:0}
+  .sticky-actions .nav-desktop-label{display:none}
+  .sticky-actions .nav-mobile-label{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+  .sticky-actions .nav-icon{display:block;width:20px;height:20px;flex:none}
+}
+@media(max-width:350px){
+  body{padding-inline:6px}
+  .single-body{padding:6px}
+  .boo-list{padding:4px}
+  .boo-content{padding:8px}
+  .round-card{padding:10px}
+  .round-fields{grid-template-columns:minmax(72px,82px) minmax(0,1fr);gap:6px}
+  .sticky-actions{gap:4px}
+  .sticky-actions button{padding-inline:2px}
+}
+
 </style>
 </head>
 <body>
@@ -1106,6 +1178,10 @@ Object.assign(UI,{
 });
 // Canonical, editable copy catalog. The companion CSV uses these exact keys.
 const COPY={
+  "ui.navSchedule": {"th": "ตารางมีต", "en": "Schedule", "ja": "ミーグリ表"},
+  "ui.navCost": {"th": "ค่าใช้จ่าย", "en": "Costs", "ja": "費用計算"},
+  "ui.navReport": {"th": "เขียน Report", "en": "Report", "ja": "レポを書く"},
+
   "ui.back": {
     "th": "← กลับ",
     "en": "← Back",
@@ -2091,6 +2167,18 @@ function makeMember(s,d,b,m,onChanged){
  });
  outer.append(btn(L("roundAdd"),()=>{addApplication(m);const a=m.applications.at(-1);if(applicationCap(s,d,b,m,a)===0)a.applied=null;render()},"btn-add-member"));outer.append(summary);summary.textContent=summaryText();return outer
 }
+// Mobile navigation icons are static, decorative and use the button's current color.
+function footerNavButton(label,mobileLabel,icon,action,cls){
+ const b=btn("",action,cls);b.setAttribute("aria-label",label);
+ const mark=node("span","nav-icon");mark.setAttribute("aria-hidden","true");
+ const paths={
+  schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2M14 15h2"/>',
+  cost:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1M15 11h1M8 15h1M15 15h1M8 19h1M15 19h1"/>',
+  report:'<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H10l-5 3v-5.5A7.5 7.5 0 0 1 4 12v-1.5A7.5 7.5 0 0 1 11.5 3H15"/><path d="m14 12 1-4 5-5 2 2-5 5-3 2z"/>'
+ };
+ mark.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+paths[icon]+'</svg>';
+ b.append(mark,node("span","nav-desktop-label",label),node("span","nav-mobile-label",mobileLabel));return b;
+}
 function render(){
  const container=$("singles-container");container.replaceChildren();roundObservers=[];
  data.forEach(s=>{
@@ -2130,7 +2218,7 @@ function render(){
  let target=data.find(s=>s.id===currentSingleId)||data[0];if(!target)return;
  if(data.length>1)footer.append(select(data.map(s=>({value:s.id,label:s.name})),target.id,id=>{currentSingleId=id;render()}));
  const actions=node("div","sticky-actions"),go=page=>{currentSingleId=target.id;if(page==="table"){target.view.kind=defaultScheduleKind(target);saveToLocal();renderSchedule()}if(page==="cost")renderCost();if(page==="report")renderReport();showPage(page)};
- actions.append(btn(t("viewTable").replace(/^♥\s*/,""),()=>go("table"),"btn-view-table"),btn(L("cost"),()=>go("cost"),"secondary-btn accent"),btn(L("report"),()=>go("report"),"secondary-btn accent"));footer.append(actions);saveToLocal()
+ actions.append(footerNavButton(t("viewTable").replace(/^♥\s*/,""),L("navSchedule"),"schedule",()=>go("table"),"btn-view-table"),footerNavButton(L("cost"),L("navCost"),"cost",()=>go("cost"),"secondary-btn accent"),footerNavButton(L("report"),L("navReport"),"report",()=>go("report"),"secondary-btn accent"));footer.append(actions);saveToLocal()
 }
 function dayRows(s,k){return s.days.map((d,i)=>({d,i})).filter(({d})=>(s.view.layout!=="vertical"&&!s.view.hideDays)||hasDay(d,k))}
 function slotCols(s,k){return s.times.map((bt,i)=>({bt,i})).filter(({i})=>!s.view.hideSlots||s.days.some(d=>displayEntries(d.boos[i],k).length))}

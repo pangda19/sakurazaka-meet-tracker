@@ -1,0 +1,154 @@
+﻿key,section,ไทย,English,日本語,notes
+ui.back,ทั่วไป,← กลับ,← Back,← 戻る,
+ui.delete,ทั่วไป,ลบ,Delete,削除,
+ui.deleteConfirm,ทั่วไป,ต้องการลบใช่หรือไม่,Are you sure you want to delete this?,削除してもよろしいですか？,
+ui.member,ทั่วไป,เมมเบอร์,Member,メンバー,
+ui.date,ทั่วไป,วันที่,Date,日付,
+ui.slot,ทั่วไป,บุ,Slot,部,
+ui.tickets,ทั่วไป,จำนวนใบ,Tickets,枚数,
+ui.unknown,ทั่วไป,ไม่ระบุจำนวน,Unspecified,枚数未指定,
+ui.unknownDate,ทั่วไป,ยังไม่ระบุวันที่,Date not set,日付未設定,
+ui.chooseDate,ทั่วไป,เลือกวันจัดกิจกรรม,Select event date,開催日を選択,
+ui.regularEvent,ทั่วไป,Online Meet & Greet,Online Meet & Greet,オンラインミート＆グリート,
+ui.typeEvent,ทั่วไป,งานออนไลน์ Meet & Greet สำหรับซีดีแบบไทป์ A-D,Online Meet & Greet for Single Types A–D,発売記念オンラインミート＆グリート（個別トーク会）,
+ui.event,ทั่วไป,ประเภทมีต,Event type,イベント種別,
+ui.applied,การสมัครและผล,สมัคร,Applied,応募,
+ui.won,การสมัครและผล,สุ่มได้จริง,Won,当選,
+ui.both,การสมัครและผล,ผลสมัคร,Results,当落,
+ui.pending,การสมัครและผล,รอผล,Pending,結果待ち,
+ui.lost,การสมัครและผล,ไม่ได้เลย,All lost,全落,
+ui.round,การสมัครและผล,รอบที่สมัคร,Lottery round,応募回,
+ui.roundAdd,การสมัครและผล,＋ เพิ่มรอบสมัคร,＋ Add application,＋ 応募回を追加,
+ui.roundMissing,การสมัครและผล,ไม่ทราบรอบ,Round unknown,応募回不明,
+ui.unknownApplied,การสมัครและผล,ไม่ทราบจำนวนที่สมัคร,Applied quantity unknown,応募枚数不明,
+ui.applyQty,การสมัครและผล,จำนวนใบที่สมัคร,Tickets applied,応募枚数,
+ui.chooseQty,การสมัครและผล,— ไม่ระบุ —,— Unspecified —,— 未指定 —,
+ui.customQty,การสมัครและผล,ระบุจำนวนเอง,Other quantity,枚数を指定,
+ui.resultLabel,การสมัครและผล,ผลการสมัคร,Lottery result,当落結果,
+ui.resultAll,การสมัครและผล,ได้ทั้งหมด,All won,全当,
+ui.resultNone,การสมัครและผล,ไม่ได้ทั้งหมด,All lost,全落,
+ui.resultPartial,การสมัครและผล,สุ่มได้บางส่วน,Some won,一部当選,
+ui.partialQty,การสมัครและผล,สุ่มได้กี่ใบ,Tickets won,当選枚数,
+ui.resultInput,การสมัครและผล,ระบุจำนวนที่ได้,Enter won tickets,当選枚数を入力,
+ui.resetResult,การสมัครและผล,กลับเป็นรอผล,Set to pending,結果待ちに戻す,
+ui.horizontal,ตารางมีต,แนวนอน,Table,表形式,
+ui.vertical,ตารางมีต,แนวตั้ง,Vertical,縦型,
+ui.hideDays,ตารางมีต,ซ่อนวันที่ไม่มีมีต,Hide empty dates,予定のない日を非表示,
+ui.hideSlots,ตารางมีต,ซ่อนบุที่ไม่มีมีต,Hide empty slots,予定のない部を非表示,
+ui.empty,ตารางมีต,ยังไม่มีรายการในมุมมองนี้,No entries in this view,この表示に予定がありません,
+ui.days,ตารางมีต,วันมีต,Meet days,開催日数,
+ui.tz,ตารางมีต,เวลาไทย,Japan time (JST),日本時間（JST）,
+ui.cost,คำนวณค่าใช้จ่าย,เครื่องมือคำนวณ,Cost Calculator,ミーグリ費用計算,
+ui.currency,คำนวณค่าใช้จ่าย,สกุลเงิน,Currency,通貨,
+ui.price,คำนวณค่าใช้จ่าย,ราคาต่อใบ (JPY),Price per ticket (JPY),1枚の価格（円）,
+ui.rate,คำนวณค่าใช้จ่าย,อัตราแลกเปลี่ยนต่อ 1 JPY,Rate per 1 JPY,1円あたりの換算レート,
+ui.rateHint,คำนวณค่าใช้จ่าย,กรอกเรทที่จ่ายจริงหรือเรทประมาณการเอง (ไม่ใช่เรทสด),Enter your exchange rate manually (not live).,実際のレートまたは目安を手入力（リアルタイムではありません）。,
+ui.shipping,คำนวณค่าใช้จ่าย,ค่าจัดส่ง (JPY),Shipping (JPY),送料（円）,
+ui.addType,คำนวณค่าใช้จ่าย,＋ เพิ่มแบบไทป์ A-D,＋ Add Type A–D,＋ Type A–Dを追加,
+ui.discPrice,คำนวณค่าใช้จ่าย,ราคาต่อแผ่น (JPY),Price per CD (JPY),CD1枚の価格（円）,
+ui.discQty,คำนวณค่าใช้จ่าย,จำนวนแผ่น,CD quantity,購入枚数,
+ui.typeSubtotal,คำนวณค่าใช้จ่าย,รวมค่าแผ่น Type A–D,Type A–D CD total,Type A–D CD代合計,
+ui.regularSubtotal,คำนวณค่าใช้จ่าย,รวมค่าใบมีตปกติ,Regular ticket total,通常ミーグリ券代合計,
+ui.allCost,คำนวณค่าใช้จ่าย,ค่าใช้จ่ายทั้งหมด,Total cost,総費用,
+ui.maxCost,คำนวณค่าใช้จ่าย,ประมาณการหากได้ใบมีตปกติที่รอผลทั้งหมด,Estimated total if all pending regular tickets win,通常ミーグリの結果待ちが全当した場合の概算,
+ui.talkTime,คำนวณค่าใช้จ่าย,เวลาคุยโดยประมาณ,Estimated talk time,会話時間の目安,
+ui.talkHint,คำนวณค่าใช้จ่าย,คำนวณจาก 10 วินาทีต่อใบ เวลาสนทนาจริงอาจน้อยกว่าที่แสดง,Based on 10 seconds per won ticket; actual talk time may be shorter.,当選券1枚につき10秒で計算した目安です。実際の会話時間は短い場合があります。,
+ui.typeHint,คำนวณค่าใช้จ่าย,คิดค่าแผ่นจากจำนวนใบที่สมัคร (1 ใบ = 1 แผ่น) ผลการสุ่มไม่เปลี่ยนค่าแผ่นที่ซื้อแล้ว,CD cost is based on tickets applied (1 ticket = 1 CD). Lottery results do not change the purchased CD cost.,応募枚数（1枚＝CD1枚）で計算します。当落結果によって購入済みのCD代は変わりません。,
+ui.regularMemberCost,คำนวณค่าใช้จ่าย,ค่ามีตแบบปกติ,Regular ticket cost,通常券代,
+ui.typeUnallocated,คำนวณค่าใช้จ่าย,ค่า CD Type A–D รวมในยอดทั้งหมด แต่ไม่แยกเป็นค่าใช้จ่ายรายเมมเบอร์,"Type A–D CDs are included in the total, not allocated to individual members.",Type A–DのCD代は総額に含み、メンバー別には配分しません。,
+ui.incompleteCost,คำนวณค่าใช้จ่าย,กรุณากรอกราคาและจำนวนแผ่นให้ครบ รายการที่ยังไม่ครบไม่รวมในยอด,Complete CD prices and quantities; incomplete items are excluded.,CDの価格と枚数を入力してください。未入力項目は合計に含まれません。,
+ui.memberBreak,คำนวณค่าใช้จ่าย,ค่าใช้จ่ายแยกเมมเบอร์,Cost by member,メンバー別費用,
+ui.minute,คำนวณค่าใช้จ่าย,นาที,min,分,
+ui.second,คำนวณค่าใช้จ่าย,วินาที,sec,秒,
+ui.unknownCost,คำนวณค่าใช้จ่าย,มีรายการไม่ระบุจำนวน จึงยังไม่รวมในค่าใช้จ่าย,Unspecified quantities are not included in the total.,枚数未指定の項目は合計に含まれません。,
+ui.report,เขียน Report,เขียน Report มีต,Meet Report,ミーグリレポを書く,
+ui.selectBooking,เขียน Report,เลือกจากตารางมีต,Select a meeting,ミーグリ予定から選択,
+ui.otherMember,เขียน Report,สมาชิกอื่นๆ ที่ไม่ได้ลงทะเบียนไว้,Other members not in your schedule,予定に登録していないメンバー,
+ui.booking,เขียน Report,เลือกเมมเบอร์จากตารางมีต,Select a member from your schedule,予定からメンバーを選択,
+ui.displayName,เขียน Report,ชื่อของเรา (ไม่บังคับ),Your name (optional),自分の名前（任意）,
+ui.showTickets,เขียน Report,แสดงจำนวนใบ,Show ticket count,枚数を表示,
+ui.photo,เขียน Report,รูปเมมเบอร์,Member photo,メンバー写真,
+ui.photoHint,เขียน Report,รูปจะไม่ถูกอัปโหลดหรือบันทึกโดยเว็บไซต์,Use a photo you have permission to use. It is not uploaded or saved by the site.,使用許可のある写真を選択してください。画像はアップロード・保存されません。,
+ui.photoError,เขียน Report,เปิดรูปไม่ได้ กรุณาเลือกรูป JPG/PNG/WebP,Could not read image. Choose JPG/PNG/WebP.,画像を読み込めません。JPG/PNG/WebPを選択してください。,
+ui.removePhoto,เขียน Report,ลบรูป / ใช้ตัวอักษร,Remove photo / initials,写真を外す／文字表示,
+ui.me,เขียน Report,เรา,Me,自分,
+ui.note,เขียน Report,บรรยาย,Narration,補足,
+ui.editBubble,เขียน Report,แก้ไขบับเบิ้ล,Edit bubble,吹き出し編集,
+ui.placeholder,เขียน Report,พิมพ์ข้อความ…,Type a message…,メッセージを入力…,
+ui.fontSize,เขียน Report,ขนาดตัวอักษร,Font size,文字サイズ,
+ui.bold,เขียน Report,ตัวหนา,Bold,太字,
+ui.generate,เขียน Report,สร้างภาพ PNG,Generate PNG,PNGを作成,
+ui.moveUp,เขียน Report,ขึ้น,Up,上へ,
+ui.moveDown,เขียน Report,ลง,Down,下へ,
+ui.duplicate,เขียน Report,ทำซ้ำ,Duplicate,複製,
+ui.preview,เขียน Report,ตัวอย่าง Report,Report preview,レポプレビュー,
+ui.addBubble,เขียน Report,เพิ่มข้อความ,Add message,メッセージを追加,
+ui.newReport,เขียน Report,เริ่ม Report ใหม่,New report,新規レポ,
+ui.resetReport,เขียน Report,เริ่ม Report ใหม่และล้างข้อความปัจจุบันใช่หรือไม่,Start a new report and clear the current messages?,新規レポを作成し、現在の内容を消去しますか？,
+ui.imageHint,ภาพและข้อความแจ้งเตือน,กดค้างที่ภาพเพื่อบันทึก (ถ้าเบราว์เซอร์รองรับ) หรือใช้ปุ่มดาวน์โหลด/แชร์,"Long-press the image to save (if supported), or use Download / Share.",画像を長押しして保存（対応ブラウザー）またはダウンロード／共有。,
+ui.imagePreview,ภาพและข้อความแจ้งเตือน,ตัวอย่างภาพ PNG,PNG preview,PNGプレビュー,
+ui.download,ภาพและข้อความแจ้งเตือน,ดาวน์โหลด PNG,Download PNG,PNGを保存,
+ui.share,ภาพและข้อความแจ้งเตือน,แชร์ภาพ,Share image,画像を共有,
+ui.exportFail,ภาพและข้อความแจ้งเตือน,สร้างภาพไม่สำเร็จ ลองลดความยาวของ Report,Could not generate image. Try a shorter report.,画像を作成できません。レポを短くしてください。,
+ui.storageFail,ภาพและข้อความแจ้งเตือน,บันทึกข้อมูลไม่ได้ กรุณาตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์,Local storage unavailable or full. New changes may not persist.,保存容量不足または利用不可。変更が保存されない可能性があります。,
+ui.copyDone,ภาพและข้อความแจ้งเตือน,คัดลอกข้อมูลแล้ว,Copied to clipboard,コピーしました,
+ui.typeShort,เขียน Report,Type A–D,Type A–D,Type A–D,ข้อความแสดงประเภทมีตในหัวภาพ
+ui.typeTag,เขียน Report,A-D,A-D,A-D,ข้อความย่อในตัวเลือกตารางมีต
+ui.langTh,ภาษาของเว็บไซต์,ไทย,ไทย,ไทย,ปุ่มเปลี่ยนภาษา
+ui.langEn,ภาษาของเว็บไซต์,EN,EN,EN,ปุ่มเปลี่ยนภาษา
+ui.langJa,ภาษาของเว็บไซต์,日本語,日本語,日本語,ปุ่มเปลี่ยนภาษา
+base.appTitle,ทั่วไป,Sakurazaka46 Online Meet & Greet Tracker,Sakurazaka46 Online Meet & Greet Tracker,Sakurazaka46 Online Meet & Greet Tracker,
+base.appSubtitle,ทั่วไป,16th Single『愛MUST BE』,16th Single『愛MUST BE』,16th Single『愛MUST BE』,
+base.clearSingle,ทั่วไป,ล้างข้อมูล,Clear,クリア,
+base.confirmClear,ทั่วไป,ล้างข้อมูลเมมเบอร์ทั้งหมดในซิงเกิลนี้?,Clear all member entries in this single?,このシングルのメンバー入力をすべてクリアしますか？,
+base.addMember,ทั่วไป,＋ เพิ่มเมมเบอร์,＋ Add Member,＋ メンバーを追加,
+base.viewTable,ตารางมีต,ดูตารางมีต,♥ View Schedule,ミーグリ表を見る,
+base.backBtn,ทั่วไป,← กลับไปแก้ไข,← Back to Edit,← 編集に戻る,
+base.saveImgBtn,ตารางมีต,⬇ บันทึกเป็นภาพ,⬇ Save as Image,⬇ 画像として保存,
+base.copyBtn,ตารางมีต,คัดลอกตาราง,Copy Table,表をコピー,
+base.tblTitlePrefix,ตารางมีต,ตารางมีตทั้งหมดของ,Meet & Greet Schedule —,ミーグリ予定表 —,
+base.colDay,ตารางมีต,จำนวนวันที่เข้าร่วม,Days Attended,参加日数,
+base.addSingle,ตารางมีต,＋ เพิ่มซิงเกิลใหม่,＋ Add New Single,＋ シングルを追加,ปุ่มเดิมที่ปัจจุบันซ่อนไว้
+base.gcalBtn,ตารางมีต,📅 เพิ่มใน Google Calendar,📅 Add to Google Calendar,📅 Google Calendar に追加,ปุ่มเดิมที่ปัจจุบันซ่อนไว้
+base.dayLabel,วันที่และเวลา,ครั้งที่ {n},Session {n},第{n}日程,{n} = ลำดับวัน
+base.booLabel,วันที่และเวลา,บุ {n},Round {n},{n}部,{n} = เลขบุ
+base.timeInfo,วันที่และเวลา,⏱ ตรวจบัตร {entry} น.  ·  คุย {start} – {end},⏱ Check-in {entry}  ·  Start {start} – {end} (JST),⏱ 受付 {entry}  ·  開始 {start} – {end} (JST),{entry} = เวลาเช็กอิน; {start} = เวลาเริ่ม; {end} = เวลาจบ (คำนวณเขตเวลาแล้ว)
+base.entryTime,วันที่และเวลา,{entry} น.,{entry} (JST),{entry} (JST),{entry} = เวลาเช็กอิน (คำนวณเขตเวลาแล้ว)
+base.sheetUnit.one,ทั่วไป,{n} ใบ,{n} sheet,{n}枚,{n} = จำนวนใบ กรณี 1 ใบ
+base.sheetUnit.other,ทั่วไป,{n} ใบ,{n} sheets,{n}枚,{n} = จำนวนใบ กรณี 0 หรือมากกว่า 1 ใบ
+base.scheduleTimeSuffix,วันที่และเวลา,(เวลาไทย),,,คำต่อท้ายเวลาในตาราง; ช่องว่างหมายถึงไม่ต้องแสดงเพิ่ม
+date.format,วันที่และเวลา,วัน{weekday}ที่ {day} {month},"{weekday}, {month} {day}",{month}月{day}日（{weekday}）,{weekday} = วันในสัปดาห์; {day} = วันที่; {month} = เดือนจากรายการด้านล่าง
+date.weekday.0,วันในสัปดาห์,อาทิตย์,Sunday,日,วันในสัปดาห์ เริ่มจากอาทิตย์ = 0
+date.weekday.1,วันในสัปดาห์,จันทร์,Monday,月,วันในสัปดาห์ เริ่มจากอาทิตย์ = 0
+date.weekday.2,วันในสัปดาห์,อังคาร,Tuesday,火,วันในสัปดาห์ เริ่มจากอาทิตย์ = 0
+date.weekday.3,วันในสัปดาห์,พุธ,Wednesday,水,วันในสัปดาห์ เริ่มจากอาทิตย์ = 0
+date.weekday.4,วันในสัปดาห์,พฤหัสบดี,Thursday,木,วันในสัปดาห์ เริ่มจากอาทิตย์ = 0
+date.weekday.5,วันในสัปดาห์,ศุกร์,Friday,金,วันในสัปดาห์ เริ่มจากอาทิตย์ = 0
+date.weekday.6,วันในสัปดาห์,เสาร์,Saturday,土,วันในสัปดาห์ เริ่มจากอาทิตย์ = 0
+date.month.1,เดือน,มกราคม,January,1,เดือนที่ 1; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.2,เดือน,กุมภาพันธ์,February,2,เดือนที่ 2; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.3,เดือน,มีนาคม,March,3,เดือนที่ 3; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.4,เดือน,เมษายน,April,4,เดือนที่ 4; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.5,เดือน,พฤษภาคม,May,5,เดือนที่ 5; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.6,เดือน,มิถุนายน,June,6,เดือนที่ 6; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.7,เดือน,กรกฎาคม,July,7,เดือนที่ 7; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.8,เดือน,สิงหาคม,August,8,เดือนที่ 8; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.9,เดือน,กันยายน,September,9,เดือนที่ 9; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.10,เดือน,ตุลาคม,October,10,เดือนที่ 10; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.11,เดือน,พฤศจิกายน,November,11,เดือนที่ 11; ญี่ปุ่นใช้ตัวเลขหน้า 月
+date.month.12,เดือน,ธันวาคม,December,12,เดือนที่ 12; ญี่ปุ่นใช้ตัวเลขหน้า 月
+ui.roundCap,การสมัครและผล,สมัครได้สูงสุด {n} ใบ,Up to {n} tickets,最大{n}枚まで応募可能,"คงตัวแปร {n}, {round}, {max}, {covered} ที่ปรากฏในข้อความไว้"
+ui.roundOverShort,การสมัครและผล,เกินจำนวน,Over limit,上限超過,
+ui.roundOver,การสมัครและผล,จำนวนใบเดิมเกินเพดานที่เหลือ ({n} ใบ) กรุณาตรวจสอบ,Previous quantity exceeds the remaining limit ({n} tickets). Please check.,入力済みの枚数が残りの上限（{n}枚）を超えています。ご確認ください。,"คงตัวแปร {n}, {round}, {max}, {covered} ที่ปรากฏในข้อความไว้"
+ui.roundTotalOver,การสมัครและผล,รอบที่ {round}: สมัคร {n} ใบ เกินยอดรวมสูงสุด {max} ใบ,"Round {round}: {n} tickets applied, exceeding the total limit of {max}.",第{round}次：応募{n}枚、合計上限{max}枚を超えています。,"คงตัวแปร {n}, {round}, {max}, {covered} ที่ปรากฏในข้อความไว้"
+ui.typeAuto,เครื่องมือคำนวณ,คำนวณจากจำนวนใบที่สมัคร,Calculated from applications,応募枚数から自動計算,
+ui.typeAutoCount,เครื่องมือคำนวณ,จำนวนแผ่นจากใบสมัคร: {n} แผ่น,CDs from applications: {n},応募分のCD：{n}枚,"คงตัวแปร {n}, {round}, {max}, {covered} ที่ปรากฏในข้อความไว้"
+ui.typeAutoCovered,เครื่องมือคำนวณ,จากใบสมัคร {n} แผ่น (รวมในรายการที่กรอกเองแล้ว {covered} แผ่น),{n} CDs from applications ({covered} already included in manual entries).,応募分{n}枚（手入力の内訳に{covered}枚含む）,"คงตัวแปร {n}, {round}, {max}, {covered} ที่ปรากฏในข้อความไว้"
+ui.typeCovered,เครื่องมือคำนวณ,เป็นแผ่นที่นับจากใบสมัครแล้ว (ไม่นับซ้ำ),Already counted from applications (avoid duplication),応募分のCDに含まれる（重複計上しない）,
+ui.changeMemberDisplay,เขียน Report,เปลี่ยนชื่อเมมเบอร์ที่แสดง,Change displayed member name,メンバーの表示名を変更,
+ui.memberDisplayName,เขียน Report,ชื่อเมมเบอร์ที่แสดง,Member display name,メンバーの表示名,
+ui.memberDisplayPlaceholder,เขียน Report,เช่น 天ちゃん หรือ 🌸,e.g. Ten-chan or 🌸,例：天ちゃん、🌸,
+ui.emojiPicker,เขียน Report,เลือกอีโมจิ,Choose emoji,絵文字を選択,
+ui.navSchedule,ปุ่มล่างมือถือ,ตารางมีต,Schedule,ミーグリ表,ป้ายข้อความย่อสำหรับมือถือ
+ui.navCost,ปุ่มล่างมือถือ,ค่าใช้จ่าย,Costs,費用計算,ป้ายข้อความย่อสำหรับมือถือ
+ui.navReport,ปุ่มล่างมือถือ,เขียน Report,Report,レポを書く,ป้ายข้อความย่อสำหรับมือถือ
