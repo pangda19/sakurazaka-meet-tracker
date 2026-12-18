@@ -149,3 +149,6 @@ ui.changeMemberDisplay,เขียน Report,เปลี่ยนชื่อ�
 ui.memberDisplayName,เขียน Report,ชื่อเมมเบอร์ที่แสดง,Member display name,メンバーの表示名,
 ui.memberDisplayPlaceholder,เขียน Report,เช่น 天ちゃん หรือ 🌸,e.g. Ten-chan or 🌸,例：天ちゃん、🌸,
 ui.emojiPicker,เขียน Report,เลือกอีโมจิ,Choose emoji,絵文字を選択,
+ui.navSchedule,ปุ่มล่างมือถือ,ตารางมีต,Schedule,ミーグリ表,ป้ายข้อความย่อสำหรับมือถือ
+ui.navCost,ปุ่มล่างมือถือ,ค่าใช้จ่าย,Costs,費用計算,ป้ายข้อความย่อสำหรับมือถือ
+ui.navReport,ปุ่มล่างมือถือ,เขียน Report,Report,レポを書く,ป้ายข้อความย่อสำหรับมือถือ
