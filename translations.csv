@@ -108,7 +108,7 @@ base.viewTable,ตารางมีต,ดูตารางมีต,♥ View 
 base.backBtn,ทั่วไป,← กลับไปแก้ไข,← Back to Edit,← 編集に戻る,
 base.saveImgBtn,ตารางมีต,บันทึกเป็นภาพ,Save as Image,画像として保存,
 base.copyBtn,ตารางมีต,คัดลอกตาราง,Copy Table,表をコピー,
-base.tblTitlePrefix,ตารางมีต,ตารางมีตทั้งหมดของ,Meet & Greet Schedule —,ミーグリ予定表 —,
+base.tblTitlePrefix,ตารางมีต,ตาราง Online Meet & Greet ของ,Online Meet & Greet Schedule —,オンラインミート＆グリート予定表 —,
 base.colDay,ตารางมีต,จำนวนวันที่เข้าร่วม,Days Attended,参加日数,
 base.addSingle,ตารางมีต,＋ เพิ่มซิงเกิลใหม่,＋ Add New Single,＋ シングルを追加,ปุ่มเดิมที่ปัจจุบันซ่อนไว้
 base.gcalBtn,ตารางมีต,📅 เพิ่มใน Google Calendar,📅 Add to Google Calendar,📅 Google Calendar に追加,ปุ่มเดิมที่ปัจจุบันซ่อนไว้
