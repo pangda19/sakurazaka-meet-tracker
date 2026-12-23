@@ -175,3 +175,8 @@ ui.nihongoCopied,เครื่องมือ / Buddiesの日本語,คัด�
 ui.nihongoCopyFailed,เครื่องมือ / Buddiesの日本語,คัดลอกไม่สำเร็จ,Unable to copy,コピーできませんでした,
 ui.nihongoAudioUnavailable,เครื่องมือ / Buddiesの日本語,อุปกรณ์นี้ไม่สามารถเล่นเสียงภาษาญี่ปุ่นได้,Japanese audio is unavailable on this device,日本語の音声を再生できません,
 ui.nihongoTitle,เครื่องมือ / Buddiesの日本語,Buddies no Nihongo,Buddies no Nihongo,Buddiesの日本語,
+ui.writeDialogue,เขียน Report,เขียนบทสนทนา,Write dialogue,会話を書く,
+ui.addNextDialogue,เขียน Report,เพิ่มบทสนทนาถัดไป,Add next message,次のメッセージを追加,
+ui.expandPreview,เขียน Report,แสดงตัวอย่าง,Show preview,プレビューを表示,
+ui.collapsePreview,เขียน Report,ย่อตัวอย่าง,Hide preview,プレビューを閉じる,
+ui.previewEditHint,เขียน Report,แตะข้อความในตัวอย่างเพื่อแก้ไข,Select a message in the preview to edit it,プレビューのメッセージを選んで編集,
