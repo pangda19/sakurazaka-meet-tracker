@@ -919,8 +919,52 @@ select[aria-invalid="true"],.cost-layout input[aria-invalid="true"]{border-color
  #schedule-controls .schedule-filters .check-label{min-height:34px}
  #schedule-controls .stats-strip .metric{padding:6px 5px}
  #schedule-controls .stats-strip .metric span{font-size:11px}
- #page-table #capture-area{padding:6px 2px}
+ #page-table #capture-area{padding:8px}
  #page-table .tbl-page-title{font-size:16px}
+}
+
+/* Keep the entry navigation stable on touch and keyboard interactions. */
+#entry-footer .sticky-actions button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#entry-footer .sticky-actions button>*{pointer-events:none}
+#entry-footer .sticky-actions button svg{pointer-events:none}
+.schedule-layout-icon,.schedule-result-mobile{display:none}
+.schedule-layout-label,.schedule-result-desktop{display:inline}
+.schedule-image-preview .image-dialog{grid-template-columns:minmax(0,1fr)}
+.schedule-image-preview .image-dialog-header{grid-row:1}
+.schedule-image-preview #image-hint{grid-row:2;margin:0}
+.schedule-image-preview #generated-image{grid-row:3;max-width:100%;width:auto;touch-action:auto;pointer-events:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.schedule-image-preview .dialog-actions{grid-row:4;position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(4px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){
+ #schedule-controls .view-bar{grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:4px}
+ #schedule-controls .view-bar .schedule-layout-options{width:auto;grid-template-columns:repeat(2,36px);gap:2px;align-self:stretch}
+ #schedule-controls .schedule-layout-options button{width:36px;height:36px;padding:0;display:grid;place-items:center;min-height:36px}
+ #schedule-controls .schedule-layout-icon{width:24px;height:24px;display:grid;place-items:center}
+ #schedule-controls .schedule-layout-icon svg{width:24px;height:24px}
+ #schedule-controls .schedule-layout-label,#schedule-controls .schedule-result-desktop{display:none}
+ #schedule-controls .schedule-result-mobile{display:inline}
+ #schedule-controls .schedule-result-options button{min-height:36px;padding:3px 2px;overflow-wrap:normal;font-size:12px}
+ .schedule-image-preview{padding:10px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+ .schedule-image-preview .image-dialog{width:min(610px,100%);padding:10px;gap:10px;border-radius:12px}
+ .schedule-image-preview .dialog-actions button{min-height:44px}
+}
+@media(max-width:340px){
+ #schedule-controls .view-bar{gap:3px;padding:4px}
+ #schedule-controls .view-bar .schedule-layout-options{grid-template-columns:repeat(2,34px)}
+ #schedule-controls .schedule-layout-options button{width:34px;height:34px;min-height:34px}
+}
+
+/* Mobile schedule needs breathing room around the actual table, not taller controls. */
+@media(max-width:700px){
+ #schedule-controls .stats-strip{margin-bottom:12px}
+ #page-table .schedule-title-block{margin-bottom:14px}
+ #page-table .tbl-page-subtitle{margin-top:4px}
+ #page-table .schedule-group>.event-heading{margin:0 0 10px;line-height:1.5}
+ #page-table .schedule-group{margin-bottom:20px}
+ #page-table .schedule-group:last-child{margin-bottom:4px}
+ #page-table .schedule-table th,#page-table .schedule-table td{padding:10px 12px}
+ #page-table .vertical-day-head,#page-table .vertical-slot{padding:12px}
+ #page-table .slot-info{gap:8px}
+ #page-table .vertical-member{padding:8px 12px}
 }
 </style>
 </head>
@@ -1347,6 +1391,9 @@ Object.assign(UI,{
 });
 // Canonical, editable copy catalog. The companion CSV uses these exact keys.
 const COPY={
+  "ui.selectSingle": {"th":"เลือกซิงเกิล","en":"Select single","ja":"シングルを選択"},
+  "ui.scheduleImageHint": {"th":"กดค้างที่รูปเพื่อบันทึกลงอัลบั้ม หรือใช้ปุ่มด้านล่าง","en":"Touch and hold the image to save it, or use the buttons below.","ja":"画像を長押しして保存、または下のボタンをご利用ください。"},
+  "ui.scheduleWonShort": {"th":"สุ่มได้","en":"Won","ja":"当選"},
   "ui.changeLanguage": {"th":"เปลี่ยนภาษา","en":"Change language","ja":"言語を変更"},
   "ui.writeDialogue": {"th": "เขียนบทสนทนา", "en": "Write dialogue", "ja": "会話を書く"},
   "ui.addNextDialogue": {"th": "เพิ่มบทสนทนาถัดไป", "en": "Add next message", "ja": "次のメッセージを追加"},
@@ -2406,6 +2453,39 @@ function footerNavButton(label,mobileLabel,icon,action,cls){
  mark.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+paths[icon]+'</svg>';
  b.append(mark,node("span","nav-desktop-label",label),node("span","nav-mobile-label",mobileLabel));return b;
 }
+let entryFooterControls=null;
+function renderEntryFooter(){
+ const footer=$("entry-footer"),target=data.find(s=>s.id===currentSingleId)||data[0];
+ if(!target){footer.hidden=true;return}
+ footer.hidden=false;
+ if(!entryFooterControls){
+   const go=page=>{
+     const selected=data.find(s=>s.id===currentSingleId)||data[0];if(!selected)return;
+     currentSingleId=selected.id;
+     if(page==="table"){selected.view.kind=defaultScheduleKind(selected);saveToLocal();renderSchedule()}
+     showPage(page)
+   };
+   const singleSelect=select([],"",id=>{currentSingleId=id;saveToLocal()}),actions=node("div","sticky-actions");
+   singleSelect.setAttribute("aria-label",L("selectSingle"));
+   const table=footerNavButton("","","schedule",()=>go("table"),"btn-view-table"),tools=footerNavButton("","","tools",()=>go("tools"),"secondary-btn accent");
+   actions.append(table,tools);footer.replaceChildren(singleSelect,actions);
+   entryFooterControls={singleSelect,table,tools,optionsKey:""}
+ }
+ const {singleSelect,table,tools}=entryFooterControls;
+ const optionsKey=JSON.stringify(data.map(s=>[s.id,s.name]));
+ if(entryFooterControls.optionsKey!==optionsKey){
+   singleSelect.replaceChildren(...data.map(s=>{const op=node("option",null,s.name);op.value=s.id;return op}));
+   entryFooterControls.optionsKey=optionsKey;
+ }
+ singleSelect.hidden=data.length<=1;singleSelect.value=target.id;
+ singleSelect.setAttribute("aria-label",L("selectSingle"));
+ const update=(button,label,mobileLabel)=>{
+   if(button.getAttribute("aria-label")!==label)button.setAttribute("aria-label",label);
+   if(button.children[1].textContent!==label)button.children[1].textContent=label;
+   if(button.children[2].textContent!==mobileLabel)button.children[2].textContent=mobileLabel;
+ };
+ update(table,t("viewTable").replace(/^♥\s*/,""),L("navSchedule"));update(tools,L("tools"),L("tools"));
+}
 function render(viewport=entryViewport()){
  const container=$("singles-container"),content=document.createDocumentFragment();roundObservers=[];
  data.forEach(s=>{
@@ -2442,25 +2522,34 @@ function render(viewport=entryViewport()){
      });section.append(grid);body.append(section)
    }card.append(body);content.append(card)
  });
- const footer=$("entry-footer"),footerContent=document.createDocumentFragment();
- let target=data.find(s=>s.id===currentSingleId)||data[0];if(!target){container.replaceChildren(content);footer.replaceChildren();restoreEntryViewport(viewport);return}
- if(data.length>1)footerContent.append(select(data.map(s=>({value:s.id,label:s.name})),target.id,id=>{currentSingleId=id;render()}));
- const actions=node("div","sticky-actions"),go=page=>{currentSingleId=target.id;if(page==="table"){target.view.kind=defaultScheduleKind(target);saveToLocal();renderSchedule()}if(page==="cost")renderCost();if(page==="report")renderReport();showPage(page)};
- actions.append(footerNavButton(t("viewTable").replace(/^♥\s*/,""),L("navSchedule"),"schedule",()=>go("table"),"btn-view-table"),footerNavButton(L("tools"),L("tools"),"tools",()=>go("tools"),"secondary-btn accent"));footerContent.append(actions);container.replaceChildren(content);footer.replaceChildren(footerContent);saveToLocal();restoreEntryViewport(viewport)
+ container.replaceChildren(content);renderEntryFooter();saveToLocal();restoreEntryViewport(viewport)
 }
 function dayRows(s,k){return s.days.map((d,i)=>({d,i})).filter(({d})=>(s.view.layout!=="vertical"&&!s.view.hideDays)||hasDay(d,k))}
 function slotCols(s,k){return s.times.map((bt,i)=>({bt,i})).filter(({i})=>!s.view.hideSlots||s.days.some(d=>displayEntries(d.boos[i],k).length))}
 function timeText(bt){const suffix=t("scheduleTimeSuffix").trim();return t("timeInfo",bt.entry,bt.chat).replace(/^⏱\s*/,"")+(suffix?" "+suffix:"")}
 function chip(m,k){const e=node("span","member-chip",labelFor(m,k)),c=getMemberColor(m.name);e.style.backgroundColor=c.bg;e.style.color=c.text;e.style.border="1px solid "+c.text+"33";return e}
+const SCHEDULE_LAYOUT_ICONS={"table": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M16 2V6M8 2V6\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>\n<path d=\"M11 4H13C16.7712 4 18.6569 4 19.8284 5.17157C21 6.34315 21 8.22876 21 12V14C21 17.7712 21 19.6569 19.8284 20.8284C18.6569 22 16.7712 22 13 22H11C7.22876 22 5.34315 22 4.17157 20.8284C3 19.6569 3 17.7712 3 14V12C3 8.22876 3 6.34315 4.17157 5.17157C5.34315 4 7.22876 4 11 4Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>\n<path d=\"M3 10H21\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"currentColor\"/>\n</svg>", "vertical": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M9 5L21 5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/>\n<path d=\"M3 5L5 5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/>\n<path d=\"M9 12L21 12\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/>\n<path d=\"M3 12L5 12\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/>\n<path d=\"M9 19L21 19\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/>\n<path d=\"M3 19L5 19\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke=\"currentColor\"/>\n</svg>"};
+function scheduleLayoutSegment(s,onChange){
+ const options=[["table",L("horizontal")],["vertical",L("vertical")]],el=node("div","seg schedule-layout-options");
+ el.setAttribute("role","group");el.setAttribute("aria-label",L("horizontal")+" / "+L("vertical"));
+ for(const [value,label] of options){
+   const b=btn("",()=>onChange(value),value===s.view.layout?"active":"");
+   b.setAttribute("aria-pressed",String(value===s.view.layout));b.setAttribute("aria-label",label);b.title=label;
+   const icon=node("span","schedule-layout-icon");icon.innerHTML=SCHEDULE_LAYOUT_ICONS[value];
+   b.append(icon,node("span","schedule-layout-label",label));el.append(b)
+ }
+ return el;
+}
 function renderSchedule(){
  const s=currentSingle();if(!s)return;const k=kind(s),tot=getTotals(s),controls=$("schedule-controls"),wrap=$("schedule-wrap");
  $("tbl-single-name").textContent=s.name;$("tbl-title-prefix").textContent=t("tblTitlePrefix").trimEnd()+" ";$("tbl-single-subtitle").textContent=L("tz")+" · "+L(k);
  controls.replaceChildren();const bar=node("div","view-bar");
  const change=(key,v)=>{s.view[key]=v;saveToLocal();renderSchedule()};
- const layout=segment([["table",L("horizontal")],["vertical",L("vertical")]],s.view.layout,v=>change("layout",v));
- layout.className+=" schedule-layout-options";layout.setAttribute("role","group");layout.setAttribute("aria-label",L("horizontal")+" / "+L("vertical"));
+ const layout=scheduleLayoutSegment(s,v=>change("layout",v));
  const result=segment([["applied",L("applied")],["won",L("won")],["both",L("both")]],k,v=>change("kind",v));
- result.className+=" schedule-result-options";result.setAttribute("role","group");result.setAttribute("aria-label",L("applied")+" / "+L("won")+" / "+L("both"));
+ result.className+=" schedule-result-options";
+ const wonButton=result.children[1];wonButton.textContent="";wonButton.append(node("span","schedule-result-desktop",L("won")),node("span","schedule-result-mobile",L("scheduleWonShort")));wonButton.setAttribute("aria-label",L("won"));
+ result.setAttribute("role","group");result.setAttribute("aria-label",L("applied")+" / "+L("won")+" / "+L("both"));
  bar.append(layout,result);
  if(s.view.layout==="table"){
    const filters=node("div","schedule-filters");
@@ -2708,7 +2797,22 @@ function makeCanvas(w,h,scale=2){
 function safeName(s){return String(s).replace(/[^\p{L}\p{N}._-]+/gu,"_").slice(0,70)||"meet"}
 function canvasBlob(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error("PNG failed")),"image/png"))}
 function closeImage(){const old=imageUrl;imageUrl=null;imageBlob=null;$("image-overlay").hidden=true;$("generated-image").removeAttribute("src");if(old)URL.revokeObjectURL(old)}
-async function openImage(c,name){const b=await canvasBlob(c);closeImage();imageBlob=b;imageUrl=URL.createObjectURL(b);imageFilename=safeName(name)+".png";$("generated-image").src=imageUrl;$("image-overlay").hidden=false;const f=new File([b],imageFilename,{type:"image/png"});$("share-image").hidden=!(navigator.canShare&&navigator.canShare({files:[f]}));$("close-image").focus()}
+function blobDataURL(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})}
+async function openImage(c,name,mode="report"){
+ const b=await canvasBlob(c);let previewSrc=null;
+ // A real PNG data URL is used for the schedule when reasonably small.
+ // Large images and any reader failure keep the memory-efficient object URL.
+ if(mode==="schedule"&&b.size<=12*1024*1024&&typeof FileReader!=="undefined"){
+   try{previewSrc=await blobDataURL(b)}catch(e){}
+ }
+ closeImage();imageBlob=b;imageUrl=URL.createObjectURL(b);imageFilename=safeName(name)+".png";
+ const overlay=$("image-overlay"),img=$("generated-image");
+ overlay.classList.toggle("schedule-image-preview",mode==="schedule");
+ $("image-hint").textContent=L(mode==="schedule"?"scheduleImageHint":"imageHint");
+ img.src=previewSrc||imageUrl;overlay.hidden=false;overlay.scrollTop=0;
+ try{const f=new File([b],imageFilename,{type:"image/png"});$("share-image").hidden=!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){$("share-image").hidden=true}
+ $("close-image").focus({preventScroll:true})
+}
 function downloadImage(){if(!imageUrl)return;const a=node("a");a.href=imageUrl;a.download=imageFilename;document.body.append(a);a.click();a.remove()}
 async function shareImage(){if(!imageBlob)return;const f=new File([imageBlob],imageFilename,{type:"image/png"});try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else downloadImage()}catch(e){if(e.name!=="AbortError")downloadImage()}}
 // Report typography uses the same font family, text sizes and padding as the HTML preview.
@@ -2830,7 +2934,7 @@ async function saveAsImage(){
  const W=Math.max(...images.map(c=>c.width)),header=126, H=header+images.reduce((sum,c)=>sum+c.height,0),out=makeCanvas(W,H,1);
  rect(out.g,0,0,W,H,"#fff8fa");font(out.g,34,true);linesAt(out.g,wrapText(out.g,s.name,W-64),32,32,34,"#513640",true,"left",43);let y=header;
  images.forEach(c=>{out.g.drawImage(c,0,y);y+=c.height});
- await openImage(out.c,s.name+"_"+s.view.layout)
+ await openImage(out.c,s.name+"_"+s.view.layout,"schedule")
  }catch(e){console.error(e);showToast(L("exportFail"))}
 }
 async function copyTableToClipboard(){

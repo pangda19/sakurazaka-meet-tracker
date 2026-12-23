@@ -181,3 +181,6 @@ ui.expandPreview,เขียน Report,แสดงตัวอย่าง,Sho
 ui.collapsePreview,เขียน Report,ย่อตัวอย่าง,Hide preview,プレビューを閉じる,
 ui.previewEditHint,เขียน Report,แตะข้อความในตัวอย่างเพื่อแก้ไข,Select a message in the preview to edit it,プレビューのメッセージを選んで編集,
 ui.changeLanguage,ทั่วไป,เปลี่ยนภาษา,Change language,言語を変更,
+ui.scheduleImageHint,ภาพและข้อความแจ้งเตือน,กดค้างที่รูปเพื่อบันทึกลงอัลบั้ม หรือใช้ปุ่มด้านล่าง,"Touch and hold the image to save it, or use the buttons below.",画像を長押しして保存、または下のボタンをご利用ください。,
+ui.scheduleWonShort,ตารางมีต,สุ่มได้,Won,当選,
+ui.selectSingle,ทั่วไป,เลือกซิงเกิล,Select single,シングルを選択,
