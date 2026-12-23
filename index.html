@@ -142,10 +142,10 @@
   .boo-num { font-size:11px; font-weight:600; background:var(--blue-bg); color:var(--blue-text); padding:2px 7px; border-radius:4px; flex-shrink:0; }
   .boo-time { font-size:12px; color:var(--text2); flex:1; }
   .boo-summary { font-size:11px; color:var(--text2); max-width:90px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .boo-chev { font-size:13px; color:var(--text2); transition:transform .2s; display:inline-block; }
+  .boo-chev { display:block; width:20px; height:20px; flex:0 0 20px; background:var(--dropdown-chevron) center / 20px 20px no-repeat; transition:transform .2s; }
   .boo-chev.open { transform:rotate(180deg); }
   .boo-content { padding:8px; background:var(--bg2); }
-  .time-info { font-size:11px; color:var(--text2); margin-bottom:8px; padding:4px 8px; background:var(--bg); border-radius:4px; }
+  .time-info { font-size:12px; color:var(--text2); margin-bottom:8px; padding:4px 8px; background:var(--bg); border-radius:4px; }
 
   .member-row { display:flex; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap; }
   select, input[type="text"], input[type="date"] { font-family:inherit; font-size:13px; background:var(--bg); color:var(--text); border:0.5px solid var(--border2); border-radius:var(--radius-md); padding:5px 8px 5px 8px; outline:none; }
@@ -406,7 +406,7 @@
 @media(max-width:700px){
  .type-grid{grid-template-columns:1fr}
  .type-grid .boo-list{grid-template-columns:1fr}
- .round-fields input,.result-row input,.cost-layout input[type=number],.report-layout select,.report-layout input[type=text]{font-size:16px}
+ .round-fields input,.result-row input,.cost-layout input[type=number],.cost-layout input[inputmode=decimal],.report-layout select,.report-layout input[type=text]{font-size:16px}
  .event-heading{font-size:16px}
  .sticky-actions button{font-size:12px;min-height:48px}
  .entry-footer{padding-left:10px;padding-right:10px}
@@ -430,7 +430,7 @@
 .day-card{width:100%;min-width:0;border-radius:12px}
 .boo-list{padding:10px;gap:8px}
 .boo-content{padding:10px}
-.boo-header{gap:8px;padding:9px 10px;min-height:46px}
+.boo-header{gap:8px;padding:6px 10px;min-height:44px}
 .boo-time{font-variant-numeric:tabular-nums}
 .lottery-item{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;border-radius:10px}
 .lottery-item>.member-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;width:100%}
@@ -549,7 +549,7 @@ h1,h2,h3,.event-heading,.app-title,.fixed-single-name{line-height:1.4}
 .days-grid{gap:var(--space-4)}
 .day-header{padding:var(--space-3) var(--space-4)}
 .boo-list{padding:var(--space-3);gap:var(--space-2)}
-.boo-header{padding:var(--space-3);gap:var(--space-2)}
+.boo-header{padding:6px 10px;gap:var(--space-2)}
 .boo-content{padding:var(--space-3);display:grid;gap:var(--space-3)}
 .time-info{margin:0;padding:var(--space-2) var(--space-3)}
 .lottery-item{padding:var(--space-3);gap:var(--space-3);margin:0}
@@ -688,10 +688,10 @@ select{
  padding-right:40px!important;cursor:pointer;min-height:var(--control-height);
 }
 select:disabled{cursor:not-allowed;opacity:.65}
-@media(forced-colors:active){select{appearance:auto;background-image:none;padding-right:12px!important}}
+@media(forced-colors:active){select{appearance:auto;background-image:none;padding-right:12px!important}.boo-chev{background:none;position:relative}.boo-chev::after{content:"";position:absolute;width:8px;height:8px;left:6px;top:4px;border:solid ButtonText;border-width:0 2px 2px 0;transform:rotate(45deg)}}
 .round-limit-hint{margin:0;line-height:1.5;font-size:12px}
 .round-limit-warning{color:var(--danger);font-weight:600}
-select[aria-invalid="true"]{border-color:var(--danger)}
+select[aria-invalid="true"],.cost-layout input[aria-invalid="true"]{border-color:var(--danger)}
 .round-total-warning{padding:var(--space-3);border:1px solid var(--danger);border-radius:var(--control-radius);color:var(--danger);font-size:13px;line-height:1.5}
 .round-total-warning p{margin:0}
 .round-total-warning p+p{margin-top:var(--space-2)}
@@ -759,7 +759,7 @@ select[aria-invalid="true"]{border-color:var(--danger)}
   /* One full-width member section, separated by dividers, with only rounds framed. */
   .single-body{padding:8px;gap:24px}
   .boo-list{padding:6px;gap:8px}
-  .boo-header{padding:10px;gap:8px}
+  .boo-header{padding:6px 10px;gap:8px}
   .boo-header .boo-summary{max-width:112px}
   .boo-content{background:var(--bg);padding:10px;gap:14px}
   .time-info{background:var(--bg2);padding:8px 10px;line-height:1.5}
@@ -792,6 +792,62 @@ select[aria-invalid="true"]{border-color:var(--danger)}
   .sticky-actions{gap:4px}
   .sticky-actions button{padding-inline:2px}
 }
+
+/* Tools — the schedule remains the primary action. */
+.sticky-actions{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#page-tools .app,#page-nihongo .app{max-width:960px}
+.tools-list{display:grid;gap:12px;max-width:720px;margin:0 auto}
+.tool-menu-item{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:14px;text-align:left;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);cursor:pointer}
+.tool-menu-item:hover{border-color:var(--pink)}
+.tool-menu-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:var(--blue-bg);color:var(--blue-text)}
+.tool-menu-copy{display:grid;gap:4px;min-width:0}
+.tool-menu-copy strong{font-size:16px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.tool-menu-copy span{font-size:13px;color:var(--text2);font-weight:400;line-height:1.5}
+.tool-menu-next{display:block;width:20px;height:20px;flex:none;background:var(--dropdown-chevron) center/20px 20px no-repeat;transform:rotate(-90deg)}
+.tool-svg{width:22px;height:22px;display:block;flex:none}
+.nihongo-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:end;margin-bottom:12px}
+.nihongo-toolbar .field{margin:0}
+.nihongo-dice{width:44px;height:44px;display:grid;place-items:center;padding:0;color:var(--pink);border-color:var(--pink)}
+.nihongo-dice .tool-svg{width:23px;height:23px}
+.nihongo-options{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px}
+.nihongo-options .check-label{font-size:13px;min-height:32px}
+.nihongo-count{margin:0 0 12px;display:block}
+.nihongo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.nihongo-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--border);border-radius:12px;background:var(--bg);padding:16px;min-width:0}
+.nihongo-category{font-size:12px;font-weight:600;color:var(--blue-text);background:var(--blue-bg);padding:4px 8px;border-radius:6px;align-self:flex-start;line-height:1.4}
+.nihongo-japanese{font-size:18px;font-weight:600;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.nihongo-japanese ruby{ruby-position:over}
+.nihongo-japanese rt{font-size:.55em;font-weight:400;line-height:1.1;color:var(--text2)}
+.nihongo-romaji{font-size:13px;line-height:1.55;color:var(--text2);white-space:pre-wrap;overflow-wrap:anywhere}
+.nihongo-translation{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.nihongo-note{font-size:12px;color:var(--text2);line-height:1.5}
+.nihongo-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+.nihongo-card-actions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 9px;font-size:12px}
+.nihongo-card-actions svg{width:16px;height:16px}
+.nihongo-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;position:fixed;inset:0;margin:auto;border:1px solid var(--border2);border-radius:24px;padding:16px;background:var(--bg);color:var(--text);box-shadow:0 12px 48px #0004;z-index:1200}
+.nihongo-dialog::backdrop{background:#0007}
+.nihongo-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.nihongo-dialog-header h2{font-size:16px;line-height:1.4}
+.nihongo-dialog-close{font-size:22px;line-height:1;min-height:40px;width:40px;padding:0}
+.nihongo-random-card{border:1px solid var(--border2);border-radius:20px;padding:20px;background:#fdf4f6;min-height:210px;justify-content:center}
+.nihongo-random-card .nihongo-japanese{font-size:22px}
+.nihongo-random-card .nihongo-card-actions{margin-top:4px}
+.nihongo-dialog-footer{display:flex;justify-content:center;margin-top:12px}
+.nihongo-dialog-footer button{display:inline-flex;align-items:center;gap:8px}
+@media(prefers-color-scheme:dark){.nihongo-random-card{background:#35232d}}
+@media(max-width:700px){
+ .tools-list{gap:10px}.tool-menu-item{padding:14px;gap:10px}
+ .nihongo-grid{grid-template-columns:minmax(0,1fr)}
+ .nihongo-card{padding:14px}
+ .nihongo-japanese{font-size:18px}
+ .nihongo-dialog{padding:12px;border-radius:20px}
+ .nihongo-random-card{padding:16px;border-radius:16px}
+ .nihongo-random-card .nihongo-japanese{font-size:20px}
+}
+
+.nihongo-toolbar select{min-height:44px}
+.nihongo-card-actions .tool-svg{width:16px;height:16px}
+.nihongo-card-actions button{font-size:12px}
 
 </style>
 </head>
@@ -840,15 +896,33 @@ select[aria-invalid="true"]{border-color:var(--danger)}
   </div>
 </div>
 
+<div class="page" id="page-tools">
+  <div class="app">
+    <div class="page-heading"><button class="btn-back" data-back="entry"></button><h1 id="tools-title"></h1></div>
+    <div class="tools-list" id="tools-content"></div>
+  </div>
+</div>
+<div class="page" id="page-nihongo">
+  <div class="app">
+    <div class="page-heading"><button class="btn-back" data-back="tools"></button><h1 id="nihongo-title">Buddies no Nihongo</h1></div>
+    <div id="nihongo-content"></div>
+  </div>
+</div>
+<dialog id="nihongo-dialog" class="nihongo-dialog" aria-labelledby="nihongo-dialog-title">
+  <div class="nihongo-dialog-header"><h2 id="nihongo-dialog-title"></h2><button type="button" class="secondary-btn nihongo-dialog-close" id="nihongo-dialog-close">×</button></div>
+  <div id="nihongo-random-content"></div>
+  <div class="nihongo-dialog-footer"><button type="button" class="secondary-btn" id="nihongo-reroll"></button></div>
+  <div id="nihongo-dialog-status" class="help" role="status" aria-live="polite"></div>
+</dialog>
 <div class="page" id="page-cost">
   <div class="app">
-    <div class="page-heading"><button class="btn-back" data-back></button><div><h1 id="cost-title"></h1><small id="cost-subtitle"></small></div></div>
+    <div class="page-heading"><button class="btn-back" data-back="tools"></button><div><h1 id="cost-title"></h1><small id="cost-subtitle"></small></div></div>
     <div id="cost-content"></div>
   </div>
 </div>
 <div class="page" id="page-report">
   <div class="app">
-    <div class="page-heading"><button class="btn-back" data-back></button><div><h1 id="report-title"></h1><small id="report-subtitle"></small></div></div>
+    <div class="page-heading"><button class="btn-back" data-back="tools"></button><div><h1 id="report-title"></h1><small id="report-subtitle"></small></div></div>
     <div id="report-content"></div>
   </div>
 </div>
@@ -1159,9 +1233,9 @@ Object.assign(UI,{
  selectBooking:["เลือกจากตารางมีต","Select a meeting","ミーグリ予定から選択"],otherMember:["สมาชิกอื่นๆ ที่ไม่ได้ลงทะเบียนไว้","Other members not in your schedule","予定に登録していないメンバー"],
  booking:["เลือกเมมเบอร์จากตารางมีต","Select a member from your schedule","予定からメンバーを選択"],event:["ประเภทมีต","Event type","イベント種別"],
  addType:["＋ เพิ่มแบบไทป์ A-D","＋ Add Type A–D","＋ Type A–Dを追加"],discPrice:["ราคาต่อแผ่น (JPY)","Price per CD (JPY)","CD1枚の価格（円）"],discQty:["จำนวนแผ่น","CD quantity","購入枚数"],
- typeSubtotal:["รวมค่าแผ่น Type A–D","Type A–D CD total","Type A–D CD代合計"],regularSubtotal:["รวมค่าใบมีตปกติ","Regular ticket total","通常ミーグリ券代合計"],allCost:["ค่าใช้จ่ายทั้งหมด","Total cost","総費用"],maxCost:["ประมาณการหากได้ใบมีตปกติที่รอผลทั้งหมด","Estimated total if all pending regular tickets win","通常ミーグリの結果待ちが全当した場合の概算"],
+ typeSubtotal:["รวมค่าแผ่น Type A–D","Type A–D CD total","Type A–D CD代合計"],regularSubtotal:["รวมค่าบัตรมีตปกติ","Regular ticket total","通常ミーグリ券代合計"],allCost:["ค่าใช้จ่ายทั้งหมด","Total cost","総費用"],maxCost:["ประมาณการหากได้บัตรมีตปกติที่รอผลทั้งหมด","Estimated total if all pending regular tickets win","通常ミーグリの結果待ちが全当した場合の概算"],
  talkTime:["เวลาคุยโดยประมาณ","Estimated talk time","会話時間の目安"],talkHint:["คำนวณจาก 10 วินาทีต่อใบ เวลาสนทนาจริงอาจน้อยกว่าที่แสดง","Based on 10 seconds per won ticket; actual talk time may be shorter.","当選券1枚につき10秒で計算した目安です。実際の会話時間は短い場合があります。"],
- typeHint:["กรอกราคาและจำนวนแผ่นที่ซื้อเอง ไม่คำนวณจากจำนวนใบมีต","Enter CD prices and quantities yourself, independent of won tickets.","当選枚数とは別に、CDの価格と購入枚数を入力してください。"],regularMemberCost:["ค่าใบมีตปกติ","Regular ticket cost","通常券代"],typeUnallocated:["ค่า CD Type A–D รวมในยอดทั้งหมด แต่ไม่แยกเป็นค่าใช้จ่ายรายเมมเบอร์","Type A–D CDs are included in the total, not allocated to individual members.","Type A–DのCD代は総額に含み、メンバー別には配分しません。"],
+ typeHint:["กรอกราคาและจำนวนแผ่นที่ซื้อเอง ไม่คำนวณจากจำนวนบัตรมีต","Enter CD prices and quantities yourself, independent of won tickets.","当選枚数とは別に、CDの価格と購入枚数を入力してください。"],regularMemberCost:["ค่าบัตรมีตปกติ","Regular ticket cost","通常券代"],typeUnallocated:["ค่า CD Type A–D รวมในยอดทั้งหมด แต่ไม่แยกเป็นค่าใช้จ่ายรายเมมเบอร์","Type A–D CDs are included in the total, not allocated to individual members.","Type A–DのCD代は総額に含み、メンバー別には配分しません。"],
  incompleteCost:["กรุณากรอกราคาและจำนวนแผ่นให้ครบ รายการที่ยังไม่ครบไม่รวมในยอด","Complete CD prices and quantities; incomplete items are excluded.","CDの価格と枚数を入力してください。未入力項目は合計に含まれません。"],
  minute:["นาที","min","分"],second:["วินาที","sec","秒"]
 });
@@ -1178,6 +1252,28 @@ Object.assign(UI,{
 });
 // Canonical, editable copy catalog. The companion CSV uses these exact keys.
 const COPY={
+  "ui.nihongoTitle": {"th":"Buddies no Nihongo","en":"Buddies no Nihongo","ja":"Buddiesの日本語"},
+  "ui.tools": {"th": "เครื่องมือ", "en": "Tools", "ja": "ツール"},
+  "ui.toolsCostDesc": {"th": "คำนวณค่าบัตรมีตและค่าใช้จ่ายทั้งหมด", "en": "Calculate meet ticket costs and total expenses", "ja": "ミーグリ券や費用の合計を計算する"},
+  "ui.toolsNihongoDesc": {"th": "ค้นหาประโยคภาษาญี่ปุ่นไว้คุยกับเมมเบอร์", "en": "Find Japanese phrases to talk with members", "ja": "メンバーとの会話に使える日本語フレーズ"},
+  "ui.toolsReportDesc": {"th": "บันทึกบทสนทนาและสร้างภาพมีตรีพอร์ต", "en": "Write a meet report and create an image", "ja": "ミーグリの会話を記録して画像を作成する"},
+  "ui.nihongoAll": {"th": "ทั้งหมด", "en": "All", "ja": "すべて"},
+  "ui.nihongoCategory": {"th": "หมวดหมู่", "en": "Category", "ja": "カテゴリー"},
+  "ui.nihongoRandom": {"th": "สุ่มประโยค", "en": "Random phrase", "ja": "フレーズをランダム表示"},
+  "ui.nihongoClose": {"th": "ปิด", "en": "Close", "ja": "閉じる"},
+  "ui.nihongoAgain": {"th": "สุ่มอีกครั้ง", "en": "Roll again", "ja": "もう一度ランダム表示"},
+  "ui.nihongoFurigana": {"th": "Furigana", "en": "Furigana", "ja": "ふりがな"},
+  "ui.nihongoRomaji": {"th": "Romaji", "en": "Romaji", "ja": "ローマ字"},
+  "ui.nihongoTranslation": {"th": "คำแปล", "en": "Translation", "ja": "翻訳"},
+  "ui.nihongoTranslationEnglish": {"th": "คำแปลภาษาอังกฤษ", "en": "English translation", "ja": "英語訳"},
+  "ui.nihongoCount": {"th": "{n} ประโยค", "en": "{n} phrases", "ja": "{n} 件"},
+  "ui.nihongoListen": {"th": "ฟัง", "en": "Listen", "ja": "聞く"},
+  "ui.nihongoSlow": {"th": "ฟังช้าๆ", "en": "Slow", "ja": "ゆっくり"},
+  "ui.nihongoCopy": {"th": "คัดลอก", "en": "Copy", "ja": "コピー"},
+  "ui.nihongoCopied": {"th": "คัดลอกประโยคแล้ว", "en": "Phrase copied", "ja": "フレーズをコピーしました"},
+  "ui.nihongoCopyFailed": {"th": "คัดลอกไม่สำเร็จ", "en": "Unable to copy", "ja": "コピーできませんでした"},
+  "ui.nihongoAudioUnavailable": {"th": "อุปกรณ์นี้ไม่สามารถเล่นเสียงภาษาญี่ปุ่นได้", "en": "Japanese audio is unavailable on this device", "ja": "日本語の音声を再生できません"},
+
   "ui.navSchedule": {"th": "ตารางมีต", "en": "Schedule", "ja": "ミーグリ表"},
   "ui.navCost": {"th": "ค่าใช้จ่าย", "en": "Costs", "ja": "費用計算"},
   "ui.navReport": {"th": "เขียน Report", "en": "Report", "ja": "レポを書く"},
@@ -1402,6 +1498,16 @@ const COPY={
     "en": "Enter your exchange rate manually (not live).",
     "ja": "実際のレートまたは目安を手入力（リアルタイムではありません）。"
   },
+  "ui.rateJPY": {
+    "th": "1 JPY = 1 JPY หากต้องการกรอกอัตราแลกเปลี่ยน ให้เลือกสกุลเงินอื่น",
+    "en": "1 JPY = 1 JPY. Select another currency to enter an exchange rate.",
+    "ja": "1 JPY = 1 JPY。換算レートを入力するには別の通貨を選択してください。"
+  },
+  "ui.rateInvalid": {
+    "th": "กรุณากรอกอัตราแลกเปลี่ยนที่มากกว่า 0 และไม่เกิน 1 ล้าน",
+    "en": "Enter an exchange rate greater than 0 and no more than 1 million.",
+    "ja": "0より大きく100万以下の換算レートを入力してください。"
+  },
   "ui.shipping": {
     "th": "ค่าจัดส่ง (JPY)",
     "en": "Shipping (JPY)",
@@ -1428,7 +1534,7 @@ const COPY={
     "ja": "Type A–D CD代合計"
   },
   "ui.regularSubtotal": {
-    "th": "รวมค่าใบมีตปกติ",
+    "th": "รวมค่าบัตรมีตปกติ",
     "en": "Regular ticket total",
     "ja": "通常ミーグリ券代合計"
   },
@@ -1438,7 +1544,7 @@ const COPY={
     "ja": "総費用"
   },
   "ui.maxCost": {
-    "th": "ประมาณการหากได้ใบมีตปกติที่รอผลทั้งหมด",
+    "th": "ประมาณการหากได้บัตรมีตปกติที่รอผลทั้งหมด",
     "en": "Estimated total if all pending regular tickets win",
     "ja": "通常ミーグリの結果待ちが全当した場合の概算"
   },
@@ -1993,7 +2099,7 @@ function normalizeData(){
    if(data.length===1||/^(?:Single|ซิงเกิล|シングル)\s*16$/i.test(s.name||""))s.name=t("appSubtitle");
    delete s.mode;
    s.view={layout:"table",hideDays:false,hideSlots:false,kind:"won",...(s.view||{})};
-   s.cost={price:"1200",shipping:"0",currency:"JPY",rate:"1",types:[],typeAutoPrice:"2000",...(s.cost||{})};
+   s.cost={price:"1200",shipping:"0",currency:"THB",rate:"",types:[],typeAutoPrice:"2000",...(s.cost||{})};
    if(s.cost.price===""||s.cost.price==null)s.cost.price="1200";delete s.cost.fees;
    if(!Array.isArray(s.cost.types))s.cost.types=[];
    if(s.cost.typeAutoPrice==null)s.cost.typeAutoPrice="2000";
@@ -2081,15 +2187,15 @@ function updateStaticUI(){
   $("btn-add-single-main").textContent=t("addSingle");$("btn-back-main").textContent=t("backBtn");
   $("btn-save-img-main").textContent=t("saveImgBtn");$("btn-copy-main").textContent=t("copyBtn");
   $("btn-gcal-main").textContent=t("gcalBtn");
-  document.querySelectorAll("[data-back]").forEach(b=>{b.textContent=L("back");b.onclick=()=>showPage("entry")});
-  $("cost-title").textContent=L("cost");$("report-title").textContent=L("report");
+  document.querySelectorAll("[data-back]").forEach(b=>{b.textContent=L("back");b.onclick=()=>showPage(b.dataset.back||"entry")});
+  $("cost-title").textContent=L("cost");$("report-title").textContent=L("report");$("tools-title").textContent=L("tools");$("nihongo-title").textContent=L("nihongoTitle");
   $("image-title").textContent=L("imagePreview");$("image-hint").textContent=L("imageHint");$("download-image").textContent=L("download");$("share-image").textContent=L("share");
   document.documentElement.lang=lang;document.title=t("appTitle");$("generated-image").alt=L("imagePreview");$("btn-lang-th").textContent=L("langTh");$("btn-lang-en").textContent=L("langEn");$("btn-lang-ja").textContent=L("langJa");
 }
 function setLang(l){lang=l;data.forEach(s=>{if(data.length===1)s.name=t("appSubtitle");allDays(s).forEach(d=>d.dateLabel=displayDate(d.date))});updateLangButtons();updateStaticUI();render();
-  if(activePage==="table")renderSchedule();if(activePage==="cost")renderCost();if(activePage==="report")renderReport();
+  if(activePage==="table")renderSchedule();if(activePage==="cost")renderCost();if(activePage==="report")renderReport();if(activePage==="tools")renderTools();if(activePage==="nihongo")renderNihongo();
 }
-function showPage(page){activePage=page;document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));window.scrollTo(0,0);if(page==="entry")render()}
+function showPage(page){if(activePage==="nihongo"&&page!=="nihongo"){closeNihongoRandom();stopNihongoSpeech()}activePage=page;document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));window.scrollTo(0,0);if(page==="entry")render();if(page==="tools")renderTools();if(page==="nihongo")renderNihongo()}
 function clearSingle(s){if(!confirm(L("deleteConfirm")+" ("+t("confirmClear")+")"))return;allDays(s).forEach(d=>d.boos.forEach(b=>b.members=[]));Object.keys(openBoos).forEach(k=>{if(k.startsWith(s.id+"-"))delete openBoos[k]});render()}
 function makeMember(s,d,b,m,onChanged){
  const outer=node("div","lottery-item"),r=node("div","member-row");
@@ -2172,6 +2278,7 @@ function footerNavButton(label,mobileLabel,icon,action,cls){
  const b=btn("",action,cls);b.setAttribute("aria-label",label);
  const mark=node("span","nav-icon");mark.setAttribute("aria-hidden","true");
  const paths={
+  tools:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 11v3h4v-3"/>',
   schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2M14 15h2"/>',
   cost:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1M15 11h1M8 15h1M15 15h1M8 19h1M15 19h1"/>',
   report:'<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H10l-5 3v-5.5A7.5 7.5 0 0 1 4 12v-1.5A7.5 7.5 0 0 1 11.5 3H15"/><path d="m14 12 1-4 5-5 2 2-5 5-3 2z"/>'
@@ -2206,7 +2313,8 @@ function render(){
        d.boos.forEach((b,bi)=>{
          const bt=group.times[bi],key=s.id+"-"+(group.id==="regular"?di:"type")+"-"+bi,opened=!!openBoos[key],item=node("div","boo-item"),bh=node("div","boo-header"),sm=node("span","boo-summary");
          const updateSummary=()=>{const txt=b.members.map(m=>m.name.split(" ").slice(-1)[0]+" "+(applied(m)?confirmed(m)+"/"+applied(m):confirmed(m)||"?")).join(", ");sm.textContent=txt;sm.title=txt;updateTotal()};
-         bh.append(node("span","boo-num",t("booLabel",bt.num)),node("span","boo-time",t("entryTime",bt.entry)),sm,node("span","boo-chev"+(opened?" open":""),"▾"));updateSummary();
+         const chev=node("span","boo-chev"+(opened?" open":""));chev.setAttribute("aria-hidden","true");
+         bh.append(node("span","boo-num",t("booLabel",bt.num)),node("span","boo-time",t("entryTime",bt.entry)),sm,chev);updateSummary();
          bh.onclick=()=>{openBoos[key]=!openBoos[key];render()};bh.setAttribute("role","button");bh.tabIndex=0;bh.setAttribute("aria-expanded",String(opened));bh.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();bh.click()}};item.append(bh);
          if(opened){const bc=node("div","boo-content");bc.append(node("div","time-info",t("timeInfo",bt.entry,bt.chat)));b.members.forEach(m=>bc.append(makeMember(s,d,b,m,updateSummary)));bc.append(btn(t("addMember"),()=>{const m={id:uid(),name:MEMBERS.includes(lastMember)?lastMember:MEMBERS[0],applications:[]};lastMember=m.name;addApplication(m);b.members.push(m);if(applicationCap(s,d,b,m,m.applications[0])===0)m.applications[0].applied=null;render()},"btn-add-member"));item.append(bc)}
          bl.append(item)
@@ -2218,7 +2326,7 @@ function render(){
  let target=data.find(s=>s.id===currentSingleId)||data[0];if(!target)return;
  if(data.length>1)footer.append(select(data.map(s=>({value:s.id,label:s.name})),target.id,id=>{currentSingleId=id;render()}));
  const actions=node("div","sticky-actions"),go=page=>{currentSingleId=target.id;if(page==="table"){target.view.kind=defaultScheduleKind(target);saveToLocal();renderSchedule()}if(page==="cost")renderCost();if(page==="report")renderReport();showPage(page)};
- actions.append(footerNavButton(t("viewTable").replace(/^♥\s*/,""),L("navSchedule"),"schedule",()=>go("table"),"btn-view-table"),footerNavButton(L("cost"),L("navCost"),"cost",()=>go("cost"),"secondary-btn accent"),footerNavButton(L("report"),L("navReport"),"report",()=>go("report"),"secondary-btn accent"));footer.append(actions);saveToLocal()
+ actions.append(footerNavButton(t("viewTable").replace(/^♥\s*/,""),L("navSchedule"),"schedule",()=>go("table"),"btn-view-table"),footerNavButton(L("tools"),L("tools"),"tools",()=>go("tools"),"secondary-btn accent"));footer.append(actions);saveToLocal()
 }
 function dayRows(s,k){return s.days.map((d,i)=>({d,i})).filter(({d})=>(s.view.layout!=="vertical"&&!s.view.hideDays)||hasDay(d,k))}
 function slotCols(s,k){return s.times.map((bt,i)=>({bt,i})).filter(({i})=>!s.view.hideSlots||s.days.some(d=>displayEntries(d.boos[i],k).length))}
@@ -2311,7 +2419,25 @@ function renderCost(){
  type.append(btn(L("addType"),()=>{c.types.push({id:uid(),price:"2000",qty:"1",coversTracked:false});saveToLocal();renderCost()},"btn-add-member"));settings.append(type);
  settings.append(field(L("shipping"),numberField(c.shipping,v=>update("shipping",v),{min:0,max:1000000,live:true})));
  const curr=select(["JPY","THB","USD","EUR","TWD","HKD","KRW","IDR","SGD","MYR","PHP","VND","AUD","GBP","CNY","CAD"],c.currency,v=>{c.currency=v;c.rate=v==="JPY"?"1":"";saveToLocal();renderCost()});settings.append(field(L("currency"),curr));
- const rate=numberField(c.rate,v=>update("rate",v),{min:0,max:1000000,step:"any",placeholder:"0.00",live:true});rate.disabled=c.currency==="JPY";settings.append(field(L("rate"),rate),node("p","help",L("rateHint")));
+ if(c.currency==="JPY"){
+  settings.append(node("p","help",L("rateJPY")));
+ }else{
+  const rate=node("input");rate.type="text";rate.inputMode="decimal";rate.autocomplete="off";rate.value=c.rate??"";rate.placeholder="0.00";
+  const rateHelp=node("p","help",L("rateHint"));rateHelp.id="rate-help-"+uid();rate.setAttribute("aria-describedby",rateHelp.id);
+  const readRate=()=>{
+   const raw=rate.value.trim().replace(",",".");
+   const value=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)?Number(raw):NaN;
+   const valid=Number.isFinite(value)&&value>0&&value<=1000000;
+   const invalid=raw!==""&&!valid;
+   rate.setAttribute("aria-invalid",String(invalid));
+   rateHelp.textContent=L(invalid?"rateInvalid":"rateHint");
+   update("rate",valid?raw:null);
+   return valid?raw:null
+  };
+  rate.oninput=readRate;
+  rate.onchange=()=>{const value=readRate();if(value!==null)rate.value=value};
+  settings.append(field(L("rate")+" ("+c.currency+")",rate),rateHelp);
+ }
  function updateResults(){
   const {tot,price,regular,type,typeDetails,shipping,total,max}=costTotals(s);updateAutoCard(typeDetails);result.replaceChildren();const strip=node("div","stats-strip");strip.append(metric(L("won"),tot.confirmed,true),metric(L("pending"),tot.pending));result.append(strip);
   const costRow=(title,amount)=>{const row=node("div","cost-line");row.append(node("span","help",title),node("strong",null,yen(amount)));return row};
@@ -2599,6 +2725,135 @@ async function copyTableToClipboard(){
 }
 $("close-image").onclick=closeImage;$("download-image").onclick=downloadImage;$("share-image").onclick=shareImage;
 $("image-overlay").onclick=e=>{if(e.target===$("image-overlay"))closeImage()};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("image-overlay").hidden)closeImage()});
+// Tools and Buddies no Nihongo. The CSV is the editable source; the embedded
+// snapshot keeps the feature usable when opening index.html directly/offline.
+let nihongoRows=[{"id":"first_meet-001","category_key":"first_meet","category_th":"มีตครั้งแรก","category_en":"First Meet","category_ja":"初めてのミーグリ","japanese":"初めまして！会えてうれしいです！","furigana":"初(はじ)めまして！会(あ)えてうれしいです！","romaji":"Hajimemashite! Aete ureshii desu!","translation_th":"ยินดีที่ได้รู้จักนะคะ ดีใจที่ได้เจอกัน!","translation_en":"Nice to meet you! I'm so happy to see you!","usage_note_th":""},{"id":"first_meet-002","category_key":"first_meet","category_th":"มีตครั้งแรก","category_en":"First Meet","category_ja":"初めてのミーグリ","japanese":"今日が初めてのミーグリです。ずっとお話ししてみたかったです！","furigana":"今日(きょう)が初(はじ)めてのミーグリです。ずっとお話(はな)ししてみたかったです！","romaji":"Kyou ga hajimete no miiguri desu. Zutto ohanashi shite mitakatta desu!","translation_th":"วันนี้เป็นมีตครั้งแรกค่ะ อยากคุยด้วยมานานแล้ว!","translation_en":"This is my first meet and greet. I've wanted to talk to you for a long time!","usage_note_th":""},{"id":"first_meet-003","category_key":"first_meet","category_th":"มีตครั้งแรก","category_en":"First Meet","category_ja":"初めてのミーグリ","japanese":"初めまして！ちょっと緊張してます。でも本当に会えてうれしいです。よろしくお願いします！","furigana":"初(はじ)めまして！ちょっと緊張(きんちょう)してます。でも本当(ほんとう)に会(あ)えてうれしいです。よろしくお願(ねが)いします！","romaji":"Hajimemashite! Chotto kinchou shitemasu. Demo hontou ni aete ureshii desu. Yoroshiku onegai shimasu!","translation_th":"ยินดีที่ได้รู้จักค่ะ ตื่นเต้นนิดหน่อย แต่ดีใจจริง ๆ ที่ได้เจอกัน ฝากตัวด้วยนะคะ!","translation_en":"Nice to meet you! I'm a little nervous, but I'm really happy to see you. It's lovely to meet you!","usage_note_th":""},{"id":"first_meet-004","category_key":"first_meet","category_th":"มีตครั้งแรก","category_en":"First Meet","category_ja":"初めてのミーグリ","japanese":"初めてお話しできてうれしいです。いつもパフォーマンスを見てます。今日は勇気を出して来てよかったです！","furigana":"初(はじ)めてお話(はな)しできてうれしいです。いつもパフォーマンスを見(み)てます。今日(きょう)は勇気(ゆうき)を出(だ)して来(き)てよかったです！","romaji":"Hajimete ohanashi dekite ureshii desu. Itsumo pafoomansu o mitemasu. Kyou wa yuuki o dashite kite yokatta desu!","translation_th":"ดีใจที่ได้คุยกันครั้งแรกค่ะ ดูการแสดงอยู่เสมอเลย ดีใจที่วันนี้รวบรวมความกล้ามามีตค่ะ!","translation_en":"I'm so happy we can finally talk. I always watch your performances. I'm glad I found the courage to come today!","usage_note_th":""},{"id":"first_meet-005","category_key":"first_meet","category_th":"มีตครั้งแรก","category_en":"First Meet","category_ja":"初めてのミーグリ","japanese":"櫻坂のパフォーマンスが大好きで、ミーグリにも来てみました！","furigana":"櫻坂(さくらざか)のパフォーマンスが大好(だいす)きで、ミーグリにも来(き)てみました！","romaji":"Sakurazaka no pafoomansu ga daisuki de, miiguri ni mo kite mimashita!","translation_th":"ชอบการแสดงของซากุระซากะมาก เลยลองมามีตดูค่ะ!","translation_en":"I love Sakurazaka's performances, so I decided to try a meet and greet!","usage_note_th":""},{"id":"greetings-001","category_key":"greetings","category_th":"ทักทายและบอกลา","category_en":"Greetings & Farewells","category_ja":"挨拶・別れ","japanese":"今日はありがとう！また来ますね！","furigana":"今日(きょう)はありがとう！また来(き)ますね！","romaji":"Kyou wa arigatou! Mata kimasu ne!","translation_th":"ขอบคุณสำหรับวันนี้นะคะ จะมาอีกค่ะ!","translation_en":"Thank you for today! I'll come again!","usage_note_th":""},{"id":"greetings-002","category_key":"greetings","category_th":"ทักทายและบอกลา","category_en":"Greetings & Farewells","category_ja":"挨拶・別れ","japanese":"今日もまた会えてうれしいです！","furigana":"今日(きょう)もまた会(あ)えてうれしいです！","romaji":"Kyou mo mata aete ureshii desu!","translation_th":"ดีใจที่วันนี้ได้เจอกันอีกนะคะ!","translation_en":"I'm happy to see you again today!","usage_note_th":""},{"id":"greetings-003","category_key":"greetings","category_th":"ทักทายและบอกลา","category_en":"Greetings & Farewells","category_ja":"挨拶・別れ","japanese":"ありがとう！元気出ました！","furigana":"ありがとう！元気(げんき)出(で)ました！","romaji":"Arigatou! Genki demashita!","translation_th":"ขอบคุณนะคะ ได้รับพลังเลย!","translation_en":"Thank you! That really cheered me up!","usage_note_th":""},{"id":"casual-001","category_key":"casual","category_th":"พูดคุยทั่วไป","category_en":"Small Talk","category_ja":"日常会話","japanese":"最近、何かおいしいもの食べましたか？","furigana":"最近(さいきん)、何(なに)かおいしいもの食(た)べましたか？","romaji":"Saikin, nanika oishii mono tabemashita ka?","translation_th":"ช่วงนี้ได้กินอะไรอร่อย ๆ บ้างไหมคะ?","translation_en":"Have you eaten anything delicious lately?","usage_note_th":""},{"id":"casual-002","category_key":"casual","category_th":"พูดคุยทั่วไป","category_en":"Small Talk","category_ja":"日常会話","japanese":"カフェでよく頼むメニューはありますか？","furigana":"カフェでよく頼(たの)むメニューはありますか？","romaji":"Kafe de yoku tanomu menyuu wa arimasu ka?","translation_th":"มีเมนูที่สั่งบ่อยเวลาไปคาเฟ่ไหมคะ?","translation_en":"Is there anything you often order at cafés?","usage_note_th":""},{"id":"casual-003","category_key":"casual","category_th":"พูดคุยทั่วไป","category_en":"Small Talk","category_ja":"日常会話","japanese":"おすすめのアニメや映画はありますか？今度見てみますね！","furigana":"おすすめのアニメや映画(えいが)はありますか？今度(こんど)見(み)てみますね！","romaji":"Osusume no anime ya eiga wa arimasu ka? Kondo mite mimasu ne!","translation_th":"มีอนิเมะหรือหนังที่อยากแนะนำไหมคะ? ไว้จะลองดูนะคะ!","translation_en":"Do you have any anime or movie recommendations? I'll check them out!","usage_note_th":""},{"id":"casual-004","category_key":"casual","category_th":"พูดคุยทั่วไป","category_en":"Small Talk","category_ja":"日常会話","japanese":"最近料理してますか？何を作るのが一番好きですか？","furigana":"最近(さいきん)料理(りょうり)してますか？何(なに)を作(つく)るのが一番(いちばん)好(す)きですか？","romaji":"Saikin ryouri shitemasu ka? Nani o tsukuru no ga ichiban suki desu ka?","translation_th":"ช่วงนี้ได้ทำอาหารบ้างไหมคะ? ชอบทำเมนูอะไรที่สุดคะ?","translation_en":"Have you been cooking lately? What's your favorite dish to make?","usage_note_th":""},{"id":"casual-005","category_key":"casual","category_th":"พูดคุยทั่วไป","category_en":"Small Talk","category_ja":"日常会話","japanese":"最近、野菜は前より食べられるようになりましたか？","furigana":"最近(さいきん)、野菜(やさい)は前(まえ)より食(た)べられるようになりましたか？","romaji":"Saikin, yasai wa mae yori taberareru you ni narimashita ka?","translation_th":"ช่วงนี้กินผักได้มากขึ้นกว่าเมื่อก่อนหรือยังคะ?","translation_en":"Have you been able to eat more vegetables lately?","usage_note_th":"เหมาะกับเมมเบอร์ที่เคยบอกว่ากินผักไม่เก่ง"},{"id":"casual-006","category_key":"casual","category_th":"พูดคุยทั่วไป","category_en":"Small Talk","category_ja":"日常会話","japanese":"カフェオレ派ですか？ブラックコーヒー派ですか？","furigana":"カフェオレ派(は)ですか？ブラックコーヒー派(は)ですか？","romaji":"Kafeore ha desu ka? Burakku koohii ha desu ka?","translation_th":"เป็นทีมกาแฟใส่นมหรือทีมกาแฟดำคะ?","translation_en":"Are you team coffee with milk or team black coffee?","usage_note_th":""},{"id":"compliment-001","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"今日もめっちゃかわいいです！","furigana":"今日(きょう)もめっちゃかわいいです！","romaji":"Kyou mo meccha kawaii desu!","translation_th":"วันนี้ก็น่ารักมาก ๆ เลยค่ะ!","translation_en":"You look super cute today too!","usage_note_th":""},{"id":"compliment-002","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"今日の髪型、〇〇ちゃんにすごく似合ってます！","furigana":"今日(きょう)の髪型(かみがた)、〇〇ちゃんにすごく似合(にあ)ってます！","romaji":"Kyou no kamigata, 〇〇-chan ni sugoku niattemasu!","translation_th":"ทรงผมวันนี้เข้ากับ〇〇จังมากเลยค่ะ!","translation_en":"Today's hairstyle really suits you, 〇〇-chan!","usage_note_th":"แทน 〇〇 ด้วยชื่อเมมเบอร์ เพลง สถานที่ หรือช่วงที่ต้องการพูดถึงตามบริบท"},{"id":"compliment-003","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"笑顔が本当に素敵です。見てると私まで元気になります！","furigana":"笑顔(えがお)が本当(ほんとう)に素敵(すてき)です。見(み)てると私(わたし)まで元気(げんき)になります！","romaji":"Egao ga hontou ni suteki desu. Miteru to watashi made genki ni narimasu!","translation_th":"รอยยิ้มสวยมากจริง ๆ ค่ะ พอเห็นแล้วฉันก็มีพลังไปด้วยเลย!","translation_en":"Your smile is truly lovely. Seeing it cheers me up too!","usage_note_th":""},{"id":"compliment-004","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"ステージでのかっこいい表情が大好きです！これからのパフォーマンスも楽しみにしてます！","furigana":"ステージでのかっこいい表情(ひょうじょう)が大好(だいす)きです！これからのパフォーマンスも楽(たの)しみにしてます！","romaji":"Suteeji de no kakkoii hyoujou ga daisuki desu! Kore kara no pafoomansu mo tanoshimi ni shitemasu!","translation_th":"ชอบสีหน้าเท่ ๆ บนเวทีมากค่ะ จะตั้งตารอการแสดงต่อ ๆ ไปนะคะ!","translation_en":"I love your cool expressions onstage! I'm looking forward to your future performances too!","usage_note_th":""},{"id":"compliment-005","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"「〇〇〇〇」の〇〇ちゃんが大好きです！めっちゃかっこいい！","furigana":"「〇〇〇〇」の〇〇ちゃんが大好(だいす)きです！めっちゃかっこいい！","romaji":"\"〇〇〇〇\" no 〇〇-chan ga daisuki desu! Meccha kakkoii!","translation_th":"ชอบ〇〇จังในเพลง 〇〇〇〇 มาก ๆ เลยค่ะ เท่สุด ๆ!","translation_en":"I love you in “〇〇〇〇,” 〇〇-chan! You're so cool!","usage_note_th":"ใส่ชื่อเพลงแทน 〇〇〇〇 และชื่อเมมเบอร์แทน 〇〇"},{"id":"compliment-006","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"今日のビジュ、完全に美神。","furigana":"今日(きょう)のビジュ、完全(かんぜん)に美神(びしん)。","romaji":"Kyou no biju, kanzen ni bishin.","translation_th":"วิชวลวันนี้ เทพีแห่งความงามชัด ๆ!","translation_en":"Today's look is pure goddess-level beauty.","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"compliment-007","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"世界救うぐらいかわいい！","furigana":"世界(せかい)救(すく)うぐらいかわいい！","romaji":"Sekai sukuu gurai kawaii!","translation_th":"น่ารักจนช่วยโลกได้เลย!","translation_en":"You're cute enough to save the world!","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"compliment-008","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"どんどん成長してるね！","furigana":"どんどん成長(せいちょう)してるね！","romaji":"Dondon seichou shiteru ne!","translation_th":"เติบโตขึ้นเรื่อย ๆ เลยนะ!","translation_en":"You're growing so much!","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"compliment-009","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"気遣いが本当にすごい！","furigana":"気遣(きづか)いが本当(ほんとう)にすごい！","romaji":"Kizukai ga hontou ni sugoi!","translation_th":"ใส่ใจคนรอบข้างเก่งมากจริง ๆ!","translation_en":"You're really so thoughtful!","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"compliment-010","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"〇〇の時の表情に心を奪われました。","furigana":"〇〇の時(とき)の表情(ひょうじょう)に心(こころ)を奪(うば)われました。","romaji":"〇〇 no toki no hyoujou ni kokoro o ubawaremashita.","translation_th":"สีหน้าตอน〇〇 ทำให้ฉันถูกขโมยหัวใจไปเลยค่ะ!","translation_en":"Your expression during 〇〇 stole my heart.","usage_note_th":"แทน 〇〇 ด้วยชื่อเมมเบอร์ เพลง สถานที่ หรือช่วงที่ต้องการพูดถึงตามบริบท"},{"id":"compliment-011","category_key":"compliment","category_th":"ชมเมมเบอร์","category_en":"Compliments","category_ja":"褒め言葉","japanese":"ダンスのキレが半端ない！","furigana":"ダンスのキレが半端(はんぱ)ない！","romaji":"Dansu no kire ga hanpa nai!","translation_th":"ความคมของท่าเต้นคือสุดมาก!","translation_en":"The sharpness of your dancing is unreal!","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"question-001","category_key":"question","category_th":"คำถาม","category_en":"Questions","category_ja":"質問","japanese":"自分の好きなところを一つ挙げるなら、どこですか？","furigana":"自分(じぶん)の好(す)きなところを一(ひと)つ挙(あ)げるなら、どこですか？","romaji":"Jibun no suki na tokoro o hitotsu ageru nara, doko desu ka?","translation_th":"ถ้าให้เลือกสิ่งที่ชอบในตัวเองหนึ่งอย่าง จะเลือกอะไรคะ?","translation_en":"If you could pick one thing you like about yourself, what would it be?","usage_note_th":""},{"id":"question-002","category_key":"question","category_th":"คำถาม","category_en":"Questions","category_ja":"質問","japanese":"好きな色は何色ですか？","furigana":"好(す)きな色(いろ)は何色(なにいろ)ですか？","romaji":"Suki na iro wa naniiro desu ka?","translation_th":"ชอบสีอะไรคะ?","translation_en":"What's your favorite color?","usage_note_th":""},{"id":"question-003","category_key":"question","category_th":"คำถาม","category_en":"Questions","category_ja":"質問","japanese":"最近、一番ハマってることは何ですか？","furigana":"最近(さいきん)、一番(いちばん)ハマってることは何(なん)ですか？","romaji":"Saikin, ichiban hamatteru koto wa nan desu ka?","translation_th":"ช่วงนี้กำลังอินกับอะไรที่สุดคะ?","translation_en":"What are you most into lately?","usage_note_th":""},{"id":"question-004","category_key":"question","category_th":"คำถาม","category_en":"Questions","category_ja":"質問","japanese":"ご飯派ですか？パン派ですか？","furigana":"ご飯派(はんは)ですか？パン派(は)ですか？","romaji":"Gohan ha desu ka? Pan ha desu ka?","translation_th":"เป็นทีมข้าวหรือทีมขนมปังคะ?","translation_en":"Are you team rice or team bread?","usage_note_th":""},{"id":"question-005","category_key":"question","category_th":"คำถาม","category_en":"Questions","category_ja":"質問","japanese":"犬派ですか？猫派ですか？理由も聞きたいです！","furigana":"犬派(いぬは)ですか？猫派(ねこは)ですか？理由(りゆう)も聞(き)きたいです！","romaji":"Inu ha desu ka? Neko ha desu ka? Riyuu mo kikitai desu!","translation_th":"เป็นทีมหมาหรือทีมแมวคะ? อยากรู้เหตุผลด้วยค่ะ!","translation_en":"Are you a dog person or a cat person? I'd love to hear why!","usage_note_th":""},{"id":"question-006","category_key":"question","category_th":"คำถาม","category_en":"Questions","category_ja":"質問","japanese":"メンバーと旅行するなら、誰とどこに行きたいですか？","furigana":"メンバーと旅行(りょこう)するなら、誰(だれ)とどこに行(い)きたいですか？","romaji":"Menbaa to ryokou suru nara, dare to doko ni ikitai desu ka?","translation_th":"ถ้าได้ไปเที่ยวกับเมมเบอร์ อยากไปกับใคร แล้วอยากไปที่ไหนคะ?","translation_en":"If you could travel with the members, who would you go with and where?","usage_note_th":""},{"id":"question-007","category_key":"question","category_th":"คำถาม","category_en":"Questions","category_ja":"質問","japanese":"最近、何か新しいことに挑戦しましたか？やってみてどうでしたか？","furigana":"最近(さいきん)、何(なに)か新(あたら)しいことに挑戦(ちょうせん)しましたか？やってみてどうでしたか？","romaji":"Saikin, nanika atarashii koto ni chousen shimashita ka? Yatte mite dou deshita ka?","translation_th":"ช่วงนี้ได้ลองทำอะไรใหม่ ๆ ไหมคะ? ลองแล้วเป็นยังไงบ้างคะ?","translation_en":"Have you tried anything new lately? How did it go?","usage_note_th":""},{"id":"question-008","category_key":"question","category_th":"คำถาม","category_en":"Questions","category_ja":"質問","japanese":"もし一日だけ何でもできるとしたら、何をしたいですか？","furigana":"もし一日(いちにち)だけ何(なん)でもできるとしたら、何(なに)をしたいですか？","romaji":"Moshi ichinichi dake nandemo dekiru to shitara, nani o shitai desu ka?","translation_th":"ถ้ามีหนึ่งวันที่ทำอะไรก็ได้ อยากทำอะไรคะ?","translation_en":"If you could do anything for one day, what would you do?","usage_note_th":""},{"id":"music_live-001","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"歌声が大好きです！歌うのが好きな曲はありますか？","furigana":"歌声(うたごえ)が大好(だいす)きです！歌(うた)うのが好(す)きな曲(きょく)はありますか？","romaji":"Utagoe ga daisuki desu! Utau no ga suki na kyoku wa arimasu ka?","translation_th":"ชอบเสียงร้องมากเลยค่ะ มีเพลงไหนที่ชอบร้องไหมคะ?","translation_en":"I love your singing voice! Is there a song you enjoy singing?","usage_note_th":""},{"id":"music_live-002","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"ライブのパフォーマンス、最高でした！","furigana":"ライブのパフォーマンス、最高(さいこう)でした！","romaji":"Raibu no pafoomansu, saikou deshita!","translation_th":"การแสดงในคอนเสิร์ตสุดยอดมากค่ะ!","translation_en":"Your live performance was incredible!","usage_note_th":""},{"id":"music_live-003","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"櫻坂の曲の中で、最近よく聴いてる曲は何ですか？","furigana":"櫻坂(さくらざか)の曲(きょく)の中(なか)で、最近(さいきん)よく聴(き)いてる曲(きょく)は何(なん)ですか？","romaji":"Sakurazaka no kyoku no naka de, saikin yoku kiiteru kyoku wa nan desu ka?","translation_th":"ในบรรดาเพลงซากุระซากะ ช่วงนี้ฟังเพลงไหนบ่อยคะ?","translation_en":"Which Sakurazaka song have you been listening to a lot lately?","usage_note_th":""},{"id":"music_live-004","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"踊ってて特に難しいと感じる曲は何ですか？","furigana":"踊(おど)ってて特(とく)に難(むずか)しいと感(かん)じる曲(きょく)は何(なん)ですか？","romaji":"Odottete toku ni muzukashii to kanjiru kyoku wa nan desu ka?","translation_th":"เพลงไหนที่รู้สึกว่าเต้นยากเป็นพิเศษคะ?","translation_en":"Which song do you find especially difficult to dance to?","usage_note_th":""},{"id":"music_live-005","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"踊ってて一番楽しい曲は何ですか？","furigana":"踊(おど)ってて一番(いちばん)楽(たの)しい曲(きょく)は何(なん)ですか？","romaji":"Odottete ichiban tanoshii kyoku wa nan desu ka?","translation_th":"เพลงไหนที่เต้นแล้วสนุกที่สุดคะ?","translation_en":"Which song is the most fun to dance to?","usage_note_th":""},{"id":"music_live-006","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"新曲のMV、何回も見ました！特に見てほしいシーンはありますか？","furigana":"新曲(しんきょく)のMV、何回(なんかい)も見(み)ました！特(とく)に見(み)てほしいシーンはありますか？","romaji":"Shinkyoku no emubui, nankai mo mimashita! Toku ni mite hoshii shiin wa arimasu ka?","translation_th":"ดู MV เพลงใหม่หลายรอบแล้วค่ะ! มีฉากที่อยากให้ดูเป็นพิเศษไหมคะ?","translation_en":"I've watched the new music video so many times! Is there a scene you'd especially like us to notice?","usage_note_th":""},{"id":"music_live-007","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"櫻坂のライブを見るたびに、新しい魅力を感じます。いつもお疲れさまです！","furigana":"櫻坂(さくらざか)のライブを見(み)るたびに、新(あたら)しい魅力(みりょく)を感(かん)じます。いつもお疲(つか)れさまです！","romaji":"Sakurazaka no raibu o miru tabi ni, atarashii miryoku o kanjimasu. Itsumo otsukaresama desu!","translation_th":"ทุกครั้งที่ดูคอนเสิร์ตซากุระซากะ ก็ได้สัมผัสเสน่ห์ใหม่ ๆ ขอบคุณที่ทำงานหนักเสมอนะคะ!","translation_en":"I discover new charms every time I see a Sakurazaka concert. Thank you for always working so hard!","usage_note_th":""},{"id":"music_live-008","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"最近よく聴いてる曲はありますか？櫻坂以外でおすすめのアーティストはいますか？","furigana":"最近(さいきん)よく聴(き)いてる曲(きょく)はありますか？櫻坂(さくらざか)以外(いがい)でおすすめのアーティストはいますか？","romaji":"Saikin yoku kiiteru kyoku wa arimasu ka? Sakurazaka igai de osusume no aatisuto wa imasu ka?","translation_th":"ช่วงนี้ฟังเพลงไหนบ่อยคะ? มีศิลปินนอกจากซากุระซากะที่อยากแนะนำไหมคะ?","translation_en":"Which songs have you been listening to a lot lately? Any artists besides Sakurazaka you'd recommend?","usage_note_th":""},{"id":"music_live-009","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"今までのライブで、ステージから見た景色が特に印象に残ってる公演はありますか？","furigana":"今(いま)までのライブで、ステージから見(み)た景色(けしき)が特(とく)に印象(いんしょう)に残(のこ)ってる公演(こうえん)はありますか？","romaji":"Ima made no raibu de, suteeji kara mita keshiki ga toku ni inshou ni nokotteru kouen wa arimasu ka?","translation_th":"ในคอนเสิร์ตที่ผ่านมา มีรอบไหนที่ภาพจากบนเวทีประทับใจเป็นพิเศษไหมคะ?","translation_en":"Of all your concerts so far, is there one where the view from the stage especially stayed with you?","usage_note_th":""},{"id":"music_live-010","category_key":"music_live","category_th":"เกี่ยวกับเพลงและไลฟ์","category_en":"Music & Live Shows","category_ja":"楽曲・ライブ","japanese":"もしユニットを組むなら、誰と一緒にやりたいですか？","furigana":"もしユニットを組(く)むなら、誰(だれ)と一緒(いっしょ)にやりたいですか？","romaji":"Moshi yunitto o kumu nara, dare to issho ni yaritai desu ka?","translation_th":"ถ้าได้ตั้งยูนิต อยากอยู่ยูนิตกับใครบ้างคะ?","translation_en":"If you could form a unit, who would you like to be in it with?","usage_note_th":""},{"id":"memories-001","category_key":"memories","category_th":"เรื่องที่ผ่านมา","category_en":"Memories","category_ja":"思い出","japanese":"この前のライブ、今でも思い出すと幸せな気持ちになります！","furigana":"この前(まえ)のライブ、今(いま)でも思(おも)い出(だ)すと幸(しあわ)せな気持(きも)ちになります！","romaji":"Kono mae no raibu, ima demo omoidasu to shiawase na kimochi ni narimasu!","translation_th":"คอนเสิร์ตครั้งก่อน แค่นึกถึงตอนนี้ก็ยังมีความสุขค่ะ!","translation_en":"I still feel happy whenever I remember the last concert!","usage_note_th":""},{"id":"memories-002","category_key":"memories","category_th":"เรื่องที่ผ่านมา","category_en":"Memories","category_ja":"思い出","japanese":"前回のミーグリを思い出すと、今でも笑顔になります。今日も楽しみにしてました！","furigana":"前回(ぜんかい)のミーグリを思(おも)い出(だ)すと、今(いま)でも笑顔(えがお)になります。今日(きょう)も楽(たの)しみにしてました！","romaji":"Zenkai no miiguri o omoidasu to, ima demo egao ni narimasu. Kyou mo tanoshimi ni shitemashita!","translation_th":"พอนึกถึงมีตครั้งก่อนก็ยังยิ้มได้อยู่เลยค่ะ วันนี้ก็ตั้งตารอมากเหมือนกัน!","translation_en":"I still smile when I think about our last meet and greet. I've been looking forward to today too!","usage_note_th":""},{"id":"memories-003","category_key":"memories","category_th":"เรื่องที่ผ่านมา","category_en":"Memories","category_ja":"思い出","japanese":"今年もたくさん思い出ができました。櫻坂を応援するのが毎日の楽しみです。いつもありがとう！","furigana":"今年(ことし)もたくさん思(おも)い出(で)ができました。櫻坂(さくらざか)を応援(おうえん)するのが毎日(まいにち)の楽(たの)しみです。いつもありがとう！","romaji":"Kotoshi mo takusan omoide ga dekimashita. Sakurazaka o ouen suru no ga mainichi no tanoshimi desu. Itsumo arigatou!","translation_th":"ปีนี้มีความทรงจำดี ๆ เยอะเลยค่ะ การเชียร์ซากุระซากะเป็นความสุขในทุกวัน ขอบคุณเสมอนะคะ!","translation_en":"I've made so many memories this year. Supporting Sakurazaka is something I look forward to every day. Thank you always!","usage_note_th":""},{"id":"memories-004","category_key":"memories","category_th":"เรื่องที่ผ่านมา","category_en":"Memories","category_ja":"思い出","japanese":"出会えて本当によかった。","furigana":"出会(であ)えて本当(ほんとう)によかった。","romaji":"Deaete hontou ni yokatta.","translation_th":"ดีใจจริง ๆ ที่ได้พบกันนะ","translation_en":"I'm genuinely glad we met.","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"request-001","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"朝なかなか起きられなくて…。起こしてくれませんか？","furigana":"朝(あさ)なかなか起(お)きられなくて…。起(お)こしてくれませんか？","romaji":"Asa nakanaka okirarenakute... Okoshite kuremasen ka?","translation_th":"ตอนเช้าตื่นไม่ค่อยไหวเลยค่ะ ช่วยปลุกหน่อยได้ไหมคะ?","translation_en":"I have such a hard time getting up in the morning... Could you wake me up?","usage_note_th":""},{"id":"request-002","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"ハート作ってくれませんか？","furigana":"ハート作(つく)ってくれませんか？","romaji":"Haato tsukutte kuremasen ka?","translation_th":"ช่วยทำท่าหัวใจให้หน่อยได้ไหมคะ?","translation_en":"Could you make a heart for me?","usage_note_th":""},{"id":"request-003","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"よかったら、かわいいポーズお願いします！","furigana":"よかったら、かわいいポーズお願(ねが)いします！","romaji":"Yokattara, kawaii poozu onegai shimasu!","translation_th":"ถ้าสะดวก ขอท่าน่ารัก ๆ หน่อยนะคะ!","translation_en":"If you'd like, could you do a cute pose?","usage_note_th":""},{"id":"request-004","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"今日は元気をもらいに来ました！励ましの言葉を一言もらえませんか？","furigana":"今日(きょう)は元気(げんき)をもらいに来(き)ました！励(はげ)ましの言葉(ことば)を一言(ひとこと)もらえませんか？","romaji":"Kyou wa genki o morai ni kimashita! Hagemashi no kotoba o hitokoto moraemasen ka?","translation_th":"วันนี้มาขอเติมพลังค่ะ! ขอคำพูดให้กำลังใจสั้น ๆ หน่อยได้ไหมคะ?","translation_en":"I came for a little boost today! Could you give me a short word of encouragement?","usage_note_th":""},{"id":"request-005","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"今日はかわいいところをたくさん見たいです！よかったら、かわいい一言で釣ってください！","furigana":"今日(きょう)はかわいいところをたくさん見(み)たいです！よかったら、かわいい一言(ひとこと)で釣(つ)ってください！","romaji":"Kyou wa kawaii tokoro o takusan mitai desu! Yokattara, kawaii hitokoto de tsutte kudasai!","translation_th":"วันนี้อยากเห็นมุมน่ารักเยอะ ๆ ค่ะ ถ้าสะดวก ช่วยตกฉันด้วยคำพูดน่ารัก ๆ หนึ่งประโยคหน่อยค่ะ!","translation_en":"I'd love to see more of your cute side today! If you'd like, win me over with a cute line!","usage_note_th":""},{"id":"request-006","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"一緒にじゃんけんしたいです！最初はグー、じゃんけんぽん！","furigana":"一緒(いっしょ)にじゃんけんしたいです！最初(さいしょ)はグー、じゃんけんぽん！","romaji":"Issho ni janken shitai desu! Saisho wa guu, janken pon!","translation_th":"อยากเล่นเป่ายิ้งฉุบด้วยกันค่ะ! เริ่มจากกำหมัด เป่ายิ้งฉุบ!","translation_en":"I want to play rock-paper-scissors with you! First comes rock, rock-paper-scissors!","usage_note_th":""},{"id":"request-007","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"よかったら、かわいいポーズとかっこいいポーズ、どっちか選んでやってください！","furigana":"よかったら、かわいいポーズとかっこいいポーズ、どっちか選(えら)んでやってください！","romaji":"Yokattara, kawaii poozu to kakkoii poozu, docchi ka erande yatte kudasai!","translation_th":"ถ้าสะดวก ช่วยเลือกระหว่างท่าน่ารักกับท่าเท่ แล้วทำให้ดูหน่อยค่ะ!","translation_en":"If you'd like, choose either a cute or cool pose and show me!","usage_note_th":""},{"id":"request-008","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"最近の〇〇ちゃんとのエピソード、聞かせてくれませんか？","furigana":"最近(さいきん)の〇〇ちゃんとのエピソード、聞(き)かせてくれませんか？","romaji":"Saikin no 〇〇-chan to no episoodo, kikasete kuremasen ka?","translation_th":"ช่วยเล่าโมเมนต์กับ〇〇จังช่วงนี้ให้ฟังหน่อยได้ไหมคะ?","translation_en":"Could you tell me about a recent moment with 〇〇-chan?","usage_note_th":"แทน 〇〇 ด้วยชื่อเมมเบอร์ เพลง สถานที่ หรือช่วงที่ต้องการพูดถึงตามบริบท"},{"id":"request-009","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"簡単な日本語を一つ教えてくれませんか？","furigana":"簡単(かんたん)な日本語(にほんご)を一(ひと)つ教(おし)えてくれませんか？","romaji":"Kantan na nihongo o hitotsu oshiete kuremasen ka?","translation_th":"ช่วยสอนคำหรือประโยคภาษาญี่ปุ่นง่าย ๆ ให้หน่อยได้ไหมคะ?","translation_en":"Could you teach me an easy Japanese word or phrase?","usage_note_th":""},{"id":"request-010","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"〇〇でおすすめの観光スポット、教えてくれませんか？","furigana":"〇〇でおすすめの観光(かんこう)スポット、教(おし)えてくれませんか？","romaji":"〇〇 de osusume no kankou supotto, oshiete kuremasen ka?","translation_th":"ช่วยแนะนำที่เที่ยวใน〇〇ให้หน่อยได้ไหมคะ?","translation_en":"Could you recommend some places to visit in 〇〇?","usage_note_th":"แทน 〇〇 ด้วยชื่อเมมเบอร์ เพลง สถานที่ หรือช่วงที่ต้องการพูดถึงตามบริบท"},{"id":"request-011","category_key":"request","category_th":"ขอท่าทางและเล่นเกม","category_en":"Requests & Games","category_ja":"リクエスト・ゲーム","japanese":"ご褒美もらってもいいですか？","furigana":"ご褒美(ほうび)もらってもいいですか？","romaji":"Gohoubi moratte mo ii desu ka?","translation_th":"ขอรางวัลหน่อยได้ไหมคะ?","translation_en":"Could I have a little reward?","usage_note_th":"ใช้เมื่อต่อเนื่องกับบริบทการคุยหรือเกมที่มีรางวัล"},{"id":"support-001","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"これからもずっと応援してます！","furigana":"これからもずっと応援(おうえん)してます！","romaji":"Kore kara mo zutto ouen shitemasu!","translation_th":"จากนี้ก็จะคอยเป็นกำลังใจให้เสมอนะคะ!","translation_en":"I'll always be cheering you on!","usage_note_th":""},{"id":"support-002","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"いつも元気をくれてありがとう！","furigana":"いつも元気(げんき)をくれてありがとう！","romaji":"Itsumo genki o kurete arigatou!","translation_th":"ขอบคุณที่มอบพลังให้ฉันเสมอนะคะ!","translation_en":"Thank you for always cheering me up!","usage_note_th":""},{"id":"support-003","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"仕事で疲れた日も、櫻坂の曲を聴くと元気になります。いつも本当にありがとう！無理しすぎないでね。","furigana":"仕事(しごと)で疲(つか)れた日(ひ)も、櫻坂(さくらざか)の曲(きょく)を聴(き)くと元気(げんき)になります。いつも本当(ほんとう)にありがとう！無理(むり)しすぎないでね。","romaji":"Shigoto de tsukareta hi mo, Sakurazaka no kyoku o kiku to genki ni narimasu. Itsumo hontou ni arigatou! Muri shisuginaide ne.","translation_th":"แม้แต่วันที่เหนื่อยจากงาน พอฟังเพลงซากุระซากะก็มีพลังค่ะ ขอบคุณจริง ๆ เสมอนะคะ อย่าฝืนตัวเองมากเกินไปนะ!","translation_en":"Even on exhausting workdays, Sakurazaka's music cheers me up. Thank you so much, always! Please don't push yourself too hard.","usage_note_th":""},{"id":"support-004","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"いろんなことに挑戦する姿を見て、私も頑張ろうって思えます。これからやってみたいことはありますか？どんな挑戦も応援してます！","furigana":"いろんなことに挑戦(ちょうせん)する姿(すがた)を見(み)て、私(わたし)も頑張(がんば)ろうって思(おも)えます。これからやってみたいことはありますか？どんな挑戦(ちょうせん)も応援(おうえん)してます！","romaji":"Ironna koto ni chousen suru sugata o mite, watashi mo ganbarou tte omoemasu. Kore kara yatte mitai koto wa arimasu ka? Donna chousen mo ouen shitemasu!","translation_th":"พอเห็นคุณลองท้าทายสิ่งต่าง ๆ ฉันก็อยากพยายามบ้างค่ะ จากนี้มีอะไรที่อยากลองทำไหมคะ? จะเป็นกำลังใจให้ทุกความท้าทายเลยค่ะ!","translation_en":"Seeing you take on different challenges inspires me to try harder too. Is there anything you'd like to try next? I'll support you in whatever you take on!","usage_note_th":""},{"id":"support-005","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"応援するようになってから、毎日の楽しみが増えました。新曲もブログも、いつも楽しみにしてます！","furigana":"応援(おうえん)するようになってから、毎日(まいにち)の楽(たの)しみが増(ふ)えました。新曲(しんきょく)もブログも、いつも楽(たの)しみにしてます！","romaji":"Ouen suru you ni natte kara, mainichi no tanoshimi ga fuemashita. Shinkyoku mo burogu mo, itsumo tanoshimi ni shitemasu!","translation_th":"ตั้งแต่เริ่มเชียร์ ชีวิตก็มีเรื่องให้ตั้งตารอเพิ่มขึ้นค่ะ ตั้งตารอเพลงใหม่กับบล็อกเสมอนะคะ!","translation_en":"Since I started supporting you, I've had more to look forward to every day. I always look forward to new songs and blog posts!","usage_note_th":""},{"id":"support-006","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"ずっとずっと応援するからね！","furigana":"ずっとずっと応援(おうえん)するからね！","romaji":"Zutto zutto ouen suru kara ne!","translation_th":"จะคอยสนับสนุนตลอดไปเลยนะ!","translation_en":"I'll always, always be cheering you on!","usage_note_th":""},{"id":"support-007","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"幸せになってほしい。","furigana":"幸(しあわ)せになってほしい。","romaji":"Shiawase ni natte hoshii.","translation_th":"อยากให้มีความสุขนะ","translation_en":"I want you to be happy.","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"support-008","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"ずっとずっと輝いていてほしい。","furigana":"ずっとずっと輝(かがや)いていてほしい。","romaji":"Zutto zutto kagayaite ite hoshii.","translation_th":"อยากให้เปล่งประกายแบบนี้ไปนาน ๆ เลยนะ","translation_en":"I want you to keep shining forever.","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"support-009","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"暖かくして、体調に気をつけてね！","furigana":"暖(あたた)かくして、体調(たいちょう)に気(き)をつけてね！","romaji":"Atatakaku shite, taichou ni ki o tsukete ne!","translation_th":"ทำตัวให้อุ่น ๆ ดูแลสุขภาพด้วยนะคะ!","translation_en":"Stay warm and take care of yourself!","usage_note_th":""},{"id":"support-010","category_key":"support","category_th":"ให้กำลังใจ","category_en":"Encouragement","category_ja":"応援メッセージ","japanese":"〇〇ちゃんは一人じゃないよ。いつも味方だからね！","furigana":"〇〇ちゃんは一人(ひとり)じゃないよ。いつも味方(みかた)だからね！","romaji":"〇〇-chan wa hitori ja nai yo. Itsumo mikata dakara ne!","translation_th":"〇〇จังไม่ได้อยู่ตัวคนเดียวนะ ฉันอยู่ข้างเธอเสมอ!","translation_en":"You're not alone, 〇〇-chan. I'm always on your side!","usage_note_th":"แทน 〇〇 ด้วยชื่อเมมเบอร์ เพลง สถานที่ หรือช่วงที่ต้องการพูดถึงตามบริบท"},{"id":"international-001","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"海外から応援してます！","furigana":"海外(かいがい)から応援(おうえん)してます！","romaji":"Kaigai kara ouen shitemasu!","translation_th":"เชียร์จากต่างประเทศนะคะ!","translation_en":"I'm cheering you on from overseas!","usage_note_th":""},{"id":"international-002","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"タイのBuddiesです！今日会えてうれしいです！","furigana":"タイのBuddiesです！今日(きょう)会(あ)えてうれしいです！","romaji":"Tai no Buddies desu! Kyou aete ureshii desu!","translation_th":"เป็น Buddies จากประเทศไทยค่ะ ดีใจที่ได้เจอกันวันนี้นะคะ!","translation_en":"I'm a Buddies fan from Thailand! I'm so happy to see you today!","usage_note_th":""},{"id":"international-003","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"まだ日本語を勉強中です。少しゆっくり話してもらえるとうれしいです！","furigana":"まだ日本語(にほんご)を勉強中(べんきょうちゅう)です。少(すこ)しゆっくり話(はな)してもらえるとうれしいです！","romaji":"Mada nihongo o benkyouchuu desu. Sukoshi yukkuri hanashite moraeru to ureshii desu!","translation_th":"ยังเรียนภาษาญี่ปุ่นอยู่ค่ะ ถ้าช่วยพูดช้าลงนิดนึงจะดีใจมากค่ะ!","translation_en":"I'm still studying Japanese. I'd really appreciate it if you could speak a little more slowly!","usage_note_th":""},{"id":"international-004","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"櫻坂がきっかけで日本語の勉強を始めました！","furigana":"櫻坂(さくらざか)がきっかけで日本語(にほんご)の勉強(べんきょう)を始(はじ)めました！","romaji":"Sakurazaka ga kikkake de nihongo no benkyou o hajimemashita!","translation_th":"เริ่มเรียนภาษาญี่ปุ่นเพราะซากุระซากะค่ะ!","translation_en":"I started learning Japanese because of Sakurazaka!","usage_note_th":""},{"id":"international-005","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"食べてみたいタイ料理はありますか？いつかタイにも来てくれたらうれしいです！","furigana":"食(た)べてみたいタイ料理(りょうり)はありますか？いつかタイにも来(き)てくれたらうれしいです！","romaji":"Tabete mitai Tai ryouri wa arimasu ka? Itsuka Tai ni mo kite kuretara ureshii desu!","translation_th":"มีอาหารไทยที่อยากลองกินไหมคะ? ถ้าสักวันได้มาไทยด้วยคงดีใจมากค่ะ!","translation_en":"Is there any Thai food you'd like to try? I'd be so happy if you visited Thailand someday!","usage_note_th":""},{"id":"international-006","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"タイにも櫻坂を応援してるBuddiesがたくさんいますよ！","furigana":"タイにも櫻坂(さくらざか)を応援(おうえん)してるBuddiesがたくさんいますよ！","romaji":"Tai ni mo Sakurazaka o ouen shiteru Buddies ga takusan imasu yo!","translation_th":"ที่ไทยก็มี Buddies ที่เชียร์ซากุระซากะเยอะเลยนะคะ!","translation_en":"There are lots of Buddies supporting Sakurazaka in Thailand too!","usage_note_th":""},{"id":"international-007","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"タイに来て、本場のパッタイを食べてみてほしいです！","furigana":"タイに来(き)て、本場(ほんば)のパッタイを食(た)べてみてほしいです！","romaji":"Tai ni kite, honba no pattai o tabete mite hoshii desu!","translation_th":"อยากให้ลองมากินผัดไทยต้นตำรับที่ประเทศไทยจังค่ะ!","translation_en":"I'd love for you to come to Thailand and try authentic pad Thai!","usage_note_th":""},{"id":"international-008","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"いつか櫻坂がタイでライブしてくれたらうれしいです！ずっと待ってます！","furigana":"いつか櫻坂(さくらざか)がタイでライブしてくれたらうれしいです！ずっと待(ま)ってます！","romaji":"Itsuka Sakurazaka ga Tai de raibu shite kuretara ureshii desu! Zutto mattemasu!","translation_th":"อยากให้ซากุระซากะมาไลฟ์ที่ไทยสักวันจังค่ะ รออยู่เสมอนะ!","translation_en":"I'd be so happy if Sakurazaka held a concert in Thailand someday! I'll keep waiting!","usage_note_th":""},{"id":"international-009","category_key":"international","category_th":"แฟนต่างชาติและภาษาญี่ปุ่น","category_en":"International Buddies & Japanese","category_ja":"海外Buddies・日本語","japanese":"タイ旅行どうでしたか？一番気に入ったものは何でしたか？","furigana":"タイ旅行(りょこう)どうでしたか？一番(いちばん)気(き)に入(い)ったものは何(なん)でしたか？","romaji":"Tai ryokou dou deshita ka? Ichiban ki ni itta mono wa nan deshita ka?","translation_th":"มาเที่ยวไทยเป็นยังไงบ้างคะ? ชอบอะไรที่สุดคะ?","translation_en":"How was your trip to Thailand? What did you like the most?","usage_note_th":"ใช้กับเมมเบอร์ที่เคยมาเที่ยวไทยแล้ว"},{"id":"special_day-001","category_key":"special_day","category_th":"วันเกิดและเทศกาล","category_en":"Special Occasions","category_ja":"記念日・季節のイベント","japanese":"お誕生日おめでとうございます！","furigana":"お誕生日(たんじょうび)おめでとうございます！","romaji":"Otanjoubi omedetou gozaimasu!","translation_th":"สุขสันต์วันเกิดนะคะ!","translation_en":"Happy birthday!","usage_note_th":""},{"id":"special_day-002","category_key":"special_day","category_th":"วันเกิดและเทศกาล","category_en":"Special Occasions","category_ja":"記念日・季節のイベント","japanese":"今年も素敵な一年になりますように！","furigana":"今年(ことし)も素敵(すてき)な一年(いちねん)になりますように！","romaji":"Kotoshi mo suteki na ichinen ni narimasu you ni!","translation_th":"ขอให้ปีนี้เป็นอีกปีที่ยอดเยี่ยมนะคะ!","translation_en":"I hope this will be another wonderful year for you!","usage_note_th":""},{"id":"special_day-003","category_key":"special_day","category_th":"วันเกิดและเทศกาล","category_en":"Special Occasions","category_ja":"記念日・季節のイベント","japanese":"メリークリスマス！楽しいクリスマスを過ごしてね！","furigana":"メリークリスマス！楽(たの)しいクリスマスを過(す)ごしてね！","romaji":"Merii Kurisumasu! Tanoshii Kurisumasu o sugoshite ne!","translation_th":"เมอร์รี่คริสต์มาสค่ะ! ขอให้มีคริสต์มาสที่สนุกนะคะ!","translation_en":"Merry Christmas! Have a wonderful Christmas!","usage_note_th":""},{"id":"special_day-004","category_key":"special_day","category_th":"วันเกิดและเทศกาล","category_en":"Special Occasions","category_ja":"記念日・季節のイベント","japanese":"あけましておめでとうございます！今年挑戦したいことはありますか？今年もいっぱい応援しますね！","furigana":"あけましておめでとうございます！今年(ことし)挑戦(ちょうせん)したいことはありますか？今年(ことし)もいっぱい応援(おうえん)しますね！","romaji":"Akemashite omedetou gozaimasu! Kotoshi chousen shitai koto wa arimasu ka? Kotoshi mo ippai ouen shimasu ne!","translation_th":"สวัสดีปีใหม่ค่ะ! ปีนี้มีอะไรที่อยากลองท้าทายตัวเองไหมคะ? ปีนี้ก็จะเชียร์อย่างเต็มที่นะคะ!","translation_en":"Happy New Year! Is there anything you'd like to challenge yourself with this year? I'll be cheering you on lots this year too!","usage_note_th":""},{"id":"special_day-005","category_key":"special_day","category_th":"วันเกิดและเทศกาล","category_en":"Special Occasions","category_ja":"記念日・季節のイベント","japanese":"お誕生日おめでとうございます！櫻坂に入ってくれてありがとう！","furigana":"お誕生日(たんじょうび)おめでとうございます！櫻坂(さくらざか)に入(はい)ってくれてありがとう！","romaji":"Otanjoubi omedetou gozaimasu! Sakurazaka ni haitte kurete arigatou!","translation_th":"สุขสันต์วันเกิดค่ะ! ขอบคุณที่เข้ามาเป็นสมาชิกซากุระซากะนะคะ!","translation_en":"Happy birthday! Thank you for joining Sakurazaka!","usage_note_th":""},{"id":"special_day-006","category_key":"special_day","category_th":"วันเกิดและเทศกาล","category_en":"Special Occasions","category_ja":"記念日・季節のイベント","japanese":"今日／来週／もうすぐ、私の誕生日なんです！お祝いしてくれませんか？","furigana":"今日(きょう)／来週(らいしゅう)／もうすぐ、私(わたし)の誕生日(たんじょうび)なんです！お祝(いわ)いしてくれませんか？","romaji":"Kyou / raishuu / mou sugu, watashi no tanjoubi nan desu! Oiwai shite kuremasen ka?","translation_th":"วันนี้ / อาทิตย์หน้า / อีกไม่นานก็จะถึงวันเกิดฉันแล้วค่ะ! ช่วยอวยพรวันเกิดให้หน่อยได้ไหมคะ?","translation_en":"It's my birthday today / next week / soon! Could you wish me a happy birthday?","usage_note_th":"เลือกเพียงคำบอกเวลาเดียว: วันนี้ / สัปดาห์หน้า / เร็ว ๆ นี้"},{"id":"flirt-001","category_key":"flirt","category_th":"เล่นมุก","category_en":"Flirty Lines","category_ja":"キュンセリフ","japanese":"来世でも推したい！","furigana":"来世(らいせ)でも推(お)したい！","romaji":"Raise demo oshitai!","translation_th":"อยากเกิดชาติหน้ามาเป็นแฟนคลับเธออีก!","translation_en":"I want to support you even in my next life!","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"flirt-002","category_key":"flirt","category_th":"เล่นมุก","category_en":"Flirty Lines","category_ja":"キュンセリフ","japanese":"ねえ、かわいすぎるんだけど、どうしてくれるの？","furigana":"ねえ、かわいすぎるんだけど、どうしてくれるの？","romaji":"Nee, kawaisugirun dakedo, doushite kureru no?","translation_th":"นี่ น่ารักเกินไปแล้ว จะรับผิดชอบยังไงเนี่ย?","translation_en":"Hey, you're way too cute. What are you going to do about it?","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"flirt-003","category_key":"flirt","category_th":"เล่นมุก","category_en":"Flirty Lines","category_ja":"キュンセリフ","japanese":"最近、なくし物をして困ってるんです。…私の心、返してくれませんか？","furigana":"最近(さいきん)、なくし物(もの)をして困(こま)ってるんです。…私(わたし)の心(こころ)、返(かえ)してくれませんか？","romaji":"Saikin, nakushimono o shite komatterun desu. ...Watashi no kokoro, kaeshite kuremasen ka?","translation_th":"ช่วงนี้มีปัญหาค่ะ ของหาย… ช่วยคืนหัวใจฉันมาได้ไหมคะ?","translation_en":"I've been having a problem lately. I lost something... Could you give me my heart back?","usage_note_th":"สำนวนกันเองหรือภาษาหวีด ใช้เมื่อเข้ากับบรรยากาศการสนทนา"},{"id":"fan_activity-001","category_key":"fan_activity","category_th":"อื่นๆ","category_en":"Others","category_ja":"その他","japanese":"ファンアート描いてきました！","furigana":"ファンアート描(か)いてきました！","romaji":"Fan aato kaite kimashita!","translation_th":"วาดแฟนอาร์ตมาให้ค่ะ!","translation_en":"I drew some fan art for you!","usage_note_th":""},{"id":"fan_activity-002","category_key":"fan_activity","category_th":"อื่นๆ","category_en":"Others","category_ja":"その他","japanese":"〇〇のライブ、見に行きますね！","furigana":"〇〇のライブ、見(み)に行(い)きますね！","romaji":"〇〇 no raibu, mi ni ikimasu ne!","translation_th":"จะไปดูไลฟ์ที่〇〇นะคะ!","translation_en":"I'm going to see the concert in 〇〇!","usage_note_th":"แทน 〇〇 ด้วยชื่อเมมเบอร์ เพลง สถานที่ หรือช่วงที่ต้องการพูดถึงตามบริบท"},{"id":"fan_activity-003","category_key":"fan_activity","category_th":"อื่นๆ","category_en":"Others","category_ja":"その他","japanese":"〇〇のライブに当選しました！","furigana":"〇〇のライブに当選(とうせん)しました！","romaji":"〇〇 no raibu ni tousen shimashita!","translation_th":"สุ่มได้ตั๋วคอนเสิร์ตที่〇〇แล้วค่ะ!","translation_en":"I won a ticket to the concert in 〇〇!","usage_note_th":"แทน 〇〇 ด้วยชื่อเมมเบอร์ เพลง สถานที่ หรือช่วงที่ต้องการพูดถึงตามบริบท"},{"id":"fan_activity-004","category_key":"fan_activity","category_th":"อื่นๆ","category_en":"Others","category_ja":"その他","japanese":"ライブ配信見ました！めっちゃ楽しかったです！","furigana":"ライブ配信(はいしん)見(み)ました！めっちゃ楽(たの)しかったです！","romaji":"Raibu haishin mimashita! Meccha tanoshikatta desu!","translation_th":"ดูถ่ายทอดสดแล้วค่ะ สนุกมาก ๆ เลย!","translation_en":"I watched the livestream! It was so much fun!","usage_note_th":""}];
+let nihongoDataChanged=false,nihongoCategory="all",nihongoLoadStarted=false,nihongoRandomId=null,nihongoUtterance=null;
+const NIHONGO_PREF_KEY="sakura_nihongo_reading_v1";
+let nihongoPrefs={furigana:true,romaji:true,translation:true};
+try{const saved=JSON.parse(localStorage.getItem(NIHONGO_PREF_KEY)||"null");if(saved)for(const key of Object.keys(nihongoPrefs))if(typeof saved[key]==="boolean")nihongoPrefs[key]=saved[key]}catch(e){}
+const TOOL_ICONS={
+ cost:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1M15 11h1M8 15h1M15 15h1M8 19h1M15 19h1"/>',
+ language:'<path d="m4 5 7 0M7.5 3v2M4 8c1.3 3.5 3.7 6 7 8M11 5c-1 5-3.5 8.5-8 11M13 20l4-10 4 10M14.5 17h5"/>',
+ report:'<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H10l-5 3v-5.5A7.5 7.5 0 0 1 4 12v-1.5A7.5 7.5 0 0 1 11.5 3H15"/><path d="m14 12 1-4 5-5 2 2-5 5-3 2z"/>',
+ dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="7.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="12" cy="12" r=".8" fill="currentColor"/><circle cx="7.5" cy="16.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="16.5" r=".8" fill="currentColor"/>',
+ volume:'<path d="M11 5 6 9H3v6h3l5 4V5zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+ slow:'<path d="M4 12h3l5-4v8l-5-4M15 10h6M15 14h4"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
+};
+function toolIcon(name){const span=node("span","tool-svg");span.setAttribute("aria-hidden","true");span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+TOOL_ICONS[name]+'</svg>';return span}
+function openTool(page){
+ if(page==="cost")renderCost();
+ if(page==="report")renderReport();
+ showPage(page);
+}
+function renderTools(){
+ const root=$("tools-content");root.replaceChildren();
+ const entries=[["cost",L("cost"),L("toolsCostDesc"),"cost"],["nihongo",L("nihongoTitle"),L("toolsNihongoDesc"),"language"],["report",L("report"),L("toolsReportDesc"),"report"]];
+ entries.forEach(([page,title,desc,icon])=>{
+  const b=btn("",()=>openTool(page),"tool-menu-item"),mark=node("span","tool-menu-icon"),copy=node("span","tool-menu-copy"),next=node("span","tool-menu-next");
+  mark.append(toolIcon(icon));copy.append(node("strong",null,title),node("span",null,desc));next.setAttribute("aria-hidden","true");b.append(mark,copy,next);root.append(b)
+ })
+}
+// Quote-aware CSV reader supports BOM, CRLF and multiline cells.
+function parseNihongoCSV(text){
+ const list=[];let row=[],value="",quoted=false;
+ text=text.replace(/^\uFEFF/,"");
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){if(quoted&&text[i+1]==='"'){value+='"';i++}else if(quoted||value==="")quoted=!quoted;else value+=c}
+  else if(c===","&&!quoted){row.push(value);value=""}
+  else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(value);if(row.some(v=>v!==""))list.push(row);row=[];value=""}
+  else value+=c
+ }
+ if(quoted)throw Error("Unclosed CSV quote");
+ if(row.length||value!==""){row.push(value);list.push(row)}
+ const keys=list.shift()||[],required=["id","category_key","category_th","category_en","category_ja","japanese","furigana","romaji","translation_th","translation_en"];
+ if(required.some(key=>!keys.includes(key)))throw Error("Missing CSV columns");
+ const ids=new Set();
+ return list.map(cells=>{if(cells.length!==keys.length)throw Error("Invalid CSV row");const full=Object.fromEntries(keys.map((k,i)=>[k,cells[i]]));if(required.some(k=>!full[k]?.trim())||ids.has(full.id))throw Error("Invalid phrase or duplicate ID");ids.add(full.id);return Object.fromEntries([...required,"usage_note_th"].map(k=>[k,full[k]||""]))})
+}
+function loadNihongo(){
+ if(nihongoLoadStarted||location.protocol==="file:")return;
+ nihongoLoadStarted=true;
+ fetch("./buddies-no-nihongo.csv",{cache:"no-cache"}).then(res=>{if(!res.ok)throw Error("CSV unavailable");return res.text()}).then(text=>{
+  const rows=parseNihongoCSV(text);if(!rows.length)return;
+  nihongoRows=rows;if(nihongoCategory!=="all"&&!rows.some(r=>r.category_key===nihongoCategory))nihongoCategory="all";
+  if(activePage==="nihongo"){if($("nihongo-dialog").open)nihongoDataChanged=true;else renderNihongo()}
+ }).catch(()=>{ /* embedded snapshot remains available */ })
+}
+function nihongoLabel(item){return item["category_"+lang]||item.category_en}
+function filteredNihongo(){return nihongoCategory==="all"?nihongoRows:nihongoRows.filter(x=>x.category_key===nihongoCategory)}
+function addRuby(container,annotated){
+ const regex=/([\u3400-\u9fff々]+)\(([ぁ-ゖァ-ヺー]+)\)/g;let end=0;
+ for(const m of annotated.matchAll(regex)){
+  container.append(document.createTextNode(annotated.slice(end,m.index)));
+  const ruby=node("ruby");ruby.append(document.createTextNode(m[1]),node("rt",null,m[2]));container.append(ruby);end=m.index+m[0].length
+ }
+ container.append(document.createTextNode(annotated.slice(end)))
+}
+function nihongoNotice(message){if($("nihongo-dialog").open)$("nihongo-dialog-status").textContent=message;else showToast(message)}
+function stopNihongoSpeech(){if("speechSynthesis" in window)window.speechSynthesis.cancel();nihongoUtterance=null}
+function speakNihongo(text,rate){
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){nihongoNotice(L("nihongoAudioUnavailable"));return}
+ stopNihongoSpeech();
+ try{
+  const utterance=new SpeechSynthesisUtterance(text.replace(/〇+/g,"まるまる"));utterance.lang="ja-JP";utterance.rate=rate;
+  const voice=window.speechSynthesis.getVoices().find(v=>/^ja(?:-|_)/i.test(v.lang)||v.lang==="ja");if(voice)utterance.voice=voice;
+  nihongoUtterance=utterance;
+  utterance.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")nihongoNotice(L("nihongoAudioUnavailable"));if(nihongoUtterance===utterance)nihongoUtterance=null};
+  utterance.onend=()=>{if(nihongoUtterance===utterance)nihongoUtterance=null};
+  window.speechSynthesis.speak(utterance)
+ }catch(e){nihongoNotice(L("nihongoAudioUnavailable"))}
+}
+async function copyNihongo(text){
+ try{if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);nihongoNotice(L("nihongoCopied"));return}catch(e){}}
+  const ta=node("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";const host=$("nihongo-dialog").open?$("nihongo-dialog"):document.body;host.append(ta);ta.select();const ok=document.execCommand("copy");ta.remove();if(!ok)throw Error("copy failed");nihongoNotice(L("nihongoCopied"))
+ }catch(e){nihongoNotice(L("nihongoCopyFailed"))}
+}
+function nihongoAction(label,icon,action){const b=btn("",action,"small-btn");b.append(toolIcon(icon),node("span",null,label));return b}
+function nihongoCard(item,random=false){
+ const card=node("article","nihongo-card"+(random?" nihongo-random-card":""));
+ const ja=node("p","nihongo-japanese");ja.lang="ja";if(nihongoPrefs.furigana)addRuby(ja,item.furigana);else ja.textContent=item.japanese;
+ card.append(node("span","nihongo-category",nihongoLabel(item)),ja);
+ if(nihongoPrefs.romaji)card.append(node("p","nihongo-romaji",item.romaji));
+ if(nihongoPrefs.translation){const tr=node("p","nihongo-translation",lang==="th"?item.translation_th:item.translation_en);tr.lang=lang==="th"?"th":"en";card.append(tr)}
+ if(lang==="th"&&item.usage_note_th)card.append(node("p","nihongo-note",item.usage_note_th));
+ const actions=node("div","nihongo-card-actions");
+ actions.append(nihongoAction(L("nihongoListen"),"volume",()=>speakNihongo(item.japanese,1)),nihongoAction(L("nihongoSlow"),"slow",()=>speakNihongo(item.japanese,.75)),nihongoAction(L("nihongoCopy"),"copy",()=>copyNihongo(item.japanese)));card.append(actions);return card
+}
+function randomNihongo(){
+ const all=filteredNihongo();if(!all.length)return;
+ stopNihongoSpeech();$("nihongo-dialog-status").textContent="";
+ const choices=all.length>1?all.filter(r=>r.id!==nihongoRandomId):all;
+ const item=(choices.length?choices:all)[Math.floor(Math.random()*(choices.length||all.length))];nihongoRandomId=item.id;
+ $("nihongo-random-content").replaceChildren(nihongoCard(item,true));
+ $("nihongo-dialog-title").textContent=L("nihongoRandom");
+ $("nihongo-dialog-close").setAttribute("aria-label",L("nihongoClose"));
+ const reroll=$("nihongo-reroll");reroll.replaceChildren(toolIcon("dice"),node("span",null,L("nihongoAgain")));reroll.onclick=randomNihongo;
+ const dialog=$("nihongo-dialog");
+ if(!dialog.open)dialog.showModal()
+}
+function closeNihongoRandom(){const dialog=$("nihongo-dialog");if(dialog.open)dialog.close()}
+function renderNihongo(){
+ const root=$("nihongo-content");root.replaceChildren();
+ const options=[{value:"all",label:L("nihongoAll")}],seen=new Set();
+ nihongoRows.forEach(x=>{if(!seen.has(x.category_key)){seen.add(x.category_key);options.push({value:x.category_key,label:nihongoLabel(x)})}});
+ const toolbar=node("div","nihongo-toolbar"),dropdown=select(options,nihongoCategory,v=>{nihongoCategory=v;nihongoRandomId=null;stopNihongoSpeech();renderNihongo()});
+ const dice=btn("",randomNihongo,"secondary-btn nihongo-dice");dice.append(toolIcon("dice"));dice.setAttribute("aria-label",L("nihongoRandom"));dice.title=L("nihongoRandom");
+ toolbar.append(field(L("nihongoCategory"),dropdown),dice);root.append(toolbar);
+ const prefs=node("div","nihongo-options");
+ const labels={furigana:L("nihongoFurigana"),romaji:L("nihongoRomaji"),translation:lang==="ja"?L("nihongoTranslationEnglish"):L("nihongoTranslation")};
+ for(const key of Object.keys(labels))prefs.append(check(labels[key],nihongoPrefs[key],checked=>{nihongoPrefs[key]=checked;try{localStorage.setItem(NIHONGO_PREF_KEY,JSON.stringify(nihongoPrefs))}catch(e){}renderNihongo()}));
+ root.append(prefs);
+ const rows=filteredNihongo();dice.disabled=!rows.length;
+ const count=node("span","help nihongo-count",trText("ui.nihongoCount",{n:rows.length}));count.setAttribute("role","status");root.append(count);
+ const grid=node("div","nihongo-grid");for(const item of rows)grid.append(nihongoCard(item));root.append(grid);
+ loadNihongo()
+}
+
+$("nihongo-dialog-close").onclick=closeNihongoRandom;
+$("nihongo-dialog").addEventListener("close",()=>{stopNihongoSpeech();if(nihongoDataChanged){nihongoDataChanged=false;if(activePage==="nihongo")renderNihongo()}});
 if(!loadFromLocal())newSingle()
 updateLangButtons();updateStaticUI();render();
 
