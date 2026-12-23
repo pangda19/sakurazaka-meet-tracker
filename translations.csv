@@ -106,7 +106,7 @@ base.confirmClear,ทั่วไป,ล้างข้อมูลเมมเ�
 base.addMember,ทั่วไป,＋ เพิ่มเมมเบอร์,＋ Add Member,＋ メンバーを追加,
 base.viewTable,ตารางมีต,ดูตารางมีต,♥ View Schedule,ミーグリ表を見る,
 base.backBtn,ทั่วไป,← กลับไปแก้ไข,← Back to Edit,← 編集に戻る,
-base.saveImgBtn,ตารางมีต,⬇ บันทึกเป็นภาพ,⬇ Save as Image,⬇ 画像として保存,
+base.saveImgBtn,ตารางมีต,บันทึกเป็นภาพ,Save as Image,画像として保存,
 base.copyBtn,ตารางมีต,คัดลอกตาราง,Copy Table,表をコピー,
 base.tblTitlePrefix,ตารางมีต,ตารางมีตทั้งหมดของ,Meet & Greet Schedule —,ミーグリ予定表 —,
 base.colDay,ตารางมีต,จำนวนวันที่เข้าร่วม,Days Attended,参加日数,
@@ -180,3 +180,4 @@ ui.addNextDialogue,เขียน Report,เพิ่มบทสนทนา�
 ui.expandPreview,เขียน Report,แสดงตัวอย่าง,Show preview,プレビューを表示,
 ui.collapsePreview,เขียน Report,ย่อตัวอย่าง,Hide preview,プレビューを閉じる,
 ui.previewEditHint,เขียน Report,แตะข้อความในตัวอย่างเพื่อแก้ไข,Select a message in the preview to edit it,プレビューのメッセージを選んで編集,
+ui.changeLanguage,ทั่วไป,เปลี่ยนภาษา,Change language,言語を変更,
