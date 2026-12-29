@@ -970,6 +970,24 @@ select[aria-invalid="true"],.cost-layout input[aria-invalid="true"]{border-color
  #schedule-controls .stats-strip .metric span{font-size:13px;line-height:1.35}
  #schedule-controls .stats-strip .metric strong{font-size:20px;line-height:1.25}
 }
+
+/* Meet Report: compact photo bubbles and first-visit guide */
+.report-preview .report-bubble.report-image-bubble{padding:0;border:2px solid transparent;background:transparent;max-width:38%;border-radius:15px;overflow:hidden;display:block;line-height:0}
+.report-preview .report-image-bubble.selected{border-color:#d4537e}
+.report-image-bubble img{display:block;width:100%;height:auto;border-radius:12px}
+.report-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.report-buttons button{padding-inline:6px;overflow-wrap:anywhere}
+.report-guide-launch{align-self:start;justify-self:start}
+.report-guide-highlight{outline:3px solid #d4537e!important;outline-offset:3px;border-radius:8px;scroll-margin:90px}
+.report-guide{position:fixed;z-index:1050;width:min(320px,calc(100vw - 24px));background:var(--bg2,#fff);color:var(--text,#513640);border:1px solid #d7a0b6;border-radius:14px;padding:14px;box-shadow:0 8px 28px #3b203347;display:grid;gap:10px;box-sizing:border-box}
+.report-guide[hidden]{display:none}
+.report-guide-head,.report-guide-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.report-guide-head strong{font-size:15px;color:inherit}
+.report-guide p{font-size:14px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.report-guide-close{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
+.report-guide-actions .small-btn{min-height:36px}
+.report-guide-actions .report-guide-next{background:#a93663;color:#fff;border-color:#a93663}
+@media(max-width:380px){.report-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -2345,7 +2363,7 @@ function updateStaticUI(){
 function setLang(l){lang=l;data.forEach(s=>{if(data.length===1)s.name=t("appSubtitle");allDays(s).forEach(d=>d.dateLabel=displayDate(d.date))});updateLangButtons();updateStaticUI();render();
   if(activePage==="table")renderSchedule();if(activePage==="cost")renderCost();if(activePage==="report")renderReport();if(activePage==="tools")renderTools();if(activePage==="nihongo")renderNihongo();
 }
-function showPage(page){if(activePage==="nihongo"&&page!=="nihongo"){closeNihongoRandom();stopNihongoSpeech()}activePage=page;document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));window.scrollTo(0,0);if(page==="entry")render();if(page==="tools")renderTools();if(page==="nihongo")renderNihongo()}
+function showPage(page){if(page!=="report")closeReportGuide();if(activePage==="nihongo"&&page!=="nihongo"){closeNihongoRandom();stopNihongoSpeech()}activePage=page;document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));window.scrollTo(0,0);if(page==="entry")render();if(page==="tools")renderTools();if(page==="nihongo")renderNihongo();if(page==="report")startReportGuide()}
 function clearSingle(s){if(!confirm(L("deleteConfirm")+" ("+t("confirmClear")+")"))return;allDays(s).forEach(d=>d.boos.forEach(b=>b.members=[]));Object.keys(openBoos).forEach(k=>{if(k.startsWith(s.id+"-"))delete openBoos[k]});render()}
 // Preserve the relevant item at its prior viewport position while rebuilding the entry page.
 function entryViewport(anchor=null,targetId=null,revealNew=false){
@@ -2666,6 +2684,21 @@ function renderCost(){
  }
  updateResults();layout.append(settings,result);root.append(layout)
 }
+const REPORT_MEMBER_PHOTOS=Object.freeze({"Ishimori Rika":"./3_1.IshimoriRika.webp"});
+const REPORT_COPY={
+ th:{image:"รูปภาพ",replace:"เปลี่ยนรูป",imageAlt:"รูปในรีพอร์ต",guide:"วิธีใช้งาน",skip:"ข้าม",back:"ย้อนกลับ",next:"ถัดไป",done:"เสร็จแล้ว",steps:[["เลือกตารางมีต","เลือกตารางมีตที่ต้องการสร้างรีพอร์ต หรือเลือกเมมเบอร์เอง"],["เพิ่มบับเบิล","เลือกบับเบิลของเมมเบอร์ ของเรา คำบรรยาย หรือรูปภาพ"],["เขียนบทสนทนา","พิมพ์ข้อความหรือเพิ่มรูปภาพ แล้วกดเพิ่มบับเบิลถัดไป"],["บันทึกเป็นภาพ","กดสร้างภาพ PNG แล้วบันทึกรีพอร์ต"]]},
+ en:{image:"Photo",replace:"Replace photo",imageAlt:"Report photo",guide:"How to use",skip:"Skip",back:"Back",next:"Next",done:"Done",steps:[["Choose a meet session","Choose a meet session or select a member manually."],["Add a bubble","Choose a member, your own message, narration, or photo."],["Write the dialogue","Enter your text or add a photo, then add the next bubble."],["Save as an image","Generate a PNG and save your report."]]},
+ ja:{image:"画像",replace:"画像を変更",imageAlt:"レポの画像",guide:"使い方",skip:"スキップ",back:"戻る",next:"次へ",done:"完了",steps:[["ミーグリを選ぶ","レポにする当選枠を選ぶか、メンバーを手動で選択します。"],["吹き出しを追加","メンバー、自分、補足、画像から選びます。"],["会話を書く","テキストを入力するか画像を追加し、次の吹き出しを追加します。"],["画像として保存","PNGを作成してレポを保存します。"]]}
+};
+const reportCopy=()=>REPORT_COPY[lang]||REPORT_COPY.en;
+function setReportMember(r,name){
+ if(r.member===name)return;
+ r.member=name;r.photo=REPORT_MEMBER_PHOTOS[name]||"";resetCustomMemberName(r);
+}
+function reportPhotoSize(w,h,maxW=185,maxH=150){
+ const scale=Math.min(1,maxW/Math.max(1,w),maxH/Math.max(1,h));
+ return {width:Math.max(1,Math.round(w*scale)),height:Math.max(1,Math.round(h*scale))};
+}
 function newReport(s){
  reportSession={id:uid(),member:"",bookingId:"",event:"regular",date:"",slot:1,tickets:"",showTickets:false,author:"",customMemberEnabled:false,customMemberName:"",photo:"",bubbles:[]};
  reportSingleId=s.id;activeBubbleId=null;return reportSession
@@ -2680,11 +2713,14 @@ function renderReportPreview(r){
  const root=$("report-preview");if(!root)return;
  root.replaceChildren();const c=getMemberColor(r.member),head=node("div","report-head"),avatar=node("div","report-avatar",r.photo?undefined:initials(r.member));
  avatar.style.backgroundColor=c.bg;avatar.style.color=c.text;
- if(r.photo){const img=node("img");img.src=r.photo;img.alt=r.member;avatar.append(img)}
+ if(r.photo){const img=node("img");img.src=r.photo;img.alt=r.member;if(r.photo===REPORT_MEMBER_PHOTOS[r.member]){img.style.objectPosition="50% 0%";img.style.transform="scale(1.5)";img.style.transformOrigin="50% 0%"}img.onerror=()=>{avatar.replaceChildren(document.createTextNode(initials(r.member)))};avatar.append(img)}
  head.append(avatar,node("div","report-name",reportMemberName(r)||L("selectBooking")),node("div","report-meta",reportMeta(r)));root.append(head);
  r.bubbles.forEach(b=>{
  const row=node("div","report-row "+b.side),label=speaker(r,b);if(label)row.append(node("span","report-speaker",label));
- const bubble=node("button","report-bubble"+(b.id===activeBubbleId?" selected":""),b.text||L("placeholder"));bubble.type="button";bubble.style.fontSize=b.size+"px";bubble.style.fontWeight=b.bold?"700":"400";
+ const isImage=b.side==="image";
+ const bubble=node("button","report-bubble"+(isImage?" report-image-bubble":"")+(b.id===activeBubbleId?" selected":""),isImage?undefined:b.text||L("placeholder"));bubble.type="button";
+ if(isImage){const dims=reportPhotoSize(b.width,b.height);bubble.style.width=dims.width+"px";bubble.setAttribute("aria-label",reportCopy().imageAlt);const im=node("img");im.src=b.image;im.alt=reportCopy().imageAlt;bubble.append(im)}
+ else{bubble.style.fontSize=b.size+"px";bubble.style.fontWeight=b.bold?"700":"400"}
  if(b.side==="me"){bubble.style.backgroundColor=c.bg;bubble.style.color="#513640"}
  bubble.onclick=()=>{activeBubbleId=b.id;renderReportPreview(r);renderBubbleEditor(r);focusReportEditor()};row.append(bubble);root.append(row)
  });
@@ -2693,24 +2729,46 @@ function renderReportPreview(r){
 }
 function renderBubbleEditor(r){
  const root=$("bubble-editor");if(!root)return;root.replaceChildren();
- const b=r.bubbles.find(b=>b.id===activeBubbleId);if(!b)return;
+ const b=r.bubbles.find(b=>b.id===activeBubbleId);if(!b){refreshReportGuide();return}
  const card=node("div","report-toolbar");card.append(node("strong",null,L("editBubble")));
  const change=(key,value)=>{b[key]=value;renderReportPreview(r)};
+ if(b.side==="image"){
+   const replace=node("input");replace.type="file";replace.accept="image/jpeg,image/png,image/webp";replace.onchange=()=>uploadReportBubble(replace.files[0],r,b);
+   card.append(field(reportCopy().replace,replace));
+ }else{
  card.append(segment([["me",L("me")],["member",L("member")],["note",L("note")]],b.side,v=>{change("side",v);renderBubbleEditor(r)}));
  const ta=node("textarea");ta.value=b.text;ta.placeholder=L("placeholder");ta.maxLength=1500;ta.setAttribute("aria-label",L("editBubble"));ta.oninput=()=>change("text",ta.value);card.append(ta);
  const range=node("input");range.type="range";range.min=12;range.max=40;range.step=1;range.value=b.size;range.setAttribute("aria-label",L("fontSize"));
  const sizeLabel=node("span","field-label",L("fontSize")+" ("+b.size+" px)");range.oninput=()=>{change("size",Number(range.value));sizeLabel.textContent=L("fontSize")+" ("+b.size+" px)"};card.append(sizeLabel,range,check(L("bold"),b.bold,v=>change("bold",v)));
+ }
  const actions=node("div","inline-actions"),i=r.bubbles.indexOf(b);
  const move=dir=>{const j=i+dir;if(j<0||j>=r.bubbles.length)return;[r.bubbles[i],r.bubbles[j]]=[r.bubbles[j],r.bubbles[i]];renderReportPreview(r);renderBubbleEditor(r)};
  const up=btn("↑ "+L("moveUp"),()=>move(-1),"small-btn"),down=btn("↓ "+L("moveDown"),()=>move(1),"small-btn");up.disabled=i===0;down.disabled=i===r.bubbles.length-1;
  actions.append(up,down,btn(L("duplicate"),()=>{const n={...b,id:uid()};r.bubbles.splice(i+1,0,n);activeBubbleId=n.id;renderReportPreview(r);renderBubbleEditor(r)},"small-btn"),btn(L("delete"),()=>{r.bubbles.splice(i,1);activeBubbleId=r.bubbles[Math.min(i,r.bubbles.length-1)]?.id||null;renderReportPreview(r);renderBubbleEditor(r)},"small-btn danger"));
- card.append(actions);root.append(card)
+ card.append(actions);root.append(card);refreshReportGuide()
 }
 function imageFrom(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
-async function uploadPhoto(file,r){
+async function uploadReportBubble(file,r,existing=null){
  if(!file)return;let url="";
+ try{
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>25*1024*1024)throw Error("type");
+   url=URL.createObjectURL(file);const im=await imageFrom(url);
+   if(!im.naturalWidth||!im.naturalHeight)throw Error("image");
+   const dims=reportPhotoSize(im.naturalWidth,im.naturalHeight,1000,1000);
+   const canvas=document.createElement("canvas");canvas.width=dims.width;canvas.height=dims.height;
+   canvas.getContext("2d").drawImage(im,0,0,dims.width,dims.height);
+   if(r!==reportSession||activePage!=="report"||(existing&&!r.bubbles.includes(existing)))return;
+   const b=existing||{id:uid(),side:"image",text:"",size:16,bold:false};
+   Object.assign(b,{image:canvas.toDataURL("image/webp",.88),width:dims.width,height:dims.height});
+   if(!existing)r.bubbles.push(b);
+   activeBubbleId=b.id;renderReportPreview(r);renderBubbleEditor(r);refreshReportGuide();
+   const view=$("report-preview-scroll");if(view)view.scrollTop=view.scrollHeight;
+ }catch(e){showToast(L("photoError"))}finally{if(url)URL.revokeObjectURL(url)}
+}
+async function uploadPhoto(file,r){
+ if(!file)return;let url="";const member=r.member;
  try{if(!["image/png","image/jpeg","image/webp","image/gif","image/avif"].includes(file.type)||file.size>25*1024*1024)throw Error("type");
- url=URL.createObjectURL(file);const img=await imageFrom(url);const canvas=document.createElement("canvas");canvas.width=canvas.height=400;const g=canvas.getContext("2d"),size=Math.min(img.naturalWidth,img.naturalHeight);g.fillStyle="#fff";g.fillRect(0,0,400,400);g.drawImage(img,(img.naturalWidth-size)/2,(img.naturalHeight-size)/2,size,size,0,0,400,400);r.photo=canvas.toDataURL("image/jpeg",.85);if(activePage==="report"&&r===activeReport(currentSingle()))renderReport()
+ url=URL.createObjectURL(file);const img=await imageFrom(url);const canvas=document.createElement("canvas");canvas.width=canvas.height=400;const g=canvas.getContext("2d"),size=Math.min(img.naturalWidth,img.naturalHeight);g.fillStyle="#fff";g.fillRect(0,0,400,400);g.drawImage(img,(img.naturalWidth-size)/2,(img.naturalHeight-size)/2,size,size,0,0,400,400);if(r.member!==member||r!==reportSession)return;r.photo=canvas.toDataURL("image/jpeg",.85);if(activePage==="report"&&r===activeReport(currentSingle()))renderReport()
  }catch(e){showToast(L("photoError"))}finally{if(url)URL.revokeObjectURL(url)}
 }
 function customMemberControl(r){
@@ -2742,18 +2800,16 @@ function renderReport(){
  bookings.push({value:"other",label:L("otherMember")});
  if(r.bookingId&&r.bookingId!=="other"&&!lookup.has(r.bookingId))r.bookingId="other";
  if(!r.bookingId&&r.member){const match=[...lookup.entries()].find(([id,x])=>x.m.name===r.member&&x.d.date===r.date&&x.bi+1===r.slot&&x.event===r.event);r.bookingId=match?match[0]:"other"}
- settings.append(field(L("booking"),select(bookings,r.bookingId||"",id=>{
-   const previousMember=r.member;
+ const bookingField=field(L("booking"),select(bookings,r.bookingId||"",id=>{
    r.bookingId=id;
-   if(id==="other"){r.member=MEMBERS.includes(lastMember)?lastMember:MEMBERS[0];r.photo="";r.tickets="";r.showTickets=false;r.event="regular";r.slot=1;r.date=s.days[0]?.date||""}
-   else if(id&&lookup.has(id)){const x=lookup.get(id);if(r.member!==x.m.name)r.photo="";r.member=x.m.name;r.date=x.d.date;r.slot=x.bi+1;r.event=x.event;r.tickets=confirmed(x.m)||"";r.showTickets=r.tickets!==""}
-   else{r.member="";r.photo="";r.tickets="";r.showTickets=false}
-   if(r.member!==previousMember)resetCustomMemberName(r);
+   if(id==="other"){setReportMember(r,MEMBERS.includes(lastMember)?lastMember:MEMBERS[0]);r.tickets="";r.showTickets=false;r.event="regular";r.slot=1;r.date=s.days[0]?.date||""}
+   else if(id&&lookup.has(id)){const x=lookup.get(id);setReportMember(r,x.m.name);r.date=x.d.date;r.slot=x.bi+1;r.event=x.event;r.tickets=confirmed(x.m)||"";r.showTickets=r.tickets!==""}
+   else{setReportMember(r,"");r.tickets="";r.showTickets=false}
    renderReport()
- })));
+ }));bookingField.id="report-guide-booking";settings.append(bookingField);
  if(r.bookingId==="other"){
   const memberOpts=MEMBERS.includes(r.member)?MEMBERS:[r.member,...MEMBERS].filter(Boolean);
-  settings.append(field(L("member"),select(memberOpts,r.member,v=>{if(r.member!==v)resetCustomMemberName(r);r.member=v;r.photo="";renderReport()})));
+  settings.append(field(L("member"),select(memberOpts,r.member,v=>{setReportMember(r,v);renderReport()})));
  }
  if(r.member)settings.append(customMemberControl(r));
  if(r.bookingId==="other"){
@@ -2766,15 +2822,18 @@ function renderReport(){
  if(r.showTickets)settings.append(field(L("tickets"),numberField(r.tickets,v=>edit("tickets",v??""),{min:1,max:99999})));
  const file=node("input");file.type="file";file.accept="image/*";file.onchange=()=>uploadPhoto(file.files[0],r);settings.append(field(L("photo"),file),node("p","help",L("photoHint")));
  if(r.photo)settings.append(btn(L("removePhoto"),()=>{r.photo="";renderReport()},"small-btn"));
- const addRow=node("div","report-buttons");[["member",L("member")],["me",L("me")],["note",L("note")]].forEach(([side,label])=>addRow.append(btn("＋ "+label,()=>{const b={id:uid(),side,text:"",size:16,bold:false};r.bubbles.push(b);activeBubbleId=b.id;renderReportPreview(r);renderBubbleEditor(r);const view=$("report-preview-scroll");if(view)view.scrollTop=view.scrollHeight;focusReportEditor()},"secondary-btn"+(side==="member"?" report-add-member":""))));
+ const addRow=node("div","report-buttons");addRow.id="report-guide-add";[["member",L("member")],["me",L("me")],["note",L("note")]].forEach(([side,label])=>addRow.append(btn("＋ "+label,()=>{const b={id:uid(),side,text:"",size:16,bold:false};r.bubbles.push(b);activeBubbleId=b.id;renderReportPreview(r);renderBubbleEditor(r);refreshReportGuide();const view=$("report-preview-scroll");if(view)view.scrollTop=view.scrollHeight;focusReportEditor()},"secondary-btn"+(side==="member"?" report-add-member":""))));
+ const imageFile=node("input");imageFile.type="file";imageFile.accept="image/jpeg,image/png,image/webp";imageFile.hidden=true;
+ imageFile.onchange=()=>{const file=imageFile.files[0];imageFile.value="";uploadReportBubble(file,r)};
+ addRow.append(btn("＋ "+reportCopy().image,()=>imageFile.click(),"secondary-btn"));
  const editor=node("div");editor.id="bubble-editor";composer.append(node("h2","panel-heading",L("writeDialogue")),editor,node("p","help report-next-label",L("addNextDialogue")),addRow);
- const reportActions=node("div","report-actions");reportActions.append(btn(L("generate"),()=>{if(!r.member){showToast(L("selectBooking"));return}generateReportImage(r)},"btn-view-table"),btn(L("newReport"),()=>{if((r.member||r.bubbles.length||r.photo||r.author)&&!confirm(L("resetReport")))return;newReport(s);reportPreviewCollapsed=false;renderReport()},"secondary-btn"));composer.append(reportActions);
+ const reportActions=node("div","report-actions");reportActions.id="report-guide-save";reportActions.append(btn(L("generate"),()=>{if(!r.member){showToast(L("selectBooking"));return}generateReportImage(r)},"btn-view-table"),btn(L("newReport"),()=>{if((r.member||r.bubbles.length||r.photo||r.author)&&!confirm(L("resetReport")))return;newReport(s);reportPreviewCollapsed=false;renderReport()},"secondary-btn"));composer.append(reportActions,imageFile,btn(reportCopy().guide,()=>startReportGuide(true),"small-btn report-guide-launch"));
  const previewHeading=node("div","report-preview-heading"),heading=node("h2","panel-heading",L("preview"));
  const scroll=node("div","report-preview-scroll"),canvas=node("div","report-preview");scroll.id="report-preview-scroll";canvas.id="report-preview";scroll.append(canvas);
  const toggle=btn("",()=>{reportPreviewCollapsed=!reportPreviewCollapsed;syncPreview()},"small-btn report-preview-toggle");toggle.setAttribute("aria-controls",scroll.id);
  const syncPreview=()=>{preview.classList.toggle("report-preview-collapsed",reportPreviewCollapsed);toggle.textContent=L(reportPreviewCollapsed?"expandPreview":"collapsePreview");toggle.setAttribute("aria-expanded",String(!reportPreviewCollapsed))};
  syncPreview();previewHeading.append(heading,toggle);preview.append(previewHeading,node("p","help report-preview-hint",L("previewEditHint")),scroll);
- layout.append(settings,preview,composer);root.append(layout);renderReportPreview(r);renderBubbleEditor(r)
+ layout.append(settings,preview,composer);root.append(layout);renderReportPreview(r);renderBubbleEditor(r);refreshReportGuide()
 }
 // Offline PNG rendering. Canvas is drawn directly so mobile browsers receive a real image.
 const FONT='"Noto Sans", "Noto Sans Thai", "Noto Sans JP", "Noto Sans CJK JP", Arial, sans-serif';
@@ -2872,7 +2931,8 @@ function layoutReport(r,g){
  const sep=metaY+(meta?meta.height:0)+S.headBottom;
  let y=sep+1+S.gap;
  const records=[];
- for(const b of r.bubbles.filter(b=>String(b.text).trim()!=="")){
+ for(const b of r.bubbles.filter(b=>b.side==="image"?!!b.image:String(b.text).trim()!=="")){
+   if(b.side==="image"){const {width,height}=reportPhotoSize(b.width,b.height,inner*.38,150);records.push({b,speakerBlock:null,text:null,width,height,y,top:y});y+=height+S.gap;continue}
    const label=speaker(r,b),speakerBlock=label?reportTextBlock(g,label,inner*.95,S.speakerSize,false,1.5):null;
    const text=reportTextBlock(g,b.text,inner*S.bubbleMax-2*S.bubbleX,b.size,b.bold);
    const width=Math.min(inner*S.bubbleMax,Math.max(2*S.bubbleX,text.width+2*S.bubbleX));
@@ -2891,14 +2951,16 @@ async function generateReportImage(r){
  const out=makeCanvas(W,H),g=out.g;rect(g,0,0,W,H,"#fff3f7");
  const cx=W/2,cy=pad+S.avatar/2,rad=S.avatar/2;
  g.save();g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.clip();rect(g,cx-rad,pad,S.avatar,S.avatar,c.bg);
- if(r.photo){const im=await imageFrom(r.photo);g.drawImage(im,cx-rad,pad,S.avatar,S.avatar)}
- else{const initialsBlock=reportTextBlock(measure,initials(r.member),S.avatar-8,25,true);drawReportBlock(g,initialsBlock,cx,cy-initialsBlock.height/2,c.text,"center")}
+ let avatarDrawn=false;
+ if(r.photo){try{const im=await imageFrom(r.photo);const isDefault=r.photo===REPORT_MEMBER_PHOTOS[r.member],size=Math.min(im.naturalWidth,im.naturalHeight)/(isDefault?1.5:1);g.drawImage(im,(im.naturalWidth-size)/2,isDefault?0:(im.naturalHeight-size)/2,size,size,cx-rad,pad,S.avatar,S.avatar);avatarDrawn=true}catch(e){}}
+ if(!avatarDrawn){const initialsBlock=reportTextBlock(measure,initials(r.member),S.avatar-8,25,true);drawReportBlock(g,initialsBlock,cx,cy-initialsBlock.height/2,c.text,"center")}
  g.restore();g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.stroke();
  drawReportBlock(g,headerName,cx,nameY,textCol,"center");
  if(meta)drawReportBlock(g,meta,cx,metaY,"#795c68","center");
  rect(g,pad,sep,W-pad*2,1,"#e7c8d4");
  for(const {b,speakerBlock,text,width,height,y,top} of records){
    const left=b.side==="me"?W-pad-width:b.side==="note"?(W-width)/2:pad;
+   if(b.side==="image"){const im=await imageFrom(b.image);g.save();g.beginPath();if(typeof g.roundRect==="function")g.roundRect(left,top,width,height,Math.min(S.bubbleRadius,width/2,height/2));else g.rect(left,top,width,height);g.clip();g.drawImage(im,left,top,width,height);g.restore();continue}
    if(speakerBlock)drawReportBlock(g,speakerBlock,b.side==="me"?W-pad:pad,y,"#8b6475",b.side==="me"?"right":"left");
    if(b.side!=="note")rect(g,left,top,width,height,b.side==="me"?c.bg:"#fff",S.bubbleRadius);
    drawReportBlock(g,text,b.side==="note"?W/2:left+S.bubbleX,top+S.bubbleY,b.side==="note"?"#795c68":textCol,b.side==="note"?"center":"left");
@@ -2999,6 +3061,54 @@ const TOOL_ICONS={
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'
 };
 function toolIcon(name){const span=node("span","tool-svg");span.setAttribute("aria-hidden","true");span.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+TOOL_ICONS[name]+'</svg>';return span}
+const REPORT_GUIDE_KEY="sakura_meet_report_guide_v1";
+let reportGuideStep=-1,reportGuideSeen=false,reportGuideTarget=null,reportGuideCard=null,reportGuideRAF=0;
+function closeReportGuide(){
+ reportGuideStep=-1;
+ if(reportGuideTarget)reportGuideTarget.classList.remove("report-guide-highlight");
+ reportGuideTarget=null;
+ if(reportGuideCard)reportGuideCard.remove();reportGuideCard=null;
+}
+function getReportGuideTarget(){
+ if(reportGuideStep===2)return $("bubble-editor")?.firstElementChild?$("bubble-editor"):$("report-guide-add");
+ return $([ "report-guide-booking","report-guide-add","bubble-editor","report-guide-save"][reportGuideStep]);
+}
+function positionReportGuide(){
+ if(reportGuideStep<0||!reportGuideCard||!reportGuideTarget?.isConnected)return;
+ const rect=reportGuideTarget.getBoundingClientRect(),card=reportGuideCard,w=card.offsetWidth,h=card.offsetHeight;
+ const vw=window.innerWidth,vh=window.visualViewport?.height||window.innerHeight;
+ const left=Math.max(12,Math.min(vw-w-12,rect.left+(rect.width-w)/2));
+ let top=rect.bottom+12;if(top+h>vh-12)top=rect.top-h-12;
+ if(top<12||top+h>vh-12)top=Math.max(12,Math.min(vh-h-12,rect.bottom+12));
+ card.style.left=left+"px";card.style.top=top+"px";
+}
+function refreshReportGuide(scroll=false){
+ if(reportGuideStep<0||activePage!=="report")return;
+ const target=getReportGuideTarget();if(!target)return;
+ if(reportGuideTarget!==target){reportGuideTarget?.classList.remove("report-guide-highlight");reportGuideTarget=target;target.classList.add("report-guide-highlight")}
+ if(!reportGuideCard){reportGuideCard=node("aside","report-guide");reportGuideCard.setAttribute("role","region");document.body.append(reportGuideCard)}
+ const copy=reportCopy(),content=copy.steps[reportGuideStep],card=reportGuideCard;
+ card.setAttribute("aria-label",content[0]);card.replaceChildren();
+ const head=node("div","report-guide-head");const close=btn("×",closeReportGuide,"report-guide-close");close.setAttribute("aria-label",copy.skip);
+ head.append(node("strong",null,content[0]),close);
+ const actions=node("div","report-guide-actions");
+ const previous=btn(reportGuideStep===0?copy.skip:copy.back,()=>{if(reportGuideStep===0)closeReportGuide();else{reportGuideStep--;refreshReportGuide(true)}},"small-btn");
+ const next=btn(reportGuideStep===3?copy.done:copy.next,()=>{if(reportGuideStep===3)closeReportGuide();else{reportGuideStep++;refreshReportGuide(true)}},"small-btn report-guide-next");
+ actions.append(previous,node("span","help",(reportGuideStep+1)+"/4"),next);
+ card.append(head,node("p",null,content[1]),actions);
+ if(scroll)target.scrollIntoView({block:"center",behavior:"instant"});positionReportGuide();
+}
+function startReportGuide(force=false){
+ if(activePage!=="report"||!$("report-guide-booking"))return;
+ let seen=reportGuideSeen;try{seen=seen||localStorage.getItem(REPORT_GUIDE_KEY)==="1"}catch(e){}
+ if(!force&&seen)return;
+ reportGuideSeen=true;try{localStorage.setItem(REPORT_GUIDE_KEY,"1")}catch(e){}
+ reportGuideStep=0;refreshReportGuide(true);
+}
+function queueReportGuidePosition(){if(reportGuideStep<0||reportGuideRAF)return;reportGuideRAF=requestAnimationFrame(()=>{reportGuideRAF=0;positionReportGuide()})}
+window.addEventListener("resize",queueReportGuidePosition);
+window.addEventListener("scroll",queueReportGuidePosition,true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&reportGuideStep>=0){closeReportGuide()}});
 function openTool(page){
  if(page==="cost")renderCost();
  if(page==="report")renderReport();
