@@ -988,15 +988,29 @@ select[aria-invalid="true"],.cost-layout input[aria-invalid="true"]{border-color
 .report-guide-actions .small-btn{min-height:36px}
 .report-guide-actions .report-guide-next{background:#a93663;color:#fff;border-color:#a93663}
 @media(max-width:380px){.report-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Theme-aware header logo and neutral, centered report image bubbles. */
+.site-wordmark{--site-logo-outline:#141B34;--site-logo-caption:#333333;display:inline-flex;align-items:flex-start;justify-content:center;flex-direction:row;flex:0 1 auto;min-width:0;text-decoration:none;cursor:pointer;line-height:0}
+.site-wordmark:focus-visible{outline:2px solid var(--pink);outline-offset:5px;border-radius:4px}
+.site-logo{display:block;width:160px;height:auto;max-width:100%;flex:none}
+.site-logo .logo-outline{stroke:var(--site-logo-outline)}
+.site-logo .logo-caption{fill:var(--site-logo-caption)}
+.report-preview .report-row.image{align-items:center}
+@media(prefers-color-scheme:dark){.site-wordmark{--site-logo-outline:#f0efe9;--site-logo-caption:#f0efe9}}
+@media(max-width:700px){.site-logo{width:144px;height:auto;max-width:55vw}}
 </style>
 </head>
 <body>
 
 <header class="site-header">
-  <div class="site-wordmark" aria-label="Sakurazaka46 Online Meet &amp; Greet Tracker">
-    <span class="wordmark-group">Sakurazaka46</span>
-    <span class="wordmark-name">Meet Tracker</span>
-  </div>
+  <a class="site-wordmark" id="site-home" href="#page-entry" aria-label="Sakurazaka46 Meet Tracker — Home">
+    <svg class="site-logo" width="160" height="48" aria-hidden="true" focusable="false" viewBox="0 0 80 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.09881 19C4.7987 18.8721 3.82475 18.4816 3.17157 17.8284C2 16.6569 2 14.7712 2 11V10.5C2 6.72876 2 4.84315 3.17157 3.67157C4.34315 2.5 6.22876 2.5 10 2.5H14C17.7712 2.5 19.6569 2.5 20.8284 3.67157C22 4.84315 22 6.72876 22 10.5V11C22 14.7712 22 16.6569 20.8284 17.8284C19.6569 19 17.7712 19 14 19C13.4395 19.0125 12.9931 19.0551 12.5546 19.155C11.3562 19.4309 10.2465 20.0441 9.14987 20.5789C7.58729 21.3408 6.806 21.7218 6.31569 21.3651C5.37769 20.6665 6.29454 18.5019 6.5 17.5" stroke-width="1.5" stroke-linecap="round" class="logo-outline" stroke="#141B34"/>
+<path d="M8.80956 14.8794C7.66032 13.125 7.70564 10.8582 9.132 9.10936C10.0871 7.9376 11.4818 7.2198 12.9682 7.00299C13.1307 6.97918 13.4604 7.09385 13.4184 7.47551C13.376 7.8578 13.3135 8.84496 13.3135 8.84496C13.3041 8.96655 13.3659 9.0841 13.4767 9.15581C13.5871 9.22751 13.7317 9.24319 13.8587 9.19818C13.8587 9.19818 14.8929 8.83975 15.2877 8.68592C15.6822 8.53238 15.9063 8.77618 15.9314 8.92129C16.159 10.2481 15.8242 11.6517 14.8688 12.8232C13.4428 14.5725 11.0376 15.3115 8.80956 14.8794Z" fill="#FD0897"/>
+<path d="M26.288 7.07C25.9147 7.07 25.6323 6.965 25.441 6.755C25.2497 6.54033 25.154 6.23467 25.154 5.838V5.558H25.882V5.894C25.882 6.21133 26.015 6.37 26.281 6.37C26.4117 6.37 26.5097 6.33267 26.575 6.258C26.645 6.17867 26.68 6.05267 26.68 5.88C26.68 5.67467 26.6333 5.495 26.54 5.341C26.4467 5.18233 26.274 4.99333 26.022 4.774C25.7047 4.494 25.483 4.242 25.357 4.018C25.231 3.78933 25.168 3.53267 25.168 3.248C25.168 2.86067 25.266 2.562 25.462 2.352C25.658 2.13733 25.9427 2.03 26.316 2.03C26.6847 2.03 26.9623 2.13733 27.149 2.352C27.3403 2.562 27.436 2.86533 27.436 3.262V3.465H26.708V3.213C26.708 3.045 26.6753 2.92367 26.61 2.849C26.5447 2.76967 26.449 2.73 26.323 2.73C26.0663 2.73 25.938 2.88633 25.938 3.199C25.938 3.37633 25.9847 3.542 26.078 3.696C26.176 3.85 26.351 4.03667 26.603 4.256C26.925 4.536 27.1467 4.79033 27.268 5.019C27.3893 5.24767 27.45 5.516 27.45 5.824C27.45 6.22533 27.3497 6.53333 27.149 6.748C26.953 6.96267 26.666 7.07 26.288 7.07ZM28.326 2.1H29.369L30.167 7H29.397L29.257 6.027V6.041H28.382L28.242 7H27.528L28.326 2.1ZM29.166 5.376L28.823 2.954H28.809L28.473 5.376H29.166ZM30.4006 2.1H31.1706V4.165L32.1506 2.1H32.9206L32.0036 3.899L32.9346 7H32.1296L31.4786 4.816L31.1706 5.439V7H30.4006V2.1ZM34.2722 7.07C33.8988 7.07 33.6142 6.965 33.4182 6.755C33.2222 6.54033 33.1242 6.23467 33.1242 5.838V2.1H33.8942V5.894C33.8942 6.062 33.9268 6.18333 33.9922 6.258C34.0622 6.33267 34.1602 6.37 34.2862 6.37C34.4122 6.37 34.5078 6.33267 34.5732 6.258C34.6432 6.18333 34.6782 6.062 34.6782 5.894V2.1H35.4202V5.838C35.4202 6.23467 35.3222 6.54033 35.1262 6.755C34.9302 6.965 34.6455 7.07 34.2722 7.07ZM35.8286 2.1H36.9696C37.3662 2.1 37.6556 2.19333 37.8376 2.38C38.0196 2.562 38.1106 2.84433 38.1106 3.227V3.528C38.1106 4.03667 37.9426 4.35867 37.6066 4.494V4.508C37.7932 4.564 37.9239 4.67833 37.9986 4.851C38.0779 5.02367 38.1176 5.25467 38.1176 5.544V6.405C38.1176 6.545 38.1222 6.65933 38.1316 6.748C38.1409 6.832 38.1642 6.916 38.2016 7H37.4176C37.3896 6.92067 37.3709 6.846 37.3616 6.776C37.3522 6.706 37.3476 6.58 37.3476 6.398V5.502C37.3476 5.278 37.3102 5.12167 37.2356 5.033C37.1656 4.94433 37.0419 4.9 36.8646 4.9H36.5986V7H35.8286V2.1ZM36.8786 4.2C37.0326 4.2 37.1469 4.16033 37.2216 4.081C37.3009 4.00167 37.3406 3.86867 37.3406 3.682V3.304C37.3406 3.12667 37.3079 2.99833 37.2426 2.919C37.1819 2.83967 37.0839 2.8 36.9486 2.8H36.5986V4.2H36.8786ZM39.1068 2.1H40.1498L40.9478 7H40.1778L40.0378 6.027V6.041H39.1628L39.0228 7H38.3088L39.1068 2.1ZM39.9468 5.376L39.6038 2.954H39.5898L39.2538 5.376H39.9468ZM41.0547 6.314L42.4827 2.8H41.1247V2.1H43.3087V2.786L41.8807 6.3H43.3087V7H41.0547V6.314ZM44.1999 2.1H45.2429L46.0409 7H45.2709L45.1309 6.027V6.041H44.2559L44.1159 7H43.4019L44.1999 2.1ZM45.0399 5.376L44.6969 2.954H44.6829L44.3469 5.376H45.0399ZM46.2744 2.1H47.0444V4.165L48.0244 2.1H48.7944L47.8774 3.899L48.8084 7H48.0034L47.3524 4.816L47.0444 5.439V7H46.2744V2.1ZM49.6279 2.1H50.6709L51.4689 7H50.6989L50.5589 6.027V6.041H49.6839L49.5439 7H48.8299L49.6279 2.1ZM50.4679 5.376L50.1249 2.954H50.1109L49.7749 5.376H50.4679ZM52.9904 6.111H51.5204V5.411L52.9204 2.1H53.7604V5.411H54.1244V6.111H53.7604V7H52.9904V6.111ZM52.9904 5.411V3.5H52.9764L52.2204 5.411H52.9904ZM55.4992 7.07C55.1212 7.07 54.8318 6.96267 54.6312 6.748C54.4305 6.53333 54.3302 6.23 54.3302 5.838V3.304C54.3302 2.45467 54.7222 2.03 55.5062 2.03C55.8795 2.03 56.1642 2.13733 56.3602 2.352C56.5562 2.562 56.6542 2.86533 56.6542 3.262V3.353H55.9262V3.213C55.9262 2.891 55.7932 2.73 55.5272 2.73C55.3825 2.73 55.2752 2.77433 55.2052 2.863C55.1352 2.95167 55.1002 3.108 55.1002 3.332V4.27H55.1142C55.2495 3.98533 55.4828 3.843 55.8142 3.843C56.0942 3.843 56.3065 3.93867 56.4512 4.13C56.5958 4.32133 56.6682 4.599 56.6682 4.963V5.838C56.6682 6.23 56.5678 6.53333 56.3672 6.748C56.1665 6.96267 55.8772 7.07 55.4992 7.07ZM55.4992 6.37C55.7652 6.37 55.8982 6.21133 55.8982 5.894V5.026C55.8982 4.704 55.7652 4.543 55.4992 4.543C55.2332 4.543 55.1002 4.704 55.1002 5.026V5.894C55.1002 6.21133 55.2332 6.37 55.4992 6.37Z" class="logo-caption" fill="#333333"/>
+<path d="M25.5166 10.18H27.4948L28.3768 16.4926H28.402L29.284 10.18H31.2622V19H29.9518V12.322H29.9266L28.9186 19H27.7594L26.7514 12.322H26.7262V19H25.5166V10.18ZM32.0445 10.18H35.8245V11.44H33.4305V13.771H35.3331V15.031H33.4305V17.74H35.8245V19H32.0445V10.18ZM36.3698 10.18H40.1498V11.44H37.7558V13.771H39.6584V15.031H37.7558V17.74H40.1498V19H36.3698V10.18ZM41.7788 11.44H40.3298V10.18H44.6138V11.44H43.1648V19H41.7788V11.44ZM47.8824 11.44H46.4334V10.18H50.7174V11.44H49.2684V19H47.8824V11.44ZM51.1364 10.18H53.1902C53.9042 10.18 54.425 10.348 54.7526 10.684C55.0802 11.0116 55.244 11.5198 55.244 12.2086V12.7504C55.244 13.666 54.9416 14.2456 54.3368 14.4892V14.5144C54.6728 14.6152 54.908 14.821 55.0424 15.1318C55.1852 15.4426 55.2566 15.8584 55.2566 16.3792V17.929C55.2566 18.181 55.265 18.3868 55.2818 18.5464C55.2986 18.6976 55.3406 18.8488 55.4078 19H53.9966C53.9462 18.8572 53.9126 18.7228 53.8958 18.5968C53.879 18.4708 53.8706 18.244 53.8706 17.9164V16.3036C53.8706 15.9004 53.8034 15.619 53.669 15.4594C53.543 15.2998 53.3204 15.22 53.0012 15.22H52.5224V19H51.1364V10.18ZM53.0264 13.96C53.3036 13.96 53.5094 13.8886 53.6438 13.7458C53.7866 13.603 53.858 13.3636 53.858 13.0276V12.3472C53.858 12.028 53.7992 11.797 53.6816 11.6542C53.5724 11.5114 53.396 11.44 53.1524 11.44H52.5224V13.96H53.0264ZM57.0373 10.18H58.9147L60.3511 19H58.9651L58.7131 17.2486V17.2738H57.1381L56.8861 19H55.6009L57.0373 10.18ZM58.5493 16.0768L57.9319 11.7172H57.9067L57.3019 16.0768H58.5493ZM62.6999 19.126C62.0363 19.126 61.5281 18.937 61.1753 18.559C60.8309 18.181 60.6587 17.6476 60.6587 16.9588V12.2212C60.6587 11.5324 60.8309 10.999 61.1753 10.621C61.5281 10.243 62.0363 10.054 62.6999 10.054C63.3635 10.054 63.8675 10.243 64.2119 10.621C64.5647 10.999 64.7411 11.5324 64.7411 12.2212V13.1536H63.4307V12.133C63.4307 11.587 63.1997 11.314 62.7377 11.314C62.2757 11.314 62.0447 11.587 62.0447 12.133V17.0596C62.0447 17.5972 62.2757 17.866 62.7377 17.866C63.1997 17.866 63.4307 17.5972 63.4307 17.0596V15.7114H64.7411V16.9588C64.7411 17.6476 64.5647 18.181 64.2119 18.559C63.8675 18.937 63.3635 19.126 62.6999 19.126ZM65.3183 10.18H66.7043V13.897L68.4683 10.18H69.8543L68.2037 13.4182L69.8795 19H68.4305L67.2587 15.0688L66.7043 16.1902V19H65.3183V10.18ZM70.2835 10.18H74.0635V11.44H71.6695V13.771H73.5721V15.031H71.6695V17.74H74.0635V19H70.2835V10.18ZM74.6089 10.18H76.6627C77.3767 10.18 77.8975 10.348 78.2251 10.684C78.5527 11.0116 78.7165 11.5198 78.7165 12.2086V12.7504C78.7165 13.666 78.4141 14.2456 77.8093 14.4892V14.5144C78.1453 14.6152 78.3805 14.821 78.5149 15.1318C78.6577 15.4426 78.7291 15.8584 78.7291 16.3792V17.929C78.7291 18.181 78.7375 18.3868 78.7543 18.5464C78.7711 18.6976 78.8131 18.8488 78.8803 19H77.4691C77.4187 18.8572 77.3851 18.7228 77.3683 18.5968C77.3515 18.4708 77.3431 18.244 77.3431 17.9164V16.3036C77.3431 15.9004 77.2759 15.619 77.1415 15.4594C77.0155 15.2998 76.7929 15.22 76.4737 15.22H75.9949V19H74.6089V10.18ZM76.4989 13.96C76.7761 13.96 76.9819 13.8886 77.1163 13.7458C77.2591 13.603 77.3305 13.3636 77.3305 13.0276V12.3472C77.3305 12.028 77.2717 11.797 77.1541 11.6542C77.0449 11.5114 76.8685 11.44 76.6249 11.44H75.9949V13.96H76.4989Z" fill="#FD0897"/>
+</svg>
+  </a>
   <div class="language-picker" id="language-picker">
     <button type="button" class="language-trigger" id="language-trigger" aria-expanded="false" aria-controls="language-menu" aria-label="เปลี่ยนภาษา">
       <svg class="language-globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
@@ -2351,6 +2365,7 @@ function segment(opts,value,onChange){const el=node("div","seg");opts.forEach(([
 function check(label,checked,onChange){const l=node("label","check-label"),i=node("input");i.type="checkbox";i.checked=!!checked;i.onchange=()=>onChange(i.checked);l.append(i,document.createTextNode(label));return l}
 function metric(label,value,highlight=false){const el=node("div","metric"+(highlight?" highlight":""));el.append(node("span",null,label),node("strong",null,value));return el}
 function updateStaticUI(){
+  $("site-home").setAttribute("aria-label",({th:"Sakurazaka46 Meet Tracker — กลับหน้าหลัก",en:"Sakurazaka46 Meet Tracker — Home",ja:"Sakurazaka46 Meet Tracker — ホーム"})[lang]||"Sakurazaka46 Meet Tracker — Home");
   $("language-trigger").setAttribute("aria-label",L("changeLanguage"));
   $("btn-add-single-main").textContent=t("addSingle");$("btn-back-main").textContent=t("backBtn");
   $("btn-save-img-main").textContent=t("saveImgBtn");$("btn-copy-main").textContent=t("copyBtn");
@@ -2879,7 +2894,7 @@ async function shareImage(){if(!imageBlob)return;const f=new File([imageBlob],im
 // The baseline is calculated from actual glyph bounds rather than Canvas's "top" baseline,
 // so Thai characters, descenders, Japanese and emoji are optically centered.
 const REPORT_FONT='"Noto Sans", "Noto Sans Thai", "Noto Sans JP", "Noto Sans CJK JP", system-ui, "Segoe UI", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", Arial, sans-serif';
-const REPORT_STYLE=Object.freeze({width:540,pad:24,bottom:40,avatar:80,gap:16,headGap:7,headBottom:18,bubbleX:15,bubbleY:12,bubbleRadius:15,bubbleMax:.85,speakerSize:11,speakerGap:3,lineRatio:1.45});
+const REPORT_STYLE=Object.freeze({width:540,pad:24,top:20,bottom:24,avatar:80,gap:10,headGap:6,headBottom:13,bubbleX:12,bubbleY:8,noteY:3,bubbleRadius:15,bubbleMax:.85,speakerSize:13,speakerGap:3,lineRatio:1.4,textScale:1.5});
 function reportFont(g,size,bold=false){g.font=(bold?"700 ":"400 ")+size+"px "+REPORT_FONT;g.textBaseline="alphabetic";g.textAlign="left"}
 function reportGraphemes(text){return typeof Intl.Segmenter==="function"?Array.from(new Intl.Segmenter(lang,{granularity:"grapheme"}).segment(text),x=>x.segment):Array.from(text)}
 function wrapReportText(g,text,maxWidth){
@@ -2925,19 +2940,20 @@ function drawReportBlock(g,block,x,y,color,align="left"){
 }
 function layoutReport(r,g){
  const S=REPORT_STYLE,W=S.width,inner=W-2*S.pad;
- const headerName=reportTextBlock(g,reportMemberName(r)||L("selectBooking"),inner,20,true,1.4);
- const metaText=reportMeta(r),meta=metaText?reportTextBlock(g,metaText,inner,12,false,1.6):null;
- const nameY=S.pad+S.avatar+S.headGap,metaY=nameY+headerName.height+(meta?S.headGap:0);
+ const headerName=reportTextBlock(g,reportMemberName(r)||L("selectBooking"),inner,24,true,1.4);
+ const metaText=reportMeta(r),meta=metaText?reportTextBlock(g,metaText,inner,14,false,1.5):null;
+ const nameY=S.top+S.avatar+S.headGap,metaY=nameY+headerName.height+(meta?S.headGap:0);
  const sep=metaY+(meta?meta.height:0)+S.headBottom;
  let y=sep+1+S.gap;
  const records=[];
  for(const b of r.bubbles.filter(b=>b.side==="image"?!!b.image:String(b.text).trim()!=="")){
    if(b.side==="image"){const {width,height}=reportPhotoSize(b.width,b.height,inner*.38,150);records.push({b,speakerBlock:null,text:null,width,height,y,top:y});y+=height+S.gap;continue}
-   const label=speaker(r,b),speakerBlock=label?reportTextBlock(g,label,inner*.95,S.speakerSize,false,1.5):null;
-   const text=reportTextBlock(g,b.text,inner*S.bubbleMax-2*S.bubbleX,b.size,b.bold);
+   const label=speaker(r,b),speakerBlock=label?reportTextBlock(g,label,inner*.95,S.speakerSize,false,1.35):null;
+   const text=reportTextBlock(g,b.text,inner*S.bubbleMax-2*S.bubbleX,(Number(b.size)||16)*S.textScale,b.bold);
    const width=Math.min(inner*S.bubbleMax,Math.max(2*S.bubbleX,text.width+2*S.bubbleX));
-   const height=text.height+2*S.bubbleY,top=y+(speakerBlock?speakerBlock.height+S.speakerGap:0);
-   records.push({b,speakerBlock,text,width,height,y,top});
+   const bubbleY=b.side==="note"?S.noteY:S.bubbleY;
+   const height=text.height+2*bubbleY,top=y+(speakerBlock?speakerBlock.height+S.speakerGap:0);
+   records.push({b,speakerBlock,text,width,height,y,top,bubbleY});
    y=top+height+S.gap;
  }
  const H=Math.max(200,(records.length?y-S.gap:sep+1)+S.bottom);
@@ -2949,21 +2965,21 @@ async function generateReportImage(r){
  const S=REPORT_STYLE,pad=S.pad,textCol="#513640",c=getMemberColor(r.member),measure=document.createElement("canvas").getContext("2d");
  const {W,H,headerName,meta,nameY,metaY,sep,records}=layoutReport(r,measure);
  const out=makeCanvas(W,H),g=out.g;rect(g,0,0,W,H,"#fff3f7");
- const cx=W/2,cy=pad+S.avatar/2,rad=S.avatar/2;
- g.save();g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.clip();rect(g,cx-rad,pad,S.avatar,S.avatar,c.bg);
+ const cx=W/2,cy=S.top+S.avatar/2,rad=S.avatar/2;
+ g.save();g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.clip();rect(g,cx-rad,S.top,S.avatar,S.avatar,c.bg);
  let avatarDrawn=false;
- if(r.photo){try{const im=await imageFrom(r.photo);const isDefault=r.photo===REPORT_MEMBER_PHOTOS[r.member],size=Math.min(im.naturalWidth,im.naturalHeight)/(isDefault?1.5:1);g.drawImage(im,(im.naturalWidth-size)/2,isDefault?0:(im.naturalHeight-size)/2,size,size,cx-rad,pad,S.avatar,S.avatar);avatarDrawn=true}catch(e){}}
+ if(r.photo){try{const im=await imageFrom(r.photo);const isDefault=r.photo===REPORT_MEMBER_PHOTOS[r.member],size=Math.min(im.naturalWidth,im.naturalHeight)/(isDefault?1.5:1);g.drawImage(im,(im.naturalWidth-size)/2,isDefault?0:(im.naturalHeight-size)/2,size,size,cx-rad,S.top,S.avatar,S.avatar);avatarDrawn=true}catch(e){}}
  if(!avatarDrawn){const initialsBlock=reportTextBlock(measure,initials(r.member),S.avatar-8,25,true);drawReportBlock(g,initialsBlock,cx,cy-initialsBlock.height/2,c.text,"center")}
  g.restore();g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.stroke();
  drawReportBlock(g,headerName,cx,nameY,textCol,"center");
  if(meta)drawReportBlock(g,meta,cx,metaY,"#795c68","center");
  rect(g,pad,sep,W-pad*2,1,"#e7c8d4");
- for(const {b,speakerBlock,text,width,height,y,top} of records){
-   const left=b.side==="me"?W-pad-width:b.side==="note"?(W-width)/2:pad;
+ for(const {b,speakerBlock,text,width,height,y,top,bubbleY} of records){
+   const left=b.side==="me"?W-pad-width:(b.side==="note"||b.side==="image")?(W-width)/2:pad;
    if(b.side==="image"){const im=await imageFrom(b.image);g.save();g.beginPath();if(typeof g.roundRect==="function")g.roundRect(left,top,width,height,Math.min(S.bubbleRadius,width/2,height/2));else g.rect(left,top,width,height);g.clip();g.drawImage(im,left,top,width,height);g.restore();continue}
    if(speakerBlock)drawReportBlock(g,speakerBlock,b.side==="me"?W-pad:pad,y,"#8b6475",b.side==="me"?"right":"left");
    if(b.side!=="note")rect(g,left,top,width,height,b.side==="me"?c.bg:"#fff",S.bubbleRadius);
-   drawReportBlock(g,text,b.side==="note"?W/2:left+S.bubbleX,top+S.bubbleY,b.side==="note"?"#795c68":textCol,b.side==="note"?"center":"left");
+   drawReportBlock(g,text,b.side==="note"?W/2:left+S.bubbleX,top+bubbleY,b.side==="note"?"#795c68":textCol,b.side==="note"?"center":"left");
  }
  await openImage(out.c,r.member+"_"+r.date+"_report")
  }catch(e){console.error(e);showToast(L("exportFail"))}
@@ -3221,6 +3237,7 @@ function renderNihongo(){
 
 $("nihongo-dialog-close").onclick=closeNihongoRandom;
 $("nihongo-dialog").addEventListener("close",()=>{stopNihongoSpeech();if(nihongoDataChanged){nihongoDataChanged=false;if(activePage==="nihongo")renderNihongo()}});
+$("site-home").addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();showPage("entry")});
 $("language-trigger").onclick=()=>setLanguageMenu($("language-menu").hidden);
 document.addEventListener("click",e=>{if(!$("language-menu").hidden&&!$("language-picker").contains(e.target))setLanguageMenu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("language-menu").hidden){e.preventDefault();setLanguageMenu(false,true)}});
