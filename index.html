@@ -2821,7 +2821,12 @@ function renderCost(){
  }
  updateResults();layout.append(settings,result);root.append(layout)
 }
-const REPORT_MEMBER_PHOTOS=Object.freeze({"Ishimori Rika":"./3_1.IshimoriRika.webp"});
+// Profile portraits use the English member name in lowercase, with hyphens.
+ // The single number changes the URL when a new portrait set is published.
+function reportMemberPhoto(name){
+ if(!MEMBERS.includes(name)&&name!=="Tamura Hono")return "";
+ return "./members/"+name.toLowerCase().trim().replace(/\s+/g,"-")+".webp?v="+encodeURIComponent(singleConfig.singleNumber);
+}
 const REPORT_COPY={
  th:{image:"รูปภาพ",replace:"เปลี่ยนรูป",imageAlt:"รูปในรีพอร์ต",guide:"วิธีใช้งาน",skip:"ข้าม",back:"ย้อนกลับ",next:"ถัดไป",done:"เสร็จแล้ว",steps:[["เลือกตารางมีต","เลือกตารางมีตที่ต้องการสร้างรีพอร์ต หรือเลือกเมมเบอร์เอง"],["เพิ่มบับเบิล","เลือกบับเบิลของเมมเบอร์ ของเรา คำบรรยาย หรือรูปภาพ"],["เขียนบทสนทนา","พิมพ์ข้อความหรือเพิ่มรูปภาพ แล้วกดเพิ่มบับเบิลถัดไป"],["บันทึกเป็นภาพ","กดสร้างภาพ PNG แล้วบันทึกรีพอร์ต"]]},
  en:{image:"Photo",replace:"Replace photo",imageAlt:"Report photo",guide:"How to use",skip:"Skip",back:"Back",next:"Next",done:"Done",steps:[["Choose a meet session","Choose a meet session or select a member manually."],["Add a bubble","Choose a member, your own message, narration, or photo."],["Write the dialogue","Enter your text or add a photo, then add the next bubble."],["Save as an image","Generate a PNG and save your report."]]},
@@ -2830,7 +2835,7 @@ const REPORT_COPY={
 const reportCopy=()=>REPORT_COPY[lang]||REPORT_COPY.en;
 function setReportMember(r,name){
  if(r.member===name)return;
- r.member=name;r.photo=REPORT_MEMBER_PHOTOS[name]||"";resetCustomMemberName(r);
+ r.member=name;r.photo=reportMemberPhoto(name);resetCustomMemberName(r);
 }
 function reportPhotoSize(w,h,maxW=185,maxH=150){
  const scale=Math.min(1,maxW/Math.max(1,w),maxH/Math.max(1,h));
@@ -2850,7 +2855,7 @@ function renderReportPreview(r){
  const root=$("report-preview");if(!root)return;
  root.replaceChildren();const c=getMemberColor(r.member),head=node("div","report-head"),avatar=node("div","report-avatar",r.photo?undefined:initials(r.member));
  avatar.style.backgroundColor=c.bg;avatar.style.color=c.text;
- if(r.photo){const img=node("img");img.src=r.photo;img.alt=r.member;if(r.photo===REPORT_MEMBER_PHOTOS[r.member]){img.style.objectPosition="50% 0%";img.style.transform="scale(1.5)";img.style.transformOrigin="50% 0%"}img.onerror=()=>{avatar.replaceChildren(document.createTextNode(initials(r.member)))};avatar.append(img)}
+ if(r.photo){const img=node("img");img.src=r.photo;img.alt=r.member;if(r.photo===reportMemberPhoto(r.member)){img.style.objectPosition="50% 0%";img.style.transform="scale(1.5)";img.style.transformOrigin="50% 0%"}img.onerror=()=>{avatar.replaceChildren(document.createTextNode(initials(r.member)))};avatar.append(img)}
  head.append(avatar,node("div","report-name",reportMemberName(r)||L("selectBooking")),node("div","report-meta",reportMeta(r)));root.append(head);
  r.bubbles.forEach(b=>{
  const row=node("div","report-row "+b.side),label=speaker(r,b);if(label)row.append(node("span","report-speaker",label));
@@ -3090,7 +3095,7 @@ async function generateReportImage(r){
  const cx=W/2,cy=S.top+S.avatar/2,rad=S.avatar/2;
  g.save();g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.clip();rect(g,cx-rad,S.top,S.avatar,S.avatar,c.bg);
  let avatarDrawn=false;
- if(r.photo){try{const im=await imageFrom(r.photo);const isDefault=r.photo===REPORT_MEMBER_PHOTOS[r.member],size=Math.min(im.naturalWidth,im.naturalHeight)/(isDefault?1.5:1);g.drawImage(im,(im.naturalWidth-size)/2,isDefault?0:(im.naturalHeight-size)/2,size,size,cx-rad,S.top,S.avatar,S.avatar);avatarDrawn=true}catch(e){}}
+ if(r.photo){try{const im=await imageFrom(r.photo);const isDefault=r.photo===reportMemberPhoto(r.member),size=Math.min(im.naturalWidth,im.naturalHeight)/(isDefault?1.5:1);g.drawImage(im,(im.naturalWidth-size)/2,isDefault?0:(im.naturalHeight-size)/2,size,size,cx-rad,S.top,S.avatar,S.avatar);avatarDrawn=true}catch(e){}}
  if(!avatarDrawn){const initialsBlock=reportTextBlock(measure,initials(r.member),S.avatar-8,25,true);drawReportBlock(g,initialsBlock,cx,cy-initialsBlock.height/2,c.text,"center")}
  g.restore();g.strokeStyle="#fff";g.lineWidth=3;g.beginPath();g.arc(cx,cy,rad-1.5,0,Math.PI*2);g.stroke();
  drawReportBlock(g,headerName,cx,nameY,textCol,"center");
