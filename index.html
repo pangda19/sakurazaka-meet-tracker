@@ -851,6 +851,14 @@ select[aria-invalid="true"],.cost-layout input[aria-invalid="true"]{border-color
 /* Report flow: metadata, preview, then conversation editor on mobile. */
 .report-layout{grid-template-areas:"settings preview" "composer preview";grid-template-rows:auto 1fr;align-items:start}
 .report-settings{grid-area:settings}
+/* Contain native date inputs inside the report grid, including iOS Safari. */
+.report-settings .report-date-slot-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;min-width:0;align-items:start}
+.report-date-slot-grid>.field{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+.report-date-slot-grid input[type=date],.report-date-slot-grid select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:var(--control-height)}
+.report-date-slot-grid input[type=date]{-webkit-appearance:none;appearance:none}
+.report-date-slot-grid input[type=date]::-webkit-date-and-time-value{min-width:0;margin:0;text-align:left}
+@media(max-width:340px){.report-settings .report-date-slot-grid{grid-template-columns:minmax(0,1fr)}}
+
 .report-composer{grid-area:composer}
 .report-layout .report-preview-wrap{grid-area:preview;position:sticky;top:16px;align-self:start;min-height:0}
 .report-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -2846,7 +2854,7 @@ function newReport(s){
  reportSingleId=s.id;activeBubbleId=null;return reportSession
 }
 function activeReport(s){return reportSingleId===s.id?reportSession:null}
-function reportMeta(r){return [r.event==="type"?L("typeShort"):"",r.date?formatDate(r.date):"",r.slot?t("booLabel",r.slot):"",r.showTickets&&r.tickets!==""?t("sheetUnit",r.tickets):""].filter(Boolean).join(" · ")}
+function reportMeta(r){return [r.date?formatDate(r.date):"",r.slot?t("booLabel",r.slot):"",r.showTickets&&r.tickets!==""?t("sheetUnit",r.tickets):""].filter(Boolean).join(" · ")}
 function reportMemberName(r){return (r.customMemberEnabled?String(r.customMemberName??"").trim():"")||r.member}
 function speaker(r,b){return b.side==="me"?(r.author||L("me")):b.side==="member"?reportMemberName(r):""}
 function resetCustomMemberName(r){r.customMemberEnabled=false;r.customMemberName=""}
@@ -2957,7 +2965,7 @@ function renderReport(){
  if(r.bookingId==="other"){
   settings.append(field(L("event"),select([{value:"regular",label:L("regularEvent")},{value:"type",label:L("typeEvent")}],r.event,v=>{r.event=v;r.slot=1;r.date=v==="type"?s.specialDay.date:s.days[0]?.date||"";renderReport()})));
   const date=node("input");date.type="date";date.value=r.date;date.onchange=()=>edit("date",date.value);
-  const grid=node("div","field-grid");grid.append(field(L("date"),date),field(L("slot"),select((r.event==="type"?TYPE_TIMES:BOO_TIMES).map(x=>({value:String(x.num),label:t("booLabel",x.num)})),String(r.slot),v=>edit("slot",Number(v)))));settings.append(grid)
+  const grid=node("div","field-grid report-date-slot-grid");grid.append(field(L("date"),date),field(L("slot"),select((r.event==="type"?TYPE_TIMES:BOO_TIMES).map(x=>({value:String(x.num),label:t("booLabel",x.num)})),String(r.slot),v=>edit("slot",Number(v)))));settings.append(grid)
  }
  const author=node("input");author.type="text";author.maxLength=80;author.value=r.author||"";author.oninput=()=>edit("author",author.value);
  settings.append(field(L("displayName"),author),check(L("showTickets"),r.showTickets,v=>{r.showTickets=v;renderReport()}));
