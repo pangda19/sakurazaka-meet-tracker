@@ -1,1093 +1,407 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://pangda19.github.io/sakurazaka-meet-tracker/" />
-<meta property="og:title" content="Sakurazaka46 Meet & Greet Tracker" />
-<meta property="og:description" content="16th Single『愛MUST BE』" />
-<meta property="og:image" content="https://pangda19.github.io/sakurazaka-meet-tracker/og-image.png" />
-
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content="https://pangda19.github.io/sakurazaka-meet-tracker/" />
-<meta name="twitter:title" content="Sakurazaka46 Meet & Greet Tracker" />
-<meta name="twitter:description" content="for 16th Single『愛MUST BE』" />
-<meta name="twitter:image" content="https://pangda19.github.io/sakurazaka-meet-tracker/og-image.png" />
-<title>Sakurazaka46 Online Meet & Greet Tracker</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sakurazaka46 MV Archive</title>
+<meta name="description" content="An unofficial fan-made archive of Sakurazaka46's music video creators, including composers, arrangers, directors, stylists, and choreographers. Created with deep respect and appreciation for everyone behind the scenes.">
+<meta name="theme-color" content="#AC1456">
+<!-- Social sharing (Open Graph / X). og-image.png must be uploaded next to this file. -->
+<link rel="canonical" href="https://pangda19.github.io/sakurazaka46-mv-archive/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sakurazaka46 MV Archive">
+<meta property="og:title" content="Sakurazaka46 MV Archive">
+<meta property="og:description" content="An unofficial fan-made archive of Sakurazaka46's music video creators: composers, arrangers, directors, stylists, and choreographers.">
+<meta property="og:url" content="https://pangda19.github.io/sakurazaka46-mv-archive/">
+<meta property="og:image" content="https://pangda19.github.io/sakurazaka46-mv-archive/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sakurazaka46 MV Archive: directors, choreographers, stylists, music and arrangement">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sakurazaka46 MV Archive">
+<meta name="twitter:description" content="An unofficial fan-made archive of Sakurazaka46's music video creators: composers, arrangers, directors, stylists, and choreographers.">
+<meta name="twitter:image" content="https://pangda19.github.io/sakurazaka46-mv-archive/og-image.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=keyboard_arrow_down" />
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg:    #ffffff;
-    --bg2:   #f5f5f4;
-    --bg3:   #eeedea;
-    --text:  #1a1a19;
-    --text2: #6b6b67;
-    --border:  rgba(0,0,0,0.12);
-    --border2: rgba(0,0,0,0.22);
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --blue-bg:    #fbe6f2;
-    --blue-text:  #7c0c55;
-    --green-bg:   #EAF3DE;
-    --green-text: #27500A;
-    --pink:   #D4537E;
-    --amber:  #BA7517;
-    --danger: #E24B4A;
-    --danger-light: #F09595;
-    --purple-bg:   #EEEDFE;
-    --purple-text: #3C3489;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg:#1e1e1c; --bg2:#2a2a28; --bg3:#323230;
-      --text:#f0efe9; --text2:#9a9a94;
-      --border:rgba(255,255,255,0.1); --border2:rgba(255,255,255,0.2);
-      --blue-bg:#4a1d35; --blue-text:#fbcce6;
-      --green-bg:#173404; --green-text:#C0DD97;
-      --purple-bg:#26215C; --purple-text:#AFA9EC;
-    }
-  }
-
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg3); color:var(--text); min-height:100vh; padding:2rem 1rem; }
-
-  .lang-toggle {
-    position: fixed;
-    top: 14px;
-    right: 16px;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    gap: 0;
-    border: 1px solid var(--border2);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--bg);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-  }
-  .lang-btn {
-    padding: 6px 13px;
-    font-size: 12px;
-    font-weight: 600;
-    border: none;
-    background: transparent;
-    color: var(--text2);
-    cursor: pointer;
-    transition: background 0.18s, color 0.18s;
-    font-family: inherit;
-    letter-spacing: .02em;
-  }
-  .lang-btn.active {
-    background: var(--pink);
-    color: #fff;
-  }
-  .lang-btn:hover:not(.active) { background: var(--bg2); color: var(--text); }
-
-  .page { display:none; }
-  .page.active { display:block; }
-
-  .app { max-width:1200px; margin:0 auto; }
-  .app-header { text-align:center; margin-bottom:2rem; }
-  .app-title { font-size:24px; font-weight:600; margin-bottom:4px; display:flex; align-items:center; justify-content:center; gap:8px; }
-  .app-title span { color:var(--pink); }
-  .app-subtitle { font-size:13px; color:var(--text2); }
-
-  .single-card { background:var(--bg); border:0.5px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
-
-  .single-header { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; background:var(--bg2); border-bottom:0.5px solid var(--border); cursor:pointer; user-select:none; }
-  .single-header:hover { background:var(--bg3); }
-  .single-title { display:flex; align-items:center; gap:10px; }
-  .star-icon { color:var(--pink); }
-  .single-name-input { font-size:15px; font-weight:600; border:none; background:transparent; color:var(--text); outline:none; width:220px; }
-  .single-name-input:focus { border-bottom:1px solid var(--border2); }
-  .badge-count { font-size:11px; padding:2px 4px 2px 8px; background:var(--green-bg); color:var(--green-text); border-radius:20px; white-space:nowrap; }
-  .header-right { display:flex; align-items:center; gap:8px; }
-  .btn-delete-single { font-size:12px; padding:8px 8px; border:0.5px solid var(--border2); border-radius:var(--radius-md); background:none; cursor:pointer; color:var(--text2); }
-  .btn-delete-single:hover { color:var(--danger); border-color:var(--danger-light); }
-  .chevron { font-size:18px; color:var(--text2); transition:transform .2s; display:inline-block; }
-  .chevron.open { transform:rotate(180deg); }
-
-  .single-body { padding:16px; }
-  .days-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-  @media(max-width:700px){ .days-grid{ grid-template-columns:repeat(2,1fr); } }
-  @media(max-width:480px){ .days-grid{ grid-template-columns:1fr; } }
-  @media(max-width:480px){ .single-name-input{ width:130px; } }
-
-  .day-card { border:0.5px solid var(--border); border-radius:var(--radius-md); overflow:hidden; }
-  .day-header { padding:8px 12px; background:var(--bg2); border-bottom:0.5px solid var(--border); }
-  .day-label { font-size:11px; font-weight:300; }
-  .day-date-display { font-size:15px; font-weight:600; color:var(--text2); margin-top:2px; }
-  .day-date-input { 
-    font-size:11px; 
-    border:0.5px solid var(--border); 
-    background:var(--bg); 
-    color:var(--text); 
-    border-radius:4px; 
-    padding:2px 4px; 
-    margin-top:4px; 
-    width:100%; 
-    max-width:100%; 
-    min-width:0;
-    box-sizing:border-box;
-    cursor:pointer; 
-  } 
-  .boo-list { padding:8px; display:flex; flex-direction:column; gap:6px; }
-  .boo-item { border:0.5px solid var(--border); border-radius:var(--radius-md); overflow:hidden; }
-  .boo-header { display:flex; align-items:center; gap:8px; padding:6px 10px; background:var(--bg); border-bottom:0.5px solid var(--border); cursor:pointer; }
-  .boo-header:hover { background:var(--bg2); }
-  .boo-num { font-size:11px; font-weight:600; background:var(--blue-bg); color:var(--blue-text); padding:2px 7px; border-radius:4px; flex-shrink:0; }
-  .boo-time { font-size:12px; color:var(--text2); flex:1; }
-  .boo-summary { font-size:11px; color:var(--text2); max-width:90px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .boo-chev { font-size:13px; color:var(--text2); transition:transform .2s; display:inline-block; }
-  .boo-chev.open { transform:rotate(180deg); }
-  .boo-content { padding:8px; background:var(--bg2); }
-  .time-info { font-size:11px; color:var(--text2); margin-bottom:8px; padding:4px 8px; background:var(--bg); border-radius:4px; }
-
-  .member-row { display:flex; align-items:center; gap:6px; margin-bottom:6px; flex-wrap:wrap; }
-  select, input[type="text"], input[type="date"] { font-family:inherit; font-size:13px; background:var(--bg); color:var(--text); border:0.5px solid var(--border2); border-radius:var(--radius-md); padding:5px 8px 5px 8px; outline:none; }
-  select:focus, input:focus { border-color:var(--blue-text); }
-  .sel-name { flex:1; min-width:120px; ; padding-right:12px; }
-  .sel-sheets { width:92px; flex-shrink:0; }
-  .btn-del-member { background:none; border:none; cursor:pointer; color:var(--text2); padding:4px 8px; font-size:16px; line-height:1; border-radius:4px; flex-shrink:0; margin-left:auto; }
-  .btn-del-member:hover { color:var(--danger); background:rgba(226,75,74,.08); }
-  .btn-add-member { width:100%; font-size:12px; color:var(--text2); background:none; border:0.5px dashed var(--border2); border-radius:var(--radius-md); padding:5px 10px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px; }
-  .btn-add-member:hover { background:var(--bg); color:var(--text); }
-
-  .single-footer { padding:10px 18px; border-top:0.5px solid var(--border); background:var(--bg2); display:flex; gap:8px; align-items:center; }
-  .btn-view-table { font-size:12px; padding:10px 18px; border:none; border-radius:var(--radius-md); background:#D4537E; color:#fff; cursor:pointer; font-family:inherit; font-weight:600; letter-spacing:.02em; }
-  .btn-view-table:hover { background:#b8416a; }
-
-  .btn-add-single { display:none; width:100%; padding:13px; border:0.5px dashed var(--border2); border-radius:var(--radius-lg); background:none; cursor:pointer; font-size:14px; color:var(--text2); align-items:center; justify-content:center; gap:8px; margin-bottom:14px; font-family:inherit; }
-  .btn-add-single:hover { background:var(--bg2); color:var(--text); }
-
-  .tbl-page-header { display:flex; align-items:center; gap:12px; margin-bottom:1rem; }
-  .btn-back { font-size:13px; padding:6px 14px; border:0.5px solid var(--border2); border-radius:var(--radius-md); background:var(--bg); color:var(--text2); cursor:pointer; font-family:inherit; flex-shrink:0; }
-  .btn-back:hover { color:var(--text); }
-  .tbl-page-title { font-size:20px; font-weight:600; }
-  .tbl-page-subtitle { font-size:12px; color:var(--text2); margin-top:2px; }
-
-  .action-row { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:1.5rem; }
-  .btn-gcal { background:#185FA5; color:white; border:none; padding:10px 18px; border-radius:var(--radius-md); cursor:pointer; font-size:13px; font-family:inherit; }
-  .btn-gcal:hover { background:#0C447C; }
-  .btn-save-img { background:#0F6E56; color:white; border:none; padding:10px 18px; border-radius:var(--radius-md); cursor:pointer; font-size:13px; font-family:inherit; }
-  .btn-save-img:hover { background:#085041; }
-
-
-  #capture-area {
-    background: var(--bg3);
-    padding: 24px;
-    border-radius: var(--radius-lg);
-  }
-  @media(max-width:480px){ #capture-area{ padding:8px; } }
-
-  .schedule-wrap { overflow-x: auto; }
-
-  .schedule-table { width:100%; border-collapse:collapse; font-size:13px; min-width:800px; background:var(--bg); }
-  .schedule-table th,
-  .schedule-table td { border:0.5px solid var(--border2); padding:10px 12px; text-align:left; vertical-align:top; }
-  .schedule-table thead th { background:var(--bg2); font-weight:600; font-size:12px; color:var(--text2); letter-spacing:.03em; white-space:normal; }
-  .schedule-table thead th.boo-col { text-align:center; }
-
-  .td-day-cell { background:var(--bg2); width:140px; }
-  .td-day-num { font-weight:700; font-size:13px; color:var(--text); white-space:nowrap; }
-  .td-day-date { font-size:12px; color:var(--text); font-weight:600; margin-top:3px; white-space:nowrap; }
-
-  .td-boo-cell { min-width:160px; vertical-align:top; }
-  .member-chip { display: inline-block; font-size: 12px; padding: 5px 10px; border-radius: 20px; margin: 3px; font-weight: 600; white-space: nowrap; }
-  .empty-dash { color:var(--text2); font-size:12px; }
-
-  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#2C2C2A; color:white; padding:10px 22px; border-radius:var(--radius-md); font-size:13px; opacity:0; transition:opacity .3s; pointer-events:none; z-index:999; white-space:nowrap; }
-  .toast.show { opacity:1; }
-  .download-panel {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: 18px;
-    z-index: 1001;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding: 10px;
-    border: 0.5px solid var(--border2);
-    border-radius: var(--radius-md);
-    background: var(--bg);
-    color: var(--text);
-    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
-  }
-  .download-panel.show { display: flex; }
-  .download-panel-text { font-size: 12px; color: var(--text2); }
-  .download-panel-link,
-  .download-panel-close {
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    border-radius: var(--radius-md);
-    padding: 8px 12px;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .download-panel-link { background: var(--pink); color: #fff; border: none; }
-  .download-panel-close { background: var(--bg2); color: var(--text2); border: 0.5px solid var(--border); }
+:root{--bg:#fbf7f9;--ink:#2a1a26;--mute:#7a6773;--line:#e9dce3;--card:#fff;--pink:#AC1456;--pinkbg:#fde7f0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1218;--ink:#f5e9f0;--mute:#b49ba9;--line:#3a2832;--card:#241820;--pink:#ff7aa8;--pinkbg:#3b2030}}
+:root[data-theme="dark"]{--bg:#1a1218;--ink:#f5e9f0;--mute:#b49ba9;--line:#3a2832;--card:#241820;--pink:#ff7aa8;--pinkbg:#3b2030}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 'Inter','Zen Kaku Gothic New',system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font:800 clamp(28px,6vw,44px)/1.1 'Inter','Zen Kaku Gothic New',sans-serif;margin:8px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px}
+.title-end{white-space:nowrap}
+.title-dot{display:inline-block;width:.23em;height:.23em;margin-left:.08em;border-radius:50%;background:#ff4189;vertical-align:.015em}
+.sub-mobile{display:none}
+@media (max-width:640px){
+  .sub-desktop{display:none}
+  .sub-mobile{display:block}
+  .sub-mobile summary{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;list-style:none;cursor:pointer}
+  .sub-mobile summary::-webkit-details-marker{display:none}
+  .sub-mobile summary .ico{position:static;right:auto;top:auto;transform:none;flex:0 0 22px;margin-top:1px}
+  .sub-mobile[open] summary .ico{transform:rotate(180deg)}
+  .sub-mobile p{margin:4px 0 0}
+  .sub-mobile summary:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+}
+footer{margin-top:56px;text-align:center;font-size:12px;color:var(--mute)}
+.disc{max-width:720px;margin:0 auto 10px}
+.note{background:var(--pinkbg);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.tabs{display:flex;gap:4px;background:var(--line);padding:3px;border-radius:10px;overflow-x:auto}
+.tabs button{border:0;background:transparent;color:var(--ink);font:600 14px 'Inter','Zen Kaku Gothic New',sans-serif;padding:7px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--pink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+input,select,.add{font:400 14px 'Inter','Zen Kaku Gothic New',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+input{flex:1 1 100px;min-width:100px;max-width:240px}
+.sel{position:relative;display:inline-flex}
+select{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:pointer}
+.ico{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:'liga';position:absolute;right:10px;top:50%;transform:translateY(-50%);width:22px;overflow:hidden;color:var(--mute);pointer-events:none}
+.add{cursor:pointer;color:var(--pink);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.group{margin-bottom:34px}
+.ghead{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #AC1456;padding-bottom:6px;margin-bottom:14px}
+.ghead h2{font:800 20px 'Inter','Zen Kaku Gothic New',sans-serif;margin:0}
+.ghead span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{all:unset;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;border-radius:10px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.card .cover{flex:none}
+.card:focus-visible{outline:2px solid var(--pink)}
+.cover{position:relative;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:10px;color:#fff;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover b{position:relative;font:800 34px/1 'Inter','Zen Kaku Gothic New',sans-serif;opacity:.9}
+.tags{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:11px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:99px;background:rgba(255,255,255,.92);color:#5a2a40}
+.tag.new{background:#AC1456;color:#fff}
+.meta{padding:9px 12px 11px}
+.meta div:first-child{font-weight:600;line-height:1.35}
+.meta div:last-child{color:var(--mute);font-size:12.5px}
+dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,8,16,.6)}
+dialog .cover{aspect-ratio:16/9;border-radius:0}
+.tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));background:#2a1a26;color:#fff;font:500 13px/1.45 'Inter','Zen Kaku Gothic New',sans-serif;padding:6px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .1s}
+.tip.on{opacity:1}
+.panel h2.cut{cursor:default}
+.hov{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(14,6,10,.66);color:#fff;font:600 16px 'Inter','Zen Kaku Gothic New',sans-serif;letter-spacing:.02em;opacity:0;transition:opacity .15s;pointer-events:none}
+.thumb .hov{font-size:12.5px}
+.card:hover .hov,.thumb:hover .hov,.card:focus-visible .hov,.thumb:focus-visible .hov{opacity:1}
+dialog .hov{display:none}
+.dbody{padding:16px 20px 20px}
+.dbody h3{margin:0 0 2px;font:800 22px 'Inter','Zen Kaku Gothic New',sans-serif}
+.credit{display:flex;gap:10px;margin:8px 0;align-items:baseline;flex-wrap:wrap}
+.credit>span{color:var(--mute);width:112px;flex:none;font-size:13px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:1px 11px;font:400 14px 'Inter','Zen Kaku Gothic New',sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--pink);color:var(--pink)}
+.ja{font-size:13px;color:var(--mute);margin-bottom:2px}
+.chip.unk{color:var(--mute);border-style:dashed}
+.src{font-size:12.5px;color:var(--pink);text-decoration:none;border-bottom:1px solid currentColor}
+.ghead h2.unk{color:var(--mute)}
+.panel h2.unk{background:var(--mute)}
+.yt{display:inline-block;margin-top:12px;background:#AC1456;color:#fff;text-decoration:none;font-weight:600;padding:9px 18px;border-radius:8px}
+.close{position:absolute;top:10px;right:10px;margin:0;border:0;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;width:32px;height:32px;font-size:15px;line-height:1;cursor:pointer;z-index:5}
+.close:hover{background:rgba(0,0,0,.8)}
+.disp{margin-left:auto}
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px 14px;grid-auto-flow:dense}
+.panel{grid-column:span var(--s,1);position:relative;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:22px 8px 8px;margin:0}
+.panel h2{position:absolute;top:-13px;left:10px;margin:0;background:#AC1456;color:#fff;font:800 14px/1.5 'Inter','Zen Kaku Gothic New',sans-serif;padding:1px 12px;border-radius:3px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.thumbs.wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.thumb{all:unset;display:block;position:relative;cursor:pointer;border-radius:4px;overflow:hidden}
+.thumb:focus-visible{outline:2px solid var(--pink)}
+.thumb .cover{padding:0;aspect-ratio:16/9;align-items:center;justify-content:center}
+.thumb .cover b{font-size:18px}
+.pill{position:absolute;left:5px;bottom:5px;z-index:1;background:rgba(255,255,255,.93);color:#5a2a40;font-size:10.5px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:99px}
+.ribbon{position:absolute;top:0;right:0;z-index:1;background:#ffc400;color:#2a1a26;font:800 11px/1.6 'Inter','Zen Kaku Gothic New',sans-serif;padding:0 8px;border-bottom-left-radius:6px}
+@media (max-width:640px){.ov{grid-template-columns:repeat(2,1fr)}.panel{grid-column:1/-1}.disp{margin-left:0}}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
 </style>
 </head>
 <body>
+<div class="wrap">
+  <h1>Sakurazaka46 MV <span class="title-end">Archive<span class="title-dot" aria-hidden="true"></span></span></h1>
+  <p class="sub sub-desktop">An unofficial fan-made archive of Sakurazaka46's music video creators, including composers, arrangers, directors, stylists, and choreographers. Created with deep respect and appreciation for everyone behind the scenes. Thank you, TEAM SAKURAZAKA, for your dedication and incredible work over the years.</p>
+  <details class="sub sub-mobile">
+    <summary><span>An unofficial fan-made archive of Sakurazaka46's music video creators.</span><span class="ico" aria-hidden="true">keyboard_arrow_down</span></summary>
+    <p>Including composers, arrangers, directors, stylists, and choreographers. Created with deep respect and appreciation for everyone behind the scenes. Thank you, TEAM SAKURAZAKA, for your dedication and incredible work over the years.</p>
+  </details>
 
-<div class="lang-toggle">
-  <button class="lang-btn active" id="btn-lang-th" onclick="setLang('th')"> ไทย</button>
-  <button class="lang-btn" id="btn-lang-en" onclick="setLang('en')"> EN</button>
-  <button class="lang-btn" id="btn-lang-ja" onclick="setLang('ja')">日本語</button>
-</div>
-
-<div class="page active" id="page-entry">
-  <div class="app" id="app-entry">
-    <div class="app-header">
-      <div class="app-title" id="app-title-text">Sakurazaka46 Online Meet &amp; Greet Tracker</div>
-      <div class="app-subtitle" id="app-subtitle-text">16th Single『愛MUST BE』</div>
-    </div>
-    <div id="singles-container"></div>
-    <button class="btn-add-single" id="btn-add-single-main" onclick="addSingle()">＋ เพิ่มซิงเกิลใหม่</button>
+  <div class="bar">
+    <div class="tabs" id="tabs" role="group" aria-label="View by"></div>
+    <input id="q" type="search" placeholder="Search" aria-label="Search">
+    <span class="sel"><select id="sg" aria-label="Single or album"></select><span class="ico" aria-hidden="true">keyboard_arrow_down</span></span>
+    <div class="tabs disp" id="disp" role="group" aria-label="Display mode"></div>
   </div>
+  <div id="out"></div>
+  <footer><p id="data-status" role="status" hidden></p><p class="disc">This archive includes only songs with music videos. All information has been independently compiled and may contain inaccuracies. This is an unofficial fan-made project, not affiliated with Sakurazaka46 or Seed &amp; Flower LLC. All rights to original content belong to their respective owners.</p>Made with love and passion. ♡</footer>
 </div>
 
-<div class="page" id="page-table">
-  <div class="app" id="app-table">
-    <div class="tbl-page-header">
-      <button class="btn-back" id="btn-back-main" onclick="showPage('entry')">← กลับไปแก้ไข</button>
-    </div>
-    <div class="action-row">
-      <button class="btn-gcal" id="btn-gcal-main" onclick="exportToGCal()" style="display:none;">📅 เพิ่มใน Google Calendar</button>
-      <button class="btn-save-img" id="btn-save-img-main" onclick="saveAsImage()">⬇ บันทึกเป็นภาพ</button>
-      <button class="btn-save-img" id="btn-copy-main" style="background:#4a4a48;" onclick="copyTableToClipboard()">📋 คัดลอกตาราง</button>
-    </div>
-    <div id="capture-area">
-      <div style="margin-bottom: 1.5rem;">
-        <div class="tbl-page-title">
-          <span id="tbl-title-prefix">ตารางมีตทั้งหมดของ </span><span id="tbl-single-name">—</span>
-        </div>
-        <div class="tbl-page-subtitle" id="tbl-single-subtitle">
-          16th Single『愛MUST BE』
-        </div>
-      </div>
-      <div class="schedule-wrap" id="schedule-wrap"></div>
-    </div>
-  </div>
-</div>
+<dialog id="dlg"></dialog>
 
-<div class="toast" id="toast"></div>
-<div class="download-panel" id="download-panel" aria-live="polite"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-// Helper for JST Conversion
-function toJST(timeStr) {
-  const [h, m] = timeStr.split(':').map(Number);
-  return `${(h + 2)}:${m.toString().padStart(2, '0')}`;
-}
-
-const TRANSLATIONS = {
-  th: {
-    appTitle: "Sakurazaka46 Online Meet & Greet Tracker",
-    appSubtitle: "16th Single『愛MUST BE』",
-    addSingle: "＋ เพิ่มซิงเกิลใหม่",
-    defaultSingleName: "Single",
-    badgeCount: (n) => `♥ ${n} รายการ`,
-    clearSingle: "เคลียร์",
-    confirmClear: "เคลียร์ข้อมูลเมมเบอร์ทั้งหมดในซิงเกิลนี้?",
-    viewTable: "ดูตารางมีต",
-    backBtn: "← กลับไปแก้ไข",
-    gcalBtn: "📅 เพิ่มใน Google Calendar",
-    saveImgBtn: "⬇ บันทึกเป็นภาพ",
-    copyBtn: "📋 คัดลอกตาราง",
-    tblTitlePrefix: "ตารางมีตทั้งหมดของ ",
-    colDay: "วันมีต",
-    sessionLabel: (n) => `ครั้งที่ ${n}`,
-    dayLabel: (n) => `ครั้งที่ ${n}`,
-    booLabel: (n) => `บุ ${n}`,
-    noDateSelected: "ยังไม่ได้เลือกวัน",
-    addMember: "＋ เพิ่มเมมเบอร์",
-    // FIX 2: เปลี่ยน Entry → Check-in ในภาษาไทยด้วย (หัวตาราง)
-    timeInfo: (entry, chat) => `⏱ ตรวจบัตร ${entry} น.  ·  คุย ${chat}`,
-    entryTime: (t) => `${t} น.`,
-    thHeaderEntry: (t) => `Check-in ${t} น.`,
-    tableHeaderTime: (entry, chat) => `Check-in ${entry} น.<br>${chat}`,
-    emptyDash: "—",
-    toastCreatingImg: "กำลังสร้างภาพ...",
-    toastImgSaved: "บันทึกภาพเรียบร้อย!",
-    toastImgReady: "สร้างภาพเรียบร้อย — แตะปุ่มเพื่อบันทึก",
-    toastShareCanceled: "ยกเลิกการบันทึกภาพ",
-    toastNoData: "ยังไม่มีข้อมูล — ใส่เมมเบอร์ก่อนนะ",
-    toastCalOpened: (n) => `เปิด ${n} event ใน Google Calendar`,
-    toastCopied: "คัดลอกตารางแล้ว! นำไปกด 'วาง' ใน Sheets ได้เลย 🌸",
-    toastCopyFail: "คัดลอกไม่สำเร็จ",
-    toastNoBrowser: "เบราว์เซอร์ไม่รองรับการคัดลอก",
-    toastNoTable: "ไม่พบตาราง — ลองกดดูตารางก่อนนะ",
-    fallbackText: "ถ้าไฟล์ไม่ดาวน์โหลดอัตโนมัติ ให้แตะปุ่มนี้",
-    fallbackOpen: "เปิด/บันทึกภาพ",
-    fallbackClose: "ปิด",
-    sheetUnspecified: "ไม่ระบุ",
-    sheetUnit: (n) => `${n} ใบ`,
-    gcalTitle: (sName, booN, ms) => `[มีต] ${sName} บุ${booN}: ${ms}`,
-    gcalEntry: (t) => `เข้าบุ ${t} น.`,
-    gcalWith: "คุยกับ",
-    imgFilename: (name) => `miit-schedule-${name}.png`,
-    defaultDates: [
-      { label:"วันอาทิตย์ที่ 18 ตุลาคม", value:"2026-10-18" },
-      { label:"วันเสาร์ที่ 31 ตุลาคม", value:"2026-10-31" },
-      { label:"วันเสาร์ที่ 21 พฤศจิกายน", value:"2026-11-21" },
-      { label:"วันอาทิตย์ที่ 22 พฤศจิกายน", value:"2026-11-22" },
-      { label:"วันอาทิตย์ที่ 29 พฤศจิกายน", value:"2026-11-29" },
-      { label:"วันอาทิตย์ที่ 13 ธันวาคม", value:"2026-12-13" },
-    ],
-  },
-  en: {
-    appTitle: "Sakurazaka46 Online Meet & Greet Tracker",
-    appSubtitle: "16th Single『愛MUST BE』",
-    addSingle: "＋ Add New Single",
-    defaultSingleName: "Single",
-    badgeCount: (n) => `♥ ${n} booking${n!==1?"s":""}`,
-    clearSingle: "Clear",
-    confirmClear: "Clear all member entries in this single?",
-    viewTable: "♥ View Schedule",
-    backBtn: "← Back to Edit",
-    gcalBtn: "📅 Add to Google Calendar",
-    saveImgBtn: "⬇ Save as Image",
-    copyBtn: "📋 Copy Table",
-    tblTitlePrefix: "Meet & Greet Schedule — ",
-    colDay: "Meet Date",
-    sessionLabel: (n) => `Session ${n}`,
-    dayLabel: (n) => `Session ${n}`,
-    booLabel: (n) => `Round ${n}`,
-    noDateSelected: "No date selected",
-    addMember: "＋ Add Member",
-    timeInfo: (entry, chat) => {
-      const [start, end] = chat.split(' – ');
-      return `⏱ Check-in ${toJST(entry)}  ·  Start ${toJST(start)} – ${toJST(end)} (JST)`;
-    },
-    entryTime: (t) => `${toJST(t)} (JST)`,
-
-    thHeaderEntry: (t) => `Check-in ${toJST(t)} (JST)`,
-    tableHeaderTime: (entry, chat) => {
-      const [start, end] = chat.split(' – ');
-      return `Check-in ${toJST(entry)} (JST)<br>Start ${toJST(start)} – ${toJST(end)}`;
-    },
-    emptyDash: "—",
-    toastCreatingImg: "Creating image...",
-    toastImgSaved: "Image saved!",
-    toastImgReady: "Image ready — tap the button to save",
-    toastShareCanceled: "Image save canceled",
-    toastNoData: "No data yet — add members first",
-    toastCalOpened: (n) => `Opened ${n} event${n!==1?"s":""} in Google Calendar`,
-    toastCopied: "Table copied! Paste into Sheets 🌸",
-    toastCopyFail: "Copy failed",
-    toastNoBrowser: "Browser does not support copy",
-    toastNoTable: "Table not found — open schedule view first",
-    fallbackText: "If the file does not download automatically, tap this button",
-    fallbackOpen: "Open / Save Image",
-    fallbackClose: "Close",
-    sheetUnspecified: "Not specified",
-    sheetUnit: (n) => `${n} sheet${n!==1?"s":""}`,
-    gcalTitle: (sName, booN, ms) => `[Meet] ${sName} Slot ${booN}: ${ms}`,
-    gcalEntry: (t) => `Check-in at ${toJST(t)} (JST)`,
-    gcalWith: "Start with",
-    imgFilename: (name) => `meet-schedule-${name}.png`,
-    defaultDates: [
-      { label:"Sunday, October 18", value:"2026-10-18" },
-      { label:"Saturday, October 31", value:"2026-10-31" },
-      { label:"Saturday, November 21", value:"2026-11-21" },
-      { label:"Sunday, November 22", value:"2026-11-22" },
-      { label:"Sunday, November 29", value:"2026-11-29" },
-      { label:"Sunday, December 13", value:"2026-12-13" },
-    ],
-  },
-  ja: {
-    appTitle: "Sakurazaka46 Online Meet & Greet Tracker",
-    appSubtitle: "16th Single『愛MUST BE』",
-    addSingle: "＋ シングルを追加",
-    defaultSingleName: "Single",
-    badgeCount: (n) => `♥ ${n} 件`,
-    clearSingle: "クリア",
-    confirmClear: "このシングルのメンバー入力をすべてクリアしますか？",
-    viewTable: "ミーグリ表を見る",
-    backBtn: "← 編集に戻る",
-    gcalBtn: "📅 Google Calendar に追加",
-    saveImgBtn: "⬇ 画像として保存",
-    copyBtn: "📋 表をコピー",
-    tblTitlePrefix: "ミーグリ予定表 — ",
-    colDay: "開催日",
-    sessionLabel: (n) => `第${n}日程`,
-    dayLabel: (n) => `第${n}日程`,
-    booLabel: (n) => `${n}部`,
-    noDateSelected: "日付未選択",
-    addMember: "＋ メンバーを追加",
-    timeInfo: (entry, chat) => {
-      const [start, end] = chat.split(' – ');
-      return `⏱ 受付 ${toJST(entry)}  ·  開始 ${toJST(start)} – ${toJST(end)} (JST)`;
-    },
-    entryTime: (t) => `${toJST(t)} (JST)`,
-    thHeaderEntry: (t) => `受付 ${toJST(t)} (JST)`,
-    tableHeaderTime: (entry, chat) => {
-      const [start, end] = chat.split(' – ');
-      return `受付 ${toJST(entry)} (JST)<br>開始 ${toJST(start)} – ${toJST(end)}`;
-    },
-    emptyDash: "—",
-    toastCreatingImg: "画像を作成中...",
-    toastImgSaved: "画像を保存しました！",
-    toastImgReady: "画像を作成しました — ボタンをタップして保存してください",
-    toastShareCanceled: "画像の保存をキャンセルしました",
-    toastNoData: "まだデータがありません — 先にメンバーを追加してください",
-    toastCalOpened: (n) => `${n}件のイベントを Google Calendar で開きました`,
-    toastCopied: "表をコピーしました！Sheets に貼り付けできます 🌸",
-    toastCopyFail: "コピーに失敗しました",
-    toastNoBrowser: "このブラウザはコピーに対応していません",
-    toastNoTable: "表が見つかりません — 先に予定表を開いてください",
-    fallbackText: "自動で保存されない場合は、このボタンをタップしてください",
-    fallbackOpen: "画像を開く / 保存",
-    fallbackClose: "閉じる",
-    sheetUnspecified: "未指定",
-    sheetUnit: (n) => `${n}枚`,
-    gcalTitle: (sName, booN, ms) => `[ミーグリ] ${sName} ${booN}部: ${ms}`,
-    gcalEntry: (t) => `受付 ${toJST(t)} (JST)`,
-    gcalWith: "参加メンバー",
-    imgFilename: (name) => `meet-schedule-${name}.png`,
-    defaultDates: [
-      { label:"10月18日（日）", value:"2026-10-18" },
-      { label:"10月31日（土）", value:"2026-10-31" },
-      { label:"11月21日（土）", value:"2026-11-21" },
-      { label:"11月22日（日）", value:"2026-11-22" },
-      { label:"11月29日（日）", value:"2026-11-29" },
-      { label:"12月13日（日）", value:"2026-12-13" },
-    ],
-  }
-};
-
-const TH_DAYS = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
-const TH_MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
-const EN_DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const EN_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const JA_DAYS = ["日","月","火","水","木","金","土"];
-
-function formatDateTH(val) {
-  if (!val) return "";
-  const d = new Date(val + "T12:00:00");
-  return `วัน${TH_DAYS[d.getDay()]}ที่ ${d.getDate()} ${TH_MONTHS[d.getMonth()]}`;
-}
-function formatDateEN(val) {
-  if (!val) return "";
-  const d = new Date(val + "T12:00:00");
-  return `${EN_DAYS[d.getDay()]}, ${EN_MONTHS[d.getMonth()]} ${d.getDate()}`;
-}
-function formatDateJA(val) {
-  if (!val) return "";
-  const d = new Date(val + "T12:00:00");
-  return `${d.getMonth() + 1}月${d.getDate()}日（${JA_DAYS[d.getDay()]}）`;
-}
-function formatDate(val) {
-  if (lang === "th") return formatDateTH(val);
-  if (lang === "ja") return formatDateJA(val);
-  return formatDateEN(val);
-}
-
-const savedLang = localStorage.getItem("sakura_lang");
-let lang = TRANSLATIONS[savedLang] ? savedLang : "th";
-
-function t(key, ...args) {
-  const val = TRANSLATIONS[lang][key];
-  return typeof val === "function" ? val(...args) : val;
-}
-
-function updateLangButtons() {
-  document.getElementById("btn-lang-th").classList.toggle("active", lang === "th");
-  document.getElementById("btn-lang-en").classList.toggle("active", lang === "en");
-  document.getElementById("btn-lang-ja").classList.toggle("active", lang === "ja");
-}
-
-function setLang(l) {
-  lang = l;
-  localStorage.setItem("sakura_lang", l);
-  updateLangButtons();
-  updateStaticUI();
-  data.forEach(s => s.days.forEach(d => { if (d.date) d.dateLabel = formatDate(d.date); }));
-  render();
-  if (document.getElementById("page-table").classList.contains("active") && currentSingleId) {
-    const single = data.find(s => s.id === currentSingleId);
-    if (single) renderTablePage(single);
-  }
-}
-
-function updateStaticUI() {
-  document.getElementById("app-title-text").textContent = t("appTitle");
-  document.getElementById("app-subtitle-text").textContent = t("appSubtitle");
-  document.getElementById("btn-add-single-main").textContent = t("addSingle");
-  document.getElementById("btn-back-main").textContent = t("backBtn");
-  document.getElementById("btn-gcal-main").textContent = t("gcalBtn");
-  document.getElementById("btn-save-img-main").textContent = t("saveImgBtn");
-  document.getElementById("btn-copy-main").textContent = t("copyBtn");
-  document.getElementById("tbl-title-prefix").textContent = t("tblTitlePrefix");
-  document.getElementById("tbl-single-subtitle").textContent = t("appSubtitle");
-}
-
-const BOO_TIMES = [
-  { num:1, entry:"8:45", chat:"9:00 – 10:00" },
-  { num:2, entry:"10:15", chat:"10:30 – 11:30" },
-  { num:3, entry:"12:15", chat:"12:30 – 13:30" },
-  { num:4, entry:"13:45", chat:"14:00 – 15:00" },
-  { num:5, entry:"15:15", chat:"15:30 – 16:30" },
-  { num:6, entry:"16:45", chat:"17:00 – 18:00" },
+// Rows mirror the sheet: type names directly, separate several people with commas
+// date is the official MV premiere calendar date in Japan (JST, YYYY-MM-DD).
+let rows=[
+ {"title": "Nobody's fault", "date": "2020-11-11", "yt": "fagRTasDcKo", "single": 1, "main": 1, "director": "Shohei Goto", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "橋本寛人", "production": "AOI Pro.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1328961602968805376?s=20", "srcStylist": "https://www.instagram.com/p/CIdNikvDUcU", "music": "デレク・ターナー", "arrangement": "野中“まさ”雄一"},
+ {"title": "Naze Koi wo Shite Konakattandarou?", "titleJa": "なぜ　恋をして来なかったんだろう？", "date": "2020-11-18", "yt": "S4gEJIyLHlM", "single": 1, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Kimika Onai", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/1328982298096590849?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1328961602968805376?s=20", "srcStylist": "https://x.com/kimikatrock/status/1329888305882664962?s=20", "music": "SoichiroK・Nozomu.S", "arrangement": "Soulife"},
+ {"title": "Buddies", "date": "2020-11-27", "yt": "yT5S7Cy5cCE", "single": 1, "director": "Yudai Maruyama", "choreographer": "TAKAHIRO", "stylist": "Kimika Onai", "producer": "橋本寛人(AOI Pro.) 、渡辺敬太(isai Inc.)", "production": "isai Inc.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1332295527178747906?s=20", "srcStylist": "https://x.com/kimikatrock/status/1333006165840601088?s=20", "music": "中村泰輔", "arrangement": "中村泰輔"},
+ {"title": "BAN", "date": "2021-03-17", "yt": "fPZ37t3nvco", "single": 2, "main": 1, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/1372039624214777861?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1372020904742461440?s=20", "music": "A-NOTE・S-TONE", "arrangement": "APAZZI"},
+ {"title": "Guuzen no Kotae", "titleJa": "偶然の答え", "date": "2021-03-23", "yt": "_ZCf_iLMwn0", "single": 2, "director": "Nozumu Hayashi", "choreographer": "TAKAHIRO", "stylist": "Kazuki Yunoki", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://eizo100.jp/archives/member/nozomuh", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1374352177104252932?s=20", "music": "YU-JIN", "arrangement": "TomoLow"},
+ {"title": "Omotta Yori mo Sabishikunai", "titleJa": "思ったよりも寂しくない", "date": "2021-03-31", "yt": "D0W44Z3D3wo", "single": 2, "director": "Shohei Goto", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "橋本寛人(AOI Pro.)・渡辺敬太(isai Inc.)", "production": "isai Inc.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1377169564966871040?s=20", "srcStylist": "https://x.com/ichinosawa_/status/1377535098707341312, https://www.instagram.com/p/CNPfXAmMj45/", "music": "辻村有記・伊藤賢", "arrangement": "伊藤賢・辻村有記"},
+ {"title": "Nagaredama", "titleJa": "流れ弾", "date": "2021-09-12", "yt": "drCopBcrxRM", "single": 3, "main": 1, "director": "Kazuma Ikeda", "choreographer": "TAKAHIRO", "stylist": "SUGI(FINEST),Yuuka Kawabe(FINEST)", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1437039376836403205?s=20", "music": "デレク・ターナー", "arrangement": "武藤星児"},
+ {"title": "Dead end", "date": "2021-09-19", "yt": "FEfJB32wvsk", "single": 3, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/1439582551228616704?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1439589847644053506?s=20", "srcStylist": "https://sakurazaka46.com/s/s46/diary/detail/41107?ima=0000&cd=blog", "music": "加賀爪タッド, TomoLow", "arrangement": "TomoLow"},
+ {"title": "Mugon no Uchuu", "titleJa": "無言の宇宙", "date": "2021-09-28", "yt": "7GZGTse6dUs", "single": 3, "director": "Spikey John", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "橋本寛人(AOI Pro.) 、渡辺敬太(isai Inc.)", "production": "isai Inc.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1442710230475759624?s=20", "srcStylist": "https://x.com/ichinosawa_/status/1443327388016791554?s=20, https://www.instagram.com/p/CUbIN5LPLuR/", "music": "barbora, TomoLow", "arrangement": "TomoLow"},
+ {"title": "Samidare yo", "titleJa": "五月雨よ", "date": "2022-03-10", "yt": "3boaeE3dwMs", "single": 4, "main": 1, "director": "Hideto Hotta", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "橋本寛人(AOI Pro.) 、渡辺敬太(isai Inc.)", "production": "isai Inc.", "srcDirector": "https://x.com/hotta_desu/status/1501784745650257921?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1501756516235628546?s=20", "srcStylist": "https://www.instagram.com/p/Ca_hSy8LzoT", "music": "温詞", "arrangement": "温詞, TomoLow"},
+ {"title": "Boku no Dilemma", "titleJa": "僕のジレンマ", "date": "2022-03-25", "yt": "ZBk4V-uqcXs", "single": 4, "director": "Erika Konno", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "中村卓郎", "production": "祭", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1507342357712498688?s=20", "srcStylist": "https://x.com/ichinosawa_/status/1507488382166872066?s=20", "music": "中村泰輔", "arrangement": "TomoLow"},
+ {"title": "Shakankyori", "titleJa": "車間距離", "date": "2022-03-29", "yt": "MKXSWXlSOB0", "single": 4, "director": "Yoshihiro Mori", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "橋本寛人", "production": "AOI Pro.", "srcDirector": "https://x.com/HlROTO_/status/1508781627581018119?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1508798782569336845?s=20", "srcStylist": "https://x.com/ichinosawa_/status/1509059737899323392?s=20", "music": "Toshikazu.K", "arrangement": "Smile From The Streets"},
+ {"title": "Masatsukeisu", "titleJa": "摩擦係数", "date": "2022-07-13", "yt": "D8piCp9XMKA", "album": 1, "main": 1, "director": "Kazuma Ikeda", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1547215623562076160?s=20", "music": "家原正樹, Giz'Mo (from Jam9)", "arrangement": "家原正樹"},
+ {"title": "Sakurazuki", "titleJa": "桜月", "date": "2023-01-25", "yt": "zKLgrxHDgls", "single": 5, "main": 1, "director": "Erika Konno", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "中村卓郎", "production": "祭", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1618083598334316545?s=20", "srcStylist": "https://x.com/tanakadaisuke18/status/1618240891776557056?s=20", "music": "ナスカ", "arrangement": "the Third"},
+ {"title": "Cool", "date": "2023-02-07", "yt": "XEKPn3WbksE", "single": 5, "director": "Takumi Koyama", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://www.instagram.com/takumi506k/p/CoYllJqSIWX/", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1622945330319982592?s=20", "srcStylist": "https://www.instagram.com/p/CouJcJGyIRn", "music": "CHOCOLATE MIX", "arrangement": "CHOCOLATE MIX"},
+ {"title": "Natsu no Chikamichi", "titleJa": "夏の近道", "date": "2023-02-11", "yt": "nV1DHIWSdEo", "single": 5, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi, KEISUKE YOSHIDA", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/1624267644865241090?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1624258890434252800?s=20", "music": "井上トモノリ", "arrangement": "APAZZI"},
+ {"title": "Sono Hi made", "titleJa": "その日まで", "date": "2022-10-26", "yt": "F2lWsUJotmc", "single": 5, "director": "Shohei Goto", "choreographer": "TAKAHIRO", "stylist": "Kimika Onai", "producer": "橋本寛人(AOI Pro.) 、渡辺敬太(isai Inc.)", "production": "isai Inc.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1585257196048502785?s=20", "srcStylist": "https://x.com/kimikatrock/status/1585677161100632064?s=20", "music": "温詞", "arrangement": "セキヤカナデ, 温詞"},
+ {"title": "Start over!", "date": "2023-05-30", "yt": "YJRFD1AdaUE", "single": 6, "main": 1, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1663537259323457537?s=20", "music": "ナスカ", "arrangement": "mellow"},
+ {"title": "Seijaku no Bouryoku", "titleJa": "静寂の暴力", "date": "2023-06-14", "yt": "uhbvX4GUrpE", "single": 6, "director": "Kazuma Ikeda", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1668970103105531906?s=20", "srcStylist": "https://x.com/ichinosawa_/status/1669095853682987008?s=20", "music": "辻村有記・伊藤賢", "arrangement": "辻村有記・伊藤賢"},
+ {"title": "Drone Senkaichuu", "titleJa": "ドローン旋回中", "date": "2023-06-26", "yt": "rNwzfyr07SM", "single": 6, "director": "Shohei Goto", "choreographer": "TAKAHIRO", "stylist": "大塚明日香/合田凪沙/森山綾香/酒井望里(ALCATROCK)", "producer": "橋本寛人(AOI Pro.) 、渡辺敬太(isai Inc.)", "production": "isai Inc.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1673333627852054535?s=20", "music": "A-NOTE", "arrangement": "S-TONE"},
+ {"title": "Shoninyokkyu", "titleJa": "承認欲求", "date": "2023-09-25", "yt": "x_BjvhMW9TE", "single": 7, "main": 1, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/1706315539281318025?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1706296145482539501?s=20", "music": "浦島健太, 加藤優希", "arrangement": "加藤優希"},
+ {"title": "Mamoribito", "titleJa": "マモリビト", "date": "2023-10-06", "yt": "I8JZbNTl5rM", "single": 7, "director": "Ryohei Shingu", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "中村卓郎", "production": "祭", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1710280667601441108?s=20", "srcStylist": "https://www.instagram.com/p/CyFGDJjyqao/", "music": "Hiro Hoashi", "arrangement": "Hiro Hoashi"},
+ {"title": "Sukimakazeyo", "titleJa": "隙間風よ", "date": "2023-10-16", "yt": "5Z4emyH-fME", "single": 7, "director": "Kazuma Ikeda", "choreographer": "TAKAHIRO", "stylist": "SUGI(FINEST), Daisuke Morimune(FINEST)", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1713912361034387663?s=20", "music": "A-NOTE, S-TONE", "arrangement": "A-NOTE, S-TONE"},
+ {"title": "Kimi ga Sayonara Ietatte...", "titleJa": "君がサヨナラ言えたって・・・", "date": "2024-01-11", "yt": "1SQWKDr_GfA", "single": 7, "director": "Ryohei Shingu", "choreographer": "shoji (s**t kingz)", "stylist": "Takeru Sakai", "producer": "橋本寛人(AOI Pro.) 、渡辺敬太(isai Inc.)", "production": "isai Inc.", "srcDirector": "https://x.com/HlROTO_/status/1745443838234329458?s=20", "srcChoreographer": "https://www.instagram.com/p/C22C7cURtsK/", "music": "YSU", "arrangement": "YSU"},
+ {"title": "Ikutsu no Koro ni Modoritai no Ka?", "titleJa": "何歳の頃に戻りたいのか？", "date": "2024-01-24", "yt": "7xx66mR_HeE", "single": 8, "main": 1, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/1750150730542153822?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1750177614659219691?s=20", "srcStylist": "https://soen.tokyo/fashion/news/sakurazakamv240125/", "music": "ナスカ", "arrangement": "APAZZI"},
+ {"title": "Abura wo Sase!", "titleJa": "油を注せ！", "date": "2024-02-06", "yt": "x9a0_2aGeWU", "single": 8, "director": "Takumi Koyama", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://www.instagram.com/takumi506k/p/DXrXiv5kgth/", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1754880462743302274?s=20", "music": "辻村有記・伊藤賢", "arrangement": "辻村有記・伊藤賢"},
+ {"title": "Nando LOVE SONG no Kashi wo Yomikaeshita darou", "titleJa": "何度　LOVE SONGの歌詞を読み返しただろう", "date": "2024-02-19", "yt": "tltXZSiAAdQ", "single": 8, "director": "Kazuma Ikeda", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1759566036771483787?s=20", "srcStylist": "https://www.instagram.com/___futaba_/p/C441P8FvC_k/", "music": "温詞", "arrangement": "TomoLow"},
+ {"title": "Jigoujitoku", "titleJa": "自業自得", "date": "2024-06-05", "yt": "Rs-Y9MtHsoo", "single": 9, "main": 1, "director": "Kazuma Ikeda", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1798365183192322366?s=20", "srcStylist": "https://x.com/remitakenouchi/status/1798359330506608915?s=20", "music": "中村泰輔", "arrangement": "中村泰輔"},
+ {"title": "Hikikomoru Jikan wa Nai", "titleJa": "引きこもる時間はない", "date": "2024-06-24", "yt": "KYvq8-xY1Gg", "single": 9, "director": "Daiki Kamoshita", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1805213304245330072?s=20", "srcStylist": "https://x.com/remitakenouchi/status/1805216484043677782?s=20", "music": "バグベア", "arrangement": "APAZZI"},
+ {"title": "Aishiai Nasai", "titleJa": "愛し合いなさい", "date": "2024-06-19", "yt": "MAP3cnAexxM", "single": 9, "director": "Shintaro Sakai", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1803416519025762370?s=20", "music": "youth case, TAKAROT, Shoma Yamamoto", "arrangement": "TAKAROT, Shoma Yamamoto"},
+ {"title": "I want tomorrow to come", "date": "2024-09-25", "yt": "07JLD3d1-W0", "single": 10, "main": 1, "director": "Hiroki Nakamura", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "中村卓郎", "production": "祭", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1838928425459003572?s=20", "music": "ナスカ", "arrangement": "mellow"},
+ {"title": "Boku wa Boku wo Suki ni Narenai", "titleJa": "僕は僕を好きになれない", "date": "2024-10-04", "yt": "Ktu_LGjGd7A", "single": 10, "director": "G2 Yuki Tsujimoto", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/YukiTsujimoto/status/1842449992973488628?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1842191857453068634?s=20", "srcStylist": "https://x.com/ichinosawa_/status/1842418820637667826?s=20", "music": "河原レオ", "arrangement": "河原レオ"},
+ {"title": "Honshitsuteki na Koto", "titleJa": "本質的なこと", "date": "2024-10-18", "yt": "iZhbx2mcmug", "single": 10, "director": "Erika Konno", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "中村卓郎", "production": "祭", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1847263895402197248?s=20", "srcStylist": "https://x.com/remitakenouchi/status/1847599926852862297?s=20", "music": "yoss, 尾上榛", "arrangement": "TomoLow"},
+ {"title": "UDAGAWA GENERATION", "date": "2025-02-05", "yt": "qP52sh7PzYA", "single": 11, "main": 1, "director": "Kazuma Ikeda", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1887147110463914177?s=20", "music": "シライシ紗トリ", "arrangement": "APAZZI"},
+ {"title": "Nothing special", "date": "2025-02-12", "yt": "WdUBD5slEnc", "single": 11, "director": "G2 Yuki Tsujimoto", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/YukiTsujimoto/status/1889665764891967977?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1889665783854444587?s=20", "srcStylist": "https://www.instagram.com/p/DJoBIS4SDNb/", "music": "SABURO", "arrangement": "APAZZI"},
+ {"title": "Nightmare Shoukogun", "titleJa": "Nightmare症候群", "date": "2025-02-17", "yt": "Grx5AhU14QU", "single": 11, "director": "Shun Murakami", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1891482656409628963?s=20", "srcStylist": "https://x.com/ichinosawa_/status/1891634281199350242?s=20", "music": "中村泰輔, TomoLow", "arrangement": "中村泰輔, TomoLow"},
+ {"title": "Addiction", "date": "2025-04-27", "yt": "ReuFa_D1Vok", "album": 2, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/1916474271733363021?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1916468530356297782?s=20", "music": "浦島健太, 野口大志", "arrangement": "APAZZI"},
+ {"title": "Make or Break", "date": "2025-06-10", "yt": "nTxTTZ0QLrI", "single": 12, "main": 1, "director": "G2 Yuki Tsujimoto", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1932425872826630336?s=20", "music": "Takuya Harada, MiNE, Atsushi Shimada", "arrangement": "佐々木裕"},
+ {"title": "Shindafuri", "titleJa": "死んだふり", "date": "2025-06-16", "yt": "WNH_ReRMt5k", "single": 12, "director": "Shohei Goto", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "渡邊敬太(isai Inc.)", "production": "isai Inc., Kob LLC", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1934600757539725740?s=20", "music": "温詞, TomoLow", "arrangement": "TomoLow"},
+ {"title": "Minato-ku Parsley", "titleJa": "港区パセリ", "date": "2025-06-23", "yt": "aLu4oyQ2zdw", "single": 12, "director": "Shun Murakami", "choreographer": "TAKAHIRO", "stylist": "SUGI(FINEST),Yuuka Kawabe(FINEST)", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1937163743026385344?s=20", "music": "田中俊亮", "arrangement": "田中俊亮"},
+ {"title": "Alter ego", "date": "2025-09-26", "yt": "gQ7l_hav-bA", "single": 13, "director": "G2 Yuki Tsujimoto", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1971592478521536932?s=20", "music": "youth case", "arrangement": "花村智志"},
+ {"title": "Unhappy birthday Koubun", "titleJa": "Unhappy birthday構文", "date": "2025-10-16", "yt": "hBfDlIN0WtI", "single": 13, "main": 1, "director": "Masaki Watanabe", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/maxillajp/status/1978809817595547822?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1978507460047462532?s=20", "music": "ナスカ", "arrangement": "Stella"},
+ {"title": "Kogarashi wa Nakanai", "titleJa": "木枯らしは泣かない", "date": "2025-10-24", "yt": "aQ1iXj4oXfI", "single": 13, "director": "Takumi Koyama", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/1981530919531106783?s=20", "music": "鶴久政治, カトウリョータ", "arrangement": "鶴久政治, カトウリョータ"},
+ {"title": "The growing up train", "date": "2026-02-12", "yt": "Rk54JNn7Qw4", "single": 14, "main": 1, "director": "Kazuma Ikeda", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/2021602043409096920?s=20", "music": "APAZZI", "arrangement": "樫原伸彦"},
+ {"title": "Dried fruit", "titleJa": "ドライフルーツ", "date": "2026-03-07", "yt": "iCjPelKCm7w", "single": 14, "director": "ISSEI TERADA", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/2029939899080822916?s=20", "srcStylist": "https://www.instagram.com/p/DWqtF85j1I5", "music": "LEE LAB", "arrangement": "花村智志"},
+ {"title": "Kougen", "titleJa": "光源", "date": "2026-02-28", "yt": "7pusekGNE-o", "single": 14, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/2027409422608388228?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/2027413308945653859?s=20", "music": "本田光史郎", "arrangement": "本田光史郎"},
+ {"title": "Lonesome rabbit", "date": "2026-05-19", "yt": "4HfAH746QJo", "single": 15, "main": 1, "director": "Masaki Watanabe", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://www.instagram.com/masakebab/p/DYrsmUOEsxb/", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/2056396319275827533?s=20", "srcStylist": "https://x.com/remiremipan/status/2058173847044599964?s=20", "music": "さいとう涼, RIKE, Funk Uchino, THE ARCHITECTS", "arrangement": "さいとう涼"},
+ {"title": "Coin Laundry", "titleJa": "コインランドリー", "date": "2026-05-26", "yt": "ae6N-FcsJmQ", "single": 15, "director": "Erika Konno", "choreographer": "TAKAHIRO", "stylist": "TEN10", "producer": "中村卓郎", "production": "祭 6e Project", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/2058930738951803311?s=20", "srcStylist": "https://x.com/ebiflying08/status/2090056531836620861?s=20", "music": "youth case", "arrangement": "花村智志"},
+ {"title": "What's “KAZOKU”?", "date": "2026-06-08", "yt": "4SdeuouXcWI", "single": 15, "director": "Takuto Shimpo", "choreographer": "Sota(GANMI)", "stylist": "入江陽子", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/Sota_ganmi/status/2063978536365617658?s=20", "music": "BOYHOOD", "arrangement": "BOYHOOD"},
+ {"title": "We got your back", "date": "2026-06-26", "yt": "VD38V6K9lyI", "single": 15, "director": "Hidenobu Tanabe", "choreographer": "TAKAHIRO", "stylist": "TEN10", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/2070493731049111783?s=20", "srcStylist": "https://x.com/ebiflying08/status/2098028709290901522?s=20", "music": "川浦正大", "arrangement": "川浦正大"},
+ {"title": "Ai MUST BE", "titleJa": "愛MUST BE", "date": "2026-09-17", "yt": "Sp4xl7wtqtc", "single": 16, "main": 1, "director": "Hidejin Kato", "choreographer": "TAKAHIRO", "stylist": "Remi Takenouchi", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/hidejin_0/status/2100253924779503697?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/2100257019630682280?s=20", "srcStylist": "https://x.com/remiremipan/status/2100395149989970010?s=20", "new": 1, "music": "ツキダタダシ", "arrangement": "ツキダタダシ, 佐藤亘"},
+ {"title": "Jishou Ballet Dancer", "titleJa": "自称バレエダンサー", "date": "2026-10-03", "yt": "G0NTHaW8eXw", "single": 16, "director": "G2 Yuki Tsujimoto", "choreographer": "TAKAHIRO", "stylist": "Yudai Ichinosawa", "producer": "小浜元（P.I.C.S.）", "production": "P.I.C.S.", "srcDirector": "https://x.com/YukiTsujimoto/status/2106049179323883856?s=20", "srcChoreographer": "https://x.com/TAKAHIRO_UENO_/status/2106062103639703569?s=20", "new": 1, "music": "ナスカ", "arrangement": "Stella"},
+ {"title": "Genkyou", "titleJa": "元凶", "date": "2026-10-07", "yt": "88-asxwFoI4", "single": 16, "director": "YERD", "choreographer": "Kitabatake Himawari", "stylist": "MIKAGE SHIN", "producer": "中村卓郎", "production": "祭 6e Project", "srcChoreographer": "https://x.com/himalili_0407/status/2107488207520874869?s=20", "srcStylist": "https://x.com/MIKAGE_SHIN_/status/2107492379397947845?s=20, https://x.com/remiremipan/status/2107499971406876817?s=20", "new": 1, "music": "敬也-amazuti-, TomoLow", "arrangement": "TomoLow"}
 ];
 
-const MEMBERS = [
-  "Endo Hikari","Ozono Rei","Onuma Akiho","Kousaka Marino","Tamura Hono",
-  "Fujiyoshi Karin","Matsuda Rina","Morita Hikaru","Moriya Rena",
-  "Yamasaki Ten","Ishimori Rika","Endo Riko","Odakura Reina","Kojima Nagisa",
-  "Taniguchi Airi","Nakashima Yuzuki","Matono Mio","Mukai Itoha","Murai Yu",
-  "Murayama Miu","Yamashita Shizuki","Asai Konomi","Inaguma Hina","Katsumata Haru",
-  "Sato Neo","Nakagawa Chihiro","Matsumoto Wako","Meguro Hiiro","Yamakawa Ui",
-  "Yamada Momomi"
-];
-
-const memberColors = {
-  "Endo Hikari":      { bg:"#f6e6ff", text:"#7a30a5" },
-  "Ozono Rei":        { bg:"#d9cfff", text:"#584d82" },
-  "Onuma Akiho":      { bg:"#fffae0", text:"#3ea7c8" },
-  "Kousaka Marino":   { bg:"#8ccc53", text:"#407610" },
-  "Tamura Hono":      { bg:"#b1e9fa", text:"#127d9e" },
-  "Fujiyoshi Karin":  { bg:"#e2daff", text:"#473881" },
-  "Matsuda Rina":     { bg:"#fffade", text:"#0d783e" },
-  "Morita Hikaru":    { bg:"#ffdede", text:"#095389" },
-  "Moriya Rena":      { bg:"#fffadd", text:"#c12379" },
-  "Yamasaki Ten":     { bg:"#eafff4", text:"#02ae51" },
-  "Ishimori Rika":    { bg:"#ffe2f2", text:"#02853e" },
-  "Endo Riko":        { bg:"#ffedfa", text:"#352b5c" },
-  "Odakura Reina":    { bg:"#ffeefb", text:"#ff2ccd" },
-  "Kojima Nagisa":    { bg:"#fff7ee", text:"#0a6683" },
-  "Taniguchi Airi":   { bg:"#ffe0e0", text:"#370b69" },
-  "Nakashima Yuzuki": { bg:"#ffe7f4", text:"#e22b8f" },
-  "Matono Mio":       { bg:"#e9faff", text:"#004382" },
-  "Mukai Itoha":      { bg:"#effff9", text:"#004382" },
-  "Murai Yu":         { bg:"#faf2ff", text:"#154467" },
-  "Murayama Miu":     { bg:"#faeaff", text:"#5e0d79" },
-  "Yamashita Shizuki":{ bg:"#ffe7e7", text:"#064973" },
-  "Asai Konomi":      { bg:"#e9fff7", text:"#b40303" },
-  "Inaguma Hina":     { bg:"#ffefde", text:"#1e654b" },
-  "Katsumata Haru":   { bg:"#ffeefa", text:"#850000" },
-  "Sato Neo":         { bg:"#ffe8f9", text:"#05607c" },
-  "Nakagawa Chihiro": { bg:"#fffcec", text:"#34256e" },
-  "Matsumoto Wako":   { bg:"#e8fff7", text:"#28604b" },
-  "Meguro Hiiro":     { bg:"#fff1fb", text:"#af0d89" },
-  "Yamakawa Ui":      { bg:"#eefcff", text:"#31758a" },
-  "Yamada Momomi":    { bg:"#e3f8ff", text:"#473687" },
-};
-
-let data = [], singleCount = 0, openSingles = {}, openBoos = {};
-let currentSingleId = null;
-
-function uid() { return Math.random().toString(36).slice(2,9); }
-
-function saveToLocal() {
-  const state = { data, singleCount, openSingles, openBoos, lang };
-  localStorage.setItem("sakura_miit_storage_16th", JSON.stringify(state));
-}
-
-function loadFromLocal() {
-  const saved = localStorage.getItem("sakura_miit_storage_16th");
-  if (saved) {
-    const state = JSON.parse(saved);
-    data = state.data;
-    singleCount = state.singleCount;
-    openSingles = state.openSingles || {};
-    openBoos = state.openBoos || {};
-    if (state.lang && TRANSLATIONS[state.lang]) { lang = state.lang; }
-    return true;
+// Live data from the MV tab only. The bundled rows above are an offline fallback.
+const SHEET_URL="https://docs.google.com/spreadsheets/d/1HE9BWioUppZ4L2D6_BTPvU9hpYcOrm8XI4CmHKatNaI/gviz/tq?gid=672121779&headers=1&tqx=out:csv";
+function parseCSV(input){
+  const text=input.replace(/^\uFEFF/,"");const records=[];let record=[],field="",quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){
+      if(c==='"'&&text[i+1]==='"'){field+='"';i++;}
+      else if(c==='"')quoted=false;
+      else field+=c;
+    }else if(c==='"'&&field==="")quoted=true;
+    else if(c===","){record.push(field);field="";}
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r"&&text[i+1]==="\n")i++;
+      record.push(field);records.push(record);record=[];field="";
+    }else field+=c;
   }
-  return false;
+  if(quoted)throw new Error("Unclosed CSV quote");
+  if(field!==""||record.length){record.push(field);records.push(record);}
+  return records;
 }
-
-function getMemberColor(name) { return memberColors[name] || { bg:"#f5f5f4", text:"#6b6b67" }; }
-
-function newSingle() {
-  if (singleCount === 0) singleCount = 15;
-  singleCount++;
-  const defaultDates = TRANSLATIONS[lang].defaultDates;
-  return {
-    id: uid(),
-    name: `${t("defaultSingleName")} ${singleCount}`,
-    days: defaultDates.map((dd, i) => ({
-      id: uid(),
-      label: t("dayLabel", i + 1),
-      date: dd.value,
-      dateLabel: dd.label,
-      boos: BOO_TIMES.map(() => ({ id: uid(), members: [] }))
-    }))
-  };
-}
-
-function addSingle() { const s = newSingle(); data.push(s); openSingles[s.id] = true; render(); }
-function clearSingle(sid) {
-  if (!confirm(t("confirmClear"))) return;
-  const single = data.find(s => s.id === sid);
-  if (!single) return;
-  single.days.forEach(day => day.boos.forEach(boo => { boo.members = []; }));
-  Object.keys(openBoos).forEach(key => {
-    if (key.startsWith(`${sid}-`)) delete openBoos[key];
-  });
-  render();
-}
-function toggleSingle(sid) { openSingles[sid] = !openSingles[sid]; render(); }
-function toggleBoo(key) { openBoos[key] = !openBoos[key]; render(); }
-
-function addMember(sid, di, bi) { data.find(s=>s.id===sid).days[di].boos[bi].members.push({id:uid(),name:MEMBERS[0],sheets:1}); render(); }
-function removeMember(sid, di, bi, mid) { const b=data.find(s=>s.id===sid).days[di].boos[bi]; b.members=b.members.filter(m=>m.id!==mid); render(); }
-function updateMemberName(sid,di,bi,mid,v) { data.find(s=>s.id===sid).days[di].boos[bi].members.find(m=>m.id===mid).name=v; render(); }
-function updateMemberSheets(sid,di,bi,mid,v){ data.find(s=>s.id===sid).days[di].boos[bi].members.find(m=>m.id===mid).sheets=parseSheetValue(v); render(); }
-function updateSingleName(sid, v) { data.find(s=>s.id===sid).name=v; saveToLocal(); }
-function updateDayDate(sid, di, v) { const d=data.find(s=>s.id===sid).days[di]; d.date=v; d.dateLabel=formatDate(v); render(); }
-
-function parseSheetValue(v) {
-  const n = parseInt(v, 10);
-  return Number.isFinite(n) ? n : null;
-}
-
-function hasSheetValue(sheets) {
-  return Number.isInteger(sheets) && sheets > 0;
-}
-
-function sheetLabel(sheets) {
-  return hasSheetValue(sheets) ? t("sheetUnit", sheets) : "";
-}
-
-function memberLabel(member, options = {}) {
-  const label = sheetLabel(member.sheets);
-  if (!label) return member.name;
-  if (options.shortName) return `${member.name.split(" ")[0]} ${label}`;
-  if (options.brackets) return `${member.name} [${label}]`;
-  if (options.parens) return `${member.name}(${label})`;
-  return `${member.name} ${label}`;
-}
-
-function getBooSummary(boo) {
-  if (!boo.members.length) return "";
-  return boo.members.map(m => memberLabel(m, { shortName: true })).join(", ");
-}
-
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  toast.textContent = msg;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 2600);
-}
-
-let pendingDownloadUrl = null;
-
-function dismissDownloadPanel() {
-  const panel = document.getElementById("download-panel");
-  panel.classList.remove("show");
-  panel.innerHTML = "";
-  if (pendingDownloadUrl) {
-    URL.revokeObjectURL(pendingDownloadUrl);
-    pendingDownloadUrl = null;
+function sheetDate(value){
+  let parts=value.trim().match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+  if(!parts){
+    const dmy=value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if(dmy)parts=[dmy[0],dmy[3],dmy[2],dmy[1]];
   }
+  if(!parts)return "";
+  const [y,m,d]=parts.slice(1).map(Number);
+  const utc=new Date(Date.UTC(y,m-1,d));
+  if(utc.getUTCFullYear()!==y||utc.getUTCMonth()!==m-1||utc.getUTCDate()!==d)return "";
+  return [String(y).padStart(4,"0"),String(m).padStart(2,"0"),String(d).padStart(2,"0")].join("-");
 }
-
-function safeFilename(name) {
-  return name.replace(/[\\/:*?"<>|]+/g, "_").trim() || "schedule";
-}
-
-function canvasToBlob(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => {
-      if (blob) resolve(blob);
-      else reject(new Error("Canvas export failed"));
-    }, "image/png");
-  });
-}
-
-function isAppleMobile() {
-  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-}
-
-function showDownloadPanel(blobUrl, filename) {
-  dismissDownloadPanel();
-  pendingDownloadUrl = blobUrl;
-  const panel = document.getElementById("download-panel");
-
-  const text = document.createElement("span");
-  text.className = "download-panel-text";
-  text.textContent = t("fallbackText");
-
-  const link = document.createElement("a");
-  link.className = "download-panel-link";
-  link.href = blobUrl;
-  link.download = filename;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = t("fallbackOpen");
-
-  const close = document.createElement("button");
-  close.className = "download-panel-close";
-  close.type = "button";
-  close.textContent = t("fallbackClose");
-  close.onclick = dismissDownloadPanel;
-
-  panel.appendChild(text);
-  panel.appendChild(link);
-  panel.appendChild(close);
-  panel.classList.add("show");
-  showToast(t("toastImgReady"));
-}
-
-function downloadBlob(blob, filename) {
-  const blobUrl = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = blobUrl;
-  a.download = filename;
-  a.style.display = "none";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  if (isAppleMobile()) {
-    showDownloadPanel(blobUrl, filename);
-  } else {
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-    showToast(t("toastImgSaved"));
+function sheetRows(csv){
+  const [header,...records]=parseCSV(csv);
+  if(!header)throw new Error("Empty sheet");
+  const columns=new Map(header.map((h,i)=>[h.trim().toLowerCase(),i]));
+  const fields={title:"Song Title",titleJa:"Song Title (Japan)",date:"Release Date",yt:"YouTube ID",single:"Single",album:"Album",main:"Title Track",director:"Director",choreographer:"Choreographer",stylist:"Stylist",producer:"Producer",production:"Production",srcDirector:"Director Source",srcChoreographer:"Choreographer Source",srcStylist:"Stylist Source",new:"New",music:"Music",arrangement:"Arrangement"};
+  for(const label of Object.values(fields))if(!columns.has(label.toLowerCase()))throw new Error("Missing sheet column: "+label);
+  const result=[],ids=new Set();let skipped=0;
+  for(const row of records){
+    const obj={};
+    for(const [key,label] of Object.entries(fields))obj[key]=String(row[columns.get(label.toLowerCase())]??"").trim();
+    if(!Object.values(obj).some(Boolean))continue;
+    obj.date=sheetDate(obj.date);
+    const single=Number(obj.single),album=Number(obj.album);
+    const good=n=>Number.isSafeInteger(n)&&n>0;
+    if(!obj.title||!obj.date||!/^[A-Za-z0-9_-]{11}$/.test(obj.yt)||good(single)===good(album)|| (obj.single&&!good(single)) ||(obj.album&&!good(album))||ids.has(obj.yt)){skipped++;continue;}
+    ids.add(obj.yt);
+    obj.single=good(single)?single:undefined;obj.album=good(album)?album:undefined;
+    obj.main=/^(y|yes|true|1)$/i.test(obj.main)?1:undefined;obj.new=/^(y|yes|true|1)$/i.test(obj.new)?1:undefined;
+    result.push(obj);
   }
+  if(!result.length)throw new Error("No valid MV records found");
+  return {result,skipped};
+}
+async function syncSheet(){
+  const status=document.querySelector("#data-status");
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+    const response=await fetch(SHEET_URL,{credentials:"omit",cache:"no-store",signal:controller.signal});
+    if(!response.ok)throw new Error("Sheet request failed: "+response.status);
+    const {result,skipped}=sheetRows(await response.text());
+    rows=result;
+    CANON.clear();buildCanon();
+    if(sg&&!rows.some(m=>key(m)===sg))sg="";
+    singles();render();
+    status.textContent=skipped?skipped+" incomplete or invalid sheet row(s) not shown.":"";
+    status.hidden=!skipped;
+  }catch(error){
+    console.warn("MV Archive: live sheet unavailable; using saved data.",error);
+    status.textContent="Live data is temporarily unavailable. Showing the last bundled archive.";
+    status.hidden=false;
+  }finally{clearTimeout(timeout);}
 }
 
-async function saveImageBlob(blob, filename, title) {
-  const shouldTryNativeShare = isAppleMobile();
-  const file = typeof File !== "undefined" ? new File([blob], filename, { type: "image/png" }) : null;
-  const canShareFile = !!(shouldTryNativeShare && file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
+const roles={director:"Director",choreographer:"Choreographer",stylist:"Stylist",music:"Music",arrangement:"Arrangement"};
+let view="director",disp="overview",q="",sg="";
+const pref={};
+const setView=v=>{view=v;disp=pref[v]||(v==="all"?"card":"overview");};
+const $=s=>document.querySelector(s);
+const split=s=>[...new Set(String(s||"").split(",").map(x=>x.trim().replace(/\s+/g," ")).filter(Boolean))];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=d=>new Date(d+"T00:00:00+09:00").toLocaleDateString("en-GB",{timeZone:"Asia/Tokyo",year:"numeric",month:"short",day:"numeric"});
 
-  if (canShareFile) {
-    try {
-      await navigator.share({ files: [file], title });
-      showToast(t("toastImgSaved"));
-      return;
-    } catch (err) {
-      if (err && err.name === "AbortError") {
-        showToast(t("toastShareCanceled"));
-        return;
-      }
-      console.warn("navigator.share failed, falling back to download:", err);
-    }
+const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]);
+const key=m=>m.single?"S"+m.single:"A"+m.album;
+const relTxt=m=>m.single?`${ord(m.single)} Single`:`${ord(m.album)} Album`;
+function tags(m){
+  const t=[];
+  if(m.new)t.push('<span class="tag new">New</span>');
+  if(m.main&&m.single)t.push(`<span class="tag">${ord(m.single)} Single Title Song</span>`);
+  return t.length?`<div class="tags">${t.join("")}</div>`:"";
+}
+const UNK="Unknown";
+const CANON=new Map();
+const normN=n=>n.normalize("NFKC").toLowerCase().replace(/\s+/g," ").trim();
+const canon=n=>CANON.get(normN(n))||n;
+function buildCanon(){
+  const seen=Object.create(null);
+  rows.forEach(m=>Object.keys(roles).forEach(k=>split(m[k]).forEach(n=>{
+    const key=normN(n);(seen[key]=seen[key]||new Map()).set(n,(seen[key].get(n)||0)+1);
+  })));
+  Object.entries(seen).forEach(([key,v])=>{
+    const best=[...v.entries()].sort((a,b)=>b[1]-a[1]||(b[0]!==b[0].toLowerCase())-(a[0]!==a[0].toLowerCase()))[0][0];
+    CANON.set(key,best);
+  });
+}
+const people=(m,k)=>{const l=[...new Set(split(m[k]).filter(n=>!/^(unknown|ไม่ทราบ|-)$/i.test(n)).map(canon))];return l.length?l:[UNK];};
+const srcs=(m,k)=>String(m["src"+k[0].toUpperCase()+k.slice(1)]||"").split(",").map(x=>x.trim()).filter(u=>/^https?:\/\//i.test(u));
+function fixImg(i){
+  if(i.complete&&i.naturalWidth>120)return;
+  if(!i.dataset.f){i.dataset.f=1;i.src=i.src.replace("maxresdefault","hqdefault");}else i.remove();
+}
+const thumb=m=>`<img src="https://img.youtube.com/vi/${m.yt}/maxresdefault.jpg" alt="" loading="lazy" onload="fixImg(this)" onerror="fixImg(this)"${m.crop?' style="transform:scale(1.34)"':""}>`;
+const span=n=>n>=7?3:n>=4?2:1;
+function mini(m){
+  const h=((m.single||m.album+20)*47+300)%60+320;
+  const pill=m.single?(m.main?ord(m.single)+" Single":""):ord(m.album)+" Album";
+  const nw=m.new;
+  return `<button class="thumb" data-i="${rows.indexOf(m)}" title="${esc(m.title)}" aria-label="${esc(m.title)}"><div class="cover" style="background:linear-gradient(135deg,hsl(${h},70%,58%),hsl(${h+30},55%,32%))">${thumb(m)}${pill?`<span class="pill">${pill}</span>`:""}${nw?'<span class="ribbon">NEW</span>':""}<span class="hov">${relTxt(m)}</span></div></button>`;
+}
+function cover(m){
+  const h=((m.single||m.album+20)*47+300)%60+320; // pink to plum range
+  return `<div class="cover" style="background:linear-gradient(135deg,hsl(${h},70%,58%),hsl(${h+30},55%,32%))">
+    ${thumb(m)}${tags(m)}<span class="hov">${relTxt(m)}</span></div>`;
+}
+function card(m,i){
+  return `<button class="card" data-i="${rows.indexOf(m)}">${cover(m)}<div class="meta"><div>${esc(m.title)}</div><div>${relTxt(m)} · ${fmt(m.date)}</div></div></button>`;
+}
+function render0(){
+  const s=q.toLowerCase().normalize("NFKC");
+  let list=rows.filter(m=>(!sg||key(m)===sg)&&(!s||(m.title+" "+Object.keys(roles).map(r=>people(m,r).join(" ")).join(" ")+" "+(m.producer||"")+" "+(m.production||"")+" "+(m.titleJa||"")).toLowerCase().normalize("NFKC").includes(s)));
+  list=list.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  let html="";
+  if(!list.length) html='<div class="empty">No MVs match. Clear the search or pick another single.</div>';
+  else if(view==="all") html=disp==="overview"?`<div class="thumbs wide">${list.map(mini).join("")}</div>`:`<div class="grid">${list.map(card).join("")}</div>`;
+  else{
+    const g=Object.create(null);
+    list.forEach(m=>people(m,view).forEach(n=>(g[n]=g[n]||[]).push(m)));
+    // groups sorted by each person's latest MV (list is already newest first)
+    const names=Object.keys(g).sort((a,b)=>(a===UNK)-(b===UNK)||g[b][0].date.localeCompare(g[a][0].date));
+    if(disp==="overview"){$("#out").innerHTML=`<div class="ov">${names.map(n=>`<section class="panel" style="--s:${span(g[n].length)}"><h2${n===UNK?' class="unk"':""}>${esc(n)}</h2><div class="thumbs">${g[n].map(mini).join("")}</div></section>`).join("")}</div>`;return;}
+    html=names.map(n=>`<section class="group"><div class="ghead"><h2${n===UNK?' class="unk"':""}>${esc(n)}</h2><span>${g[n].length} ${g[n].length>1?"MVs":"MV"} · Latest ${fmt(g[n][0].date)}</span></div><div class="grid">${g[n].map(card).join("")}</div></section>`).join("");
   }
-
-  downloadBlob(blob, filename);
+  $("#out").innerHTML=html;
 }
-
-function buildSelect(options, selected, cls, onChange) {
-  const sel = document.createElement("select");
-  sel.className = cls;
-  options.forEach(o => {
-    const opt = document.createElement("option");
-    opt.value = o; opt.textContent = o;
-    if (o === selected) opt.selected = true;
-    sel.appendChild(opt);
-  });
-  sel.onchange = e => onChange(e.target.value);
-  return sel;
-}
-
-function showPage(page) {
-  document.getElementById("page-entry").classList.toggle("active", page === "entry");
-  document.getElementById("page-table").classList.toggle("active", page === "table");
-}
-
-function openTableView(sid) {
-  currentSingleId = sid;
-  const single = data.find(s => s.id === sid);
-  document.getElementById("tbl-single-name").textContent = single.name;
-  document.getElementById("tbl-title-prefix").textContent = t("tblTitlePrefix"); 
-  renderTablePage(single);
-  showPage("table");
-}
-
-function renderTablePage(single) {
-  const wrap = document.getElementById("schedule-wrap");
-  wrap.innerHTML = "";
-  const tbl = document.createElement("table");
-  tbl.className = "schedule-table";
-
-  const thead = document.createElement("thead");
-  const hr = document.createElement("tr");
-  const thDay = document.createElement("th");
-  thDay.textContent = t("colDay");
-  thDay.style.width = "140px";
-  hr.appendChild(thDay);
-  BOO_TIMES.forEach(bt => {
-    const th = document.createElement("th");
-    th.className = "boo-col";
-
-    const displayTime = t("tableHeaderTime", bt.entry, bt.chat);
-
-    th.innerHTML = `
-      <div style="font-size:13px;margin-bottom:4px;">${t("booLabel", bt.num)}</div>
-      <span style="display:block;font-size:10px;font-weight:400;line-height:1.4;">
-        ${displayTime}
-      </span>`;
-    hr.appendChild(th);
-  });
-  thead.appendChild(hr);
-  tbl.appendChild(thead);
-
-  const tbody = document.createElement("tbody");
-  single.days.forEach((day, di) => {
-    const tr = document.createElement("tr");
-    const tdDay = document.createElement("td");
-    tdDay.className = "td-day-cell";
-    tdDay.innerHTML = `<div class="td-day-num">${t("sessionLabel", di+1)}</div><div class="td-day-date">${day.dateLabel || t("emptyDash")}</div>`;
-    tr.appendChild(tdDay);
-    day.boos.forEach(boo => {
-      const td = document.createElement("td");
-      td.className = "td-boo-cell";
-      if (boo.members.length) {
-        boo.members.forEach((m, idx) => {
-          const chip = document.createElement("span");
-          chip.className = "member-chip";
-          chip.textContent = memberLabel(m, { brackets: true });
-          const colors = getMemberColor(m.name);
-          chip.style.backgroundColor = colors.bg;
-          chip.style.color = colors.text;
-          chip.style.border = `1px solid ${colors.text}33`;
-          td.appendChild(chip);
-          if (idx < boo.members.length - 1) {
-            td.appendChild(document.createElement("br"));
-          }
-        });
-      } else {
-        td.innerHTML = `<span class="empty-dash">${t("emptyDash")}</span>`;
-      }
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  });
-  tbl.appendChild(tbody);
-  wrap.appendChild(tbl);
-}
-
-function render() {
-  document.getElementById("btn-add-single-main").textContent = t("addSingle");
-  const container = document.getElementById("singles-container");
-  container.innerHTML = "";
-
-  data.forEach(single => {
-    const isOpen = !!openSingles[single.id];
-    const total = single.days.reduce((a,d) => a + d.boos.reduce((b,bo) => b + bo.members.length, 0), 0);
-    const card = document.createElement("div"); card.className = "single-card";
-    const hdr = document.createElement("div"); hdr.className = "single-header";
-    hdr.onclick = e => { if (!["INPUT","BUTTON"].includes(e.target.tagName)) toggleSingle(single.id); };
-
-    const titleDiv = document.createElement("div"); titleDiv.className = "single-title";
-    titleDiv.innerHTML = `<span class="star-icon">🌸</span>`;
-    const nameInp = document.createElement("input");
-    nameInp.type = "text"; nameInp.className = "single-name-input"; nameInp.value = single.name;
-    nameInp.oninput = e => updateSingleName(single.id, e.target.value);
-    titleDiv.appendChild(nameInp);
-    if (total > 0) {
-      const b = document.createElement("span"); b.className = "badge-count";
-      b.textContent = t("badgeCount", total); titleDiv.appendChild(b);
-    }
-
-    const rightDiv = document.createElement("div"); rightDiv.className = "header-right";
-    const delBtn = document.createElement("button"); delBtn.className = "btn-delete-single";
-    delBtn.textContent = t("clearSingle");
-    delBtn.onclick = e => { e.stopPropagation(); clearSingle(single.id); };
-    const chev = document.createElement("span");
-    chev.className = "chevron" + (isOpen ? " open" : ""); chev.textContent = "▾";
-    rightDiv.appendChild(delBtn); rightDiv.appendChild(chev);
-    hdr.appendChild(titleDiv); hdr.appendChild(rightDiv); card.appendChild(hdr);
-
-    if (isOpen) {
-      const body = document.createElement("div"); body.className = "single-body";
-      const grid = document.createElement("div"); grid.className = "days-grid";
-      single.days.forEach((day, di) => {
-        const dc = document.createElement("div"); dc.className = "day-card";
-        const dh = document.createElement("div"); dh.className = "day-header";
-        dh.innerHTML = `<div class="day-label">${t("dayLabel", di+1)}</div><div class="day-date-display">${day.dateLabel || t("noDateSelected")}</div>`;
-        const dateInp = document.createElement("input");
-        dateInp.type = "date"; dateInp.className = "day-date-input"; dateInp.value = day.date;
-        dateInp.oninput = e => updateDayDate(single.id, di, e.target.value);
-        dh.appendChild(dateInp); dc.appendChild(dh);
-
-        const bl = document.createElement("div"); bl.className = "boo-list";
-        day.boos.forEach((boo, bi) => {
-          const bt = BOO_TIMES[bi];
-          const bKey = `${single.id}-${di}-${bi}`;
-          const bOpen = !!openBoos[bKey];
-          const sum = getBooSummary(boo);
-
-          const bi_el = document.createElement("div"); bi_el.className = "boo-item";
-          const bh = document.createElement("div"); bh.className = "boo-header";
-          bh.innerHTML = `
-            <span class="boo-num">${t("booLabel", bt.num)}</span>
-            <span class="boo-time">${t("entryTime", bt.entry)}</span>
-            ${sum ? `<span class="boo-summary">${sum}</span>` : ""}
-            <span class="boo-chev${bOpen ? " open" : ""}">▾</span>`;
-          bh.onclick = () => toggleBoo(bKey);
-          bi_el.appendChild(bh);
-
-          if (bOpen) {
-            const bc = document.createElement("div"); bc.className = "boo-content";
-            const ti = document.createElement("div"); ti.className = "time-info";
-            ti.textContent = t("timeInfo", bt.entry, bt.chat);
-            bc.appendChild(ti);
-            boo.members.forEach(m => {
-              const row = document.createElement("div"); row.className = "member-row";
-              const ns = buildSelect(MEMBERS, m.name, "sel-name", val => updateMemberName(single.id, di, bi, m.id, val));
-              const sheetOptions = [t("sheetUnspecified"), ...Array.from({length:20}, (_,i) => t("sheetUnit", i+1))];
-              const selectedSheet = hasSheetValue(m.sheets) ? t("sheetUnit", m.sheets) : t("sheetUnspecified");
-              const ss = buildSelect(sheetOptions, selectedSheet, "sel-sheets", val => updateMemberSheets(single.id, di, bi, m.id, val));
-              const db = document.createElement("button"); db.className = "btn-del-member"; db.textContent = "✕";
-              db.onclick = () => removeMember(single.id, di, bi, m.id);
-              row.appendChild(ns); row.appendChild(ss); row.appendChild(db);
-              bc.appendChild(row);
-            });
-            const ab = document.createElement("button"); ab.className = "btn-add-member";
-            ab.textContent = t("addMember");
-            ab.onclick = () => addMember(single.id, di, bi);
-            bc.appendChild(ab);
-            bi_el.appendChild(bc);
-          }
-          bl.appendChild(bi_el);
-        });
-        dc.appendChild(bl); grid.appendChild(dc);
-      });
-      body.appendChild(grid); card.appendChild(body);
-    }
-    const footer = document.createElement("div"); footer.className = "single-footer";
-    const tblBtn = document.createElement("button"); tblBtn.className = "btn-view-table";
-    tblBtn.textContent = t("viewTable");
-    tblBtn.onclick = () => openTableView(single.id);
-    footer.appendChild(tblBtn); card.appendChild(footer);
-    container.appendChild(card);
-  });
-  saveToLocal();
-}
-
-function exportToGCal() {
-  const single = data.find(s => s.id === currentSingleId);
-  if (!single) return;
-  const events = [];
-  single.days.forEach(day => {
-    if (!day.date) return;
-    day.boos.forEach((boo, bi) => {
-      if (!boo.members.length) return;
-      const bt = BOO_TIMES[bi];
-      const ms = boo.members.map(m => memberLabel(m, { parens: true })).join(", ");
-      const [sH,sM] = bt.chat.split(" – ")[0].split(":").map(Number);
-      const [eH,eM] = bt.chat.split(" – ")[1].split(":").map(Number);
-      const ds = day.date.replace(/-/g,"");
-      const pad = n => String(n).padStart(2,"0");
-      events.push(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t("gcalTitle", single.name, bt.num, ms))}&dates=${ds}T${pad(sH)}${pad(sM)}00/${ds}T${pad(eH)}${pad(eM)}00&details=${encodeURIComponent(`${t("gcalEntry", bt.entry)}\n${t("gcalWith")}: ${ms}`)}`);
-    });
-  });
-  if (!events.length) { showToast(t("toastNoData")); return; }
-  events.forEach((url, i) => setTimeout(() => window.open(url, "_blank"), i * 350));
-  showToast(t("toastCalOpened", events.length));
-}
-
-// FIX 3 & 4: Rewritten saveAsImage — fully expands table, uses correct language translations
-function saveAsImage() {
-  const captureTarget = document.getElementById("capture-area");
-  const scheduleWrap  = document.getElementById("schedule-wrap");
-  const singleName    = document.getElementById("tbl-single-name").textContent;
-  const table = scheduleWrap.querySelector(".schedule-table");
-
-  if (!table) { showToast(t("toastNoData")); return; }
-  showToast(t("toastCreatingImg"));
-  dismissDownloadPanel();
-
-  // FIX 4: Snapshot the current language at capture time so filename is correct
-  const captureLang = lang;
-  const filenameBase = safeFilename(singleName);
-  const filename = TRANSLATIONS[captureLang].imgFilename(filenameBase);
-
-  const prevWrapOverflow = scheduleWrap.style.overflow;
-  const prevWrapMinWidth = scheduleWrap.style.minWidth;
-  const prevWrapWidth    = scheduleWrap.style.width;
-
-  const tableFullWidth = table.scrollWidth;
-  scheduleWrap.style.overflow  = "visible";
-  scheduleWrap.style.minWidth  = tableFullWidth + "px";
-  scheduleWrap.style.width     = tableFullWidth + "px";
-
-  const captureFullWidth = tableFullWidth + 48;
-  const prevCaptureWidth    = captureTarget.style.width;
-  const prevCaptureOverflow = captureTarget.style.overflow;
-  captureTarget.style.width    = captureFullWidth + "px";
-  captureTarget.style.overflow = "visible";
-
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      const bgColor = getComputedStyle(document.documentElement)
-        .getPropertyValue("--bg3").trim() || "#eeedea";
-
-      html2canvas(captureTarget, {
-        scale: 2,
-        backgroundColor: bgColor,
-        logging: false,
-        useCORS: true,
-        width:       captureTarget.offsetWidth,
-        height: captureTarget.scrollHeight + 50,
-        scrollX:     0,
-        scrollY:     0,
-        windowWidth:  captureFullWidth + 100,
-        windowHeight: captureTarget.scrollHeight + 100,
-      }).then(async canvas => {
-        // Restore original styles
-        scheduleWrap.style.overflow  = prevWrapOverflow;
-        scheduleWrap.style.minWidth  = prevWrapMinWidth;
-        scheduleWrap.style.width     = prevWrapWidth;
-        captureTarget.style.width    = prevCaptureWidth;
-        captureTarget.style.overflow = prevCaptureOverflow;
-
-        const blob = await canvasToBlob(canvas);
-        await saveImageBlob(blob, filename, singleName);
-      }).catch(err => {
-        console.error("html2canvas error:", err);
-        // Restore on error too
-        scheduleWrap.style.overflow  = prevWrapOverflow;
-        scheduleWrap.style.minWidth  = prevWrapMinWidth;
-        scheduleWrap.style.width     = prevWrapWidth;
-        captureTarget.style.width    = prevCaptureWidth;
-        captureTarget.style.overflow = prevCaptureOverflow;
-        showToast(t("toastCopyFail"));
-      });
-    }, 200);
+function fitNames(){
+  document.querySelectorAll(".panel h2").forEach(h=>{
+    h.style.fontSize="";h.classList.remove("cut");
+    let f=parseFloat(getComputedStyle(h).fontSize);
+    while(h.scrollWidth>h.clientWidth+1&&f>9){f-=.5;h.style.fontSize=f+"px";}
+    if(h.scrollWidth>h.clientWidth+1)h.classList.add("cut");
   });
 }
-
-function copyTableToClipboard() {
-  const table = document.querySelector(".schedule-table");
-  if (!table) { showToast(t("toastNoTable")); return; }
-  const range = document.createRange();
-  range.selectNode(table);
-  const selection = window.getSelection();
-  selection.removeAllRanges();
-  selection.addRange(range);
-  try {
-    const ok = document.execCommand("copy");
-    showToast(ok ? t("toastCopied") : t("toastCopyFail"));
-  } catch(err) {
-    showToast(t("toastNoBrowser"));
-  }
-  selection.removeAllRanges();
+function render(){render0();fitNames();}
+function tabs(){
+  const t={all:"All",...roles};
+  $("#tabs").innerHTML=Object.entries(t).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===view}">${v}</button>`).join("");
 }
-
-if (!loadFromLocal()) {
-  updateLangButtons();
-  updateStaticUI();
-  addSingle();
-} else {
-  updateLangButtons();
-  data.forEach(s => s.days.forEach(d => { if (d.date) d.dateLabel = formatDate(d.date); }));
-  updateStaticUI();
-  render();
+function dispUI(){
+  $("#disp").innerHTML=[["card","Cards"],["overview","Overview"]].map(([k,v])=>`<button data-d="${k}" aria-pressed="${k===disp}">${v}</button>`).join("");
 }
+function singles(){
+  const u=[...new Map(rows.map(m=>[key(m),m])).values()].sort((a,b)=>(b.single?1000+b.single:b.album)-(a.single?1000+a.single:a.album));
+  $("#sg").innerHTML='<option value="">All singles and albums</option>'+u.map(m=>`<option value="${key(m)}"${key(m)===sg?" selected":""}>${relTxt(m)}</option>`).join("");
+}
+function open(i){
+  const m=rows[i];
+  const cr=Object.entries(roles).map(([k,v])=>{
+    const L=srcs(m,k);
+    return `<div class="credit"><span>${v}</span>${people(m,k).map(n=>`<button class="chip${n===UNK?" unk":""}" data-p="${k}|${esc(n)}">${esc(n)}</button>`).join("")}${L.map((u,i)=>`<a class="src" target="_blank" rel="noopener noreferrer" href="${esc(u)}">${L.length>1?"Source "+(i+1):"View source"}</a>`).join("")}</div>`;
+  }).join("");
+  const info=[["Producer",m.producer],["Production",m.production]].map(([v,t])=>`<div class="credit"><span>${v}</span><span style="width:auto;font-size:14px;color:${t?"var(--ink)":"var(--mute)"}">${esc(t||UNK)}</span></div>`).join("");
+  $("#dlg").innerHTML=`<button class="close" aria-label="Close" id="x">✕</button>${cover(m)}<div class="dbody">${m.titleJa?`<div class="ja">${esc(m.titleJa)}</div>`:""}<h3>${esc(m.title)}</h3><div style="color:var(--mute)">${relTxt(m)} · ${fmt(m.date)}</div><div style="margin-top:10px">${cr}${info}</div><a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${m.yt}">Watch on YouTube</a></div>`;
+  $("#dlg").showModal();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,dialog");if(!t)return;
+  if(t.dataset.d){disp=pref[view]=t.dataset.d;dispUI();render();}
+  else if(t.dataset.v){setView(t.dataset.v);tabs();dispUI();render();}
+  else if(t.classList.contains("card")||t.classList.contains("thumb"))open(+t.dataset.i);
+  else if(t.id==="x")$("#dlg").close();
+  else if(t.dataset.p){const[r,n]=t.dataset.p.split("|");setView(r);q=n;$("#q").value=n;$("#dlg").close();tabs();dispUI();render();scrollTo(0,0);}
+  else if(t===$("#dlg")&&e.target===t)$("#dlg").close();
+});
+$("#q").oninput=e=>{q=e.target.value.trim();render();};
+$("#sg").onchange=e=>{sg=e.target.value;render();};
+buildCanon();
+tabs();dispUI();singles();render();
+syncSheet();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitNames);
+const tip=document.createElement("div");tip.className="tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);
+document.addEventListener("mouseover",e=>{
+  const h=e.target.closest&&e.target.closest("h2.cut");
+  if(!h){tip.classList.remove("on");return;}
+  tip.textContent=h.textContent;
+  const r=h.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-8))+"px";
+  tip.style.top=(r.bottom+6)+"px";
+  tip.classList.add("on");
+});
+addEventListener("scroll",()=>tip.classList.remove("on"),{passive:true});
+addEventListener("resize",()=>{clearTimeout(window._ft);window._ft=setTimeout(fitNames,120);});
 </script>
 </body>
 </html>
